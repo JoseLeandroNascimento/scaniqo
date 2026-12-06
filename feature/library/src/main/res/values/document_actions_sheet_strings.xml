@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="document_sheet_tools">PDF tools</string>
+    <string name="document_sheet_save">Save and send</string>
+    <string name="document_sheet_organize">Organize</string>
+    <string name="document_sheet_copy_to_drive">Copy to Google Drive</string>
+    <string name="document_sheet_export_pdf">Export PDF</string>
+    <string name="document_sheet_merge">Combine files</string>
+    <string name="document_sheet_password">Set password</string>
+    <string name="document_sheet_compress">Compress PDF</string>
+    <string name="document_sheet_fill_sign">Fill and sign</string>
+    <string name="document_sheet_jpeg">Save pages as JPEG</string>
+    <string name="document_sheet_edit_scan">Edit scan</string>
+    <string name="document_sheet_rename">Rename</string>
+    <string name="document_sheet_print">Print</string>
+    <string name="document_sheet_view">View</string>
+    <string name="document_sheet_delete">Delete</string>
+    <string name="document_sheet_close">Close document options</string>
+    <string name="document_sheet_details">PDF · %1$s · %2$s</string>
+</resources>

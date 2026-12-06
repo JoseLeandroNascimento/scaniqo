@@ -1,0 +1,52 @@
+SCANIQO — IMAGENS PROMOCIONAIS
+Tema claro | Português (Brasil) e inglês
+
+COMECE PELA GALERIA
+Abra index.html no Chrome, Edge ou outro navegador.
+Escolha o idioma e a categoria. Clique numa imagem para ampliá-la ou em "Baixar PNG".
+O ZIP contém a galeria e todos os PNGs organizados em pastas.
+
+IDIOMAS
+pt-BR = Português (Brasil)
+en-US = English (United States)
+Selecione o idioma correspondente na página de detalhes do app no Google Play Console antes do upload.
+
+CELULAR
+Pasta: [idioma]/phone/
+5 imagens promocionais, PNG RGB, 1080 × 1920 px (9:16).
+Use-as em "Recursos para telefone" > "Capturas de tela do telefone".
+A ordem dos nomes dos arquivos corresponde à sequência da campanha.
+
+TABLET — CAPTURAS PARA GOOGLE PLAY
+Pasta: [idioma]/tablet-clean/
+5 capturas do aplicativo em tablet, PNG RGB, 1920 × 1080 px (16:9).
+Use estas versões nos campos de capturas para tablets do Google Play Console.
+Elas mostram a interface real sem chamadas promocionais externas, conforme a orientação do Google Play para tablets.
+
+TABLET — PEÇAS PROMOCIONAIS
+Pasta: [idioma]/tablet/
+5 composições, PNG RGB, 1920 × 1080 px (16:9).
+Incluem chamadas e a interface do app. Use-as em divulgação, páginas e outros materiais de marketing.
+Para os campos de capturas de tablet do Google Play, prefira a pasta tablet-clean.
+
+FUNCIONALIDADES
+01-library.png — Digitalização e organização de documentos com tags.
+02-filters.png — Ajustes e filtros das páginas.
+03-fill.png — Preenchimento de formulários.
+04-signature.png — Criação e uso de assinaturas.
+05-tools.png — Ferramentas para trabalhar com PDFs.
+
+SOBRE AS IMAGENS
+As composições usam telas reais do Scaniqo no tema claro e documentos fictícios de demonstração.
+Os arquivos são separados por idioma; não misture português e inglês na mesma página localizada.
+Todos os PNGs têm menos de 8 MB.
+
+EDIÇÃO FUTURA (no projeto)
+source/content.json contém os textos.
+source/render.mjs contém a composição visual.
+source/screens/ contém as capturas usadas.
+Para exportar novamente: node docs/branding/play-store/promotional/source/render.mjs
+Requer Node.js e Chrome ou Edge instalados. Os arquivos de origem ficam no projeto e não são incluídos no ZIP.
+
+Referência oficial:
+https://support.google.com/googleplay/android-developer/answer/9866151?hl=pt-BR

@@ -36,8 +36,8 @@ android {
         applicationId = "com.joseleandro.scaniqo"
         minSdk = 24
         targetSdk = 37
-        versionCode = 5
-        versionName = "1.0.5"
+        versionCode = 6
+        versionName = "1.0.7"
         resValue("string", "scaniqo_play_license_key", playLicenseKey)
         resValue("string", "admob_app_id", "ca-app-pub-7067924995647630~4025082822")
         resValue("string", "admob_banner_unit_id", productionBannerUnitId)

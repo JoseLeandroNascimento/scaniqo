@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="document_drive_error">Could not open Google Drive. Check that the app is installed and try again.</string>
+    <string name="document_print_error">Could not prepare this PDF for printing. Try again.</string>
+    <string name="document_print_password_title">Password to print</string>
+    <string name="document_print_password_body">Enter the password for this PDF to prepare a temporary copy for printing.</string>
+    <string name="document_print_password_label">PDF password</string>
+    <string name="document_print_password_incorrect">Incorrect password. Try again.</string>
+    <string name="document_print_password_confirm">Continue</string>
+    <string name="document_print_password_cancel">Cancel</string>
+</resources>

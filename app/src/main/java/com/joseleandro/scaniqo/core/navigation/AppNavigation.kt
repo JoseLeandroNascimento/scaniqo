@@ -30,6 +30,7 @@ import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDe
 import androidx.navigation3.ui.NavDisplay
 import com.joseleandro.scaniqo.core.ads.RewardedTool
 import com.joseleandro.scaniqo.core.security.PasswordVault
+import com.joseleandro.scaniqo.domain.model.PdfImageFormat
 import com.joseleandro.scaniqo.domain.model.PdfUtility
 import com.joseleandro.scaniqo.ui.documentEditor.model.DocumentTool
 import com.joseleandro.scaniqo.ui.documents.model.PdfImportDestination
@@ -63,6 +64,7 @@ import com.joseleandro.scaniqo.ui.documents.PdfImportViewModel
 import com.joseleandro.scaniqo.ui.documentCommon.platform.DocumentActionsHandler
 import com.joseleandro.scaniqo.ui.documentCommon.DocumentActionsViewModel
 import com.joseleandro.scaniqo.ui.documentEditor.DocumentViewerViewModel
+import com.joseleandro.scaniqo.ui.documents.event.DocumentFileAction
 import com.joseleandro.scaniqo.ui.documents.event.DocumentsEvent
 import com.joseleandro.scaniqo.ui.documents.platform.PdfImportHandler
 import com.joseleandro.scaniqo.ui.backup.DriveBackupRoute
@@ -94,13 +96,14 @@ internal fun AppNavigation(
     val currentRoute = viewModel.backStack.lastOrNull()
     val libraryActionsVisible = currentRoute == AppRoute.Documents || currentRoute == AppRoute.Tools
     var showSignaturePicker by rememberSaveable { mutableStateOf(false) }
+    var fillAndSignDocumentId by rememberSaveable { mutableStateOf<Long?>(null) }
     var utilityImportedDocumentId by rememberSaveable { mutableStateOf<Long?>(null) }
     var utilityImportedTool by rememberSaveable { mutableStateOf<PdfUtility?>(null) }
     val importState by importViewModel.uiState.collectAsStateWithLifecycle()
     val documentsState by documentsViewModel.uiState.collectAsStateWithLifecycle()
     val actionsState by actionsViewModel.uiState.collectAsStateWithLifecycle()
     val canStartDocumentAction = !importState.isActive && !actionsState.isBusy &&
-        actionsState.editor == null && actionsState.pendingDeletion == null
+            actionsState.editor == null && actionsState.pendingDeletion == null
     val toolsState by toolsViewModel.uiState.collectAsStateWithLifecycle()
     val mergeState by mergeViewModel.uiState.collectAsStateWithLifecycle()
     val widgetRequest by widgetLaunchViewModel.pending.collectAsStateWithLifecycle()
@@ -158,336 +161,547 @@ internal fun AppNavigation(
     }
 
     CompositionLocalProvider(LocalOpenPremium provides { viewModel.navigateTo(AppRoute.Premium) }) {
-    DocumentActionsHandler(
-        viewModel = actionsViewModel,
-        onDocumentCreated = { creation ->
-            documentsViewModel.onEvent(DocumentsEvent.DocumentCreated(creation.documentId, creation.tagId))
-        },
-    )
-    DocumentToolsHandler(
-        viewModel = toolsViewModel,
-        onNavigateBack = viewModel::goBack,
-        onNavigateSignatures = { viewModel.navigateTo(AppRoute.Signatures) },
-        onNavigateSignatureEditor = { viewModel.navigateTo(AppRoute.DocumentSignature(it)) },
-        onNavigateMergeEditor = { viewModel.navigateTo(AppRoute.DocumentMerge(it)) },
-        onNavigateEditorTool = { documentId, tool ->
-            viewModel.navigateTo(AppRoute.DocumentEditorTool(documentId, tool))
-        },
-        onEditorToolApplied = { documentId, tool ->
-            if (viewModel.backStack.lastOrNull() == AppRoute.DocumentEditorTool(documentId, tool)) {
-                viewModel.goBack()
-            }
-        },
-        onMergeCompleted = { documentId ->
-            if (viewModel.backStack.lastOrNull() == AppRoute.DocumentMerge(documentId)) viewModel.goBack()
-        },
-        onNavigatePasswordSettings = { viewModel.navigateTo(AppRoute.PasswordSettings) },
-    )
-    PdfImportHandler(
-        viewModel = importViewModel,
-        actionsViewModel = actionsViewModel,
-        defaultTagId = documentsState.selectedTagId,
-        vault = vault,
-        showDialogs = libraryActionsVisible || currentRoute is AppRoute.PdfUtilityTool,
-        onPasswordSettings = { viewModel.navigateTo(AppRoute.PasswordSettings) },
-        onToolImported = { id, destination ->
-            documentsViewModel.onEvent(DocumentsEvent.DocumentCreated(id, null))
-            when (destination) {
-                PdfImportDestination.EXTRACT_PAGES, PdfImportDestination.PDF_TO_IMAGES,
-                PdfImportDestination.COMPRESS_PDF -> {
-                    val utility = when (destination) {
-                        PdfImportDestination.EXTRACT_PAGES -> PdfUtility.EXTRACT_PAGES
-                        PdfImportDestination.PDF_TO_IMAGES -> PdfUtility.PDF_TO_IMAGES
-                        else -> PdfUtility.COMPRESS_PDF
-                    }
-                    utilityImportedTool = utility
-                    utilityImportedDocumentId = id
-                    if (viewModel.backStack.lastOrNull() != AppRoute.PdfUtilityTool(utility)) {
-                        viewModel.navigateTo(AppRoute.PdfUtilityTool(utility))
-                    }
-                }
-                else -> {
-                    val destinationRoute = when (destination) {
-                        PdfImportDestination.FILL_PAGE -> AppRoute.DocumentEditorTool(id, DocumentTool.FORMS)
-                        PdfImportDestination.SIGN -> AppRoute.DocumentSignature(id)
-                        else -> AppRoute.DocumentViewer(id)
-                    }
-                    if (viewModel.backStack.lastOrNull() != destinationRoute) {
-                        val origin = when (destination) {
-                            PdfImportDestination.SIGN -> DocumentToolOrigin.SIGNATURE
-                            PdfImportDestination.FILL_PAGE -> DocumentToolOrigin.FILL_PAGE
-                            else -> null
-                        }
-                        viewModel.navigateTo(AppRoute.DocumentViewer(id, toolOrigin = origin))
-                        if (destinationRoute !is AppRoute.DocumentViewer) viewModel.navigateTo(destinationRoute)
-                    }
-                }
-            }
-        },
-    )
-    DocumentQuickActionsHost(
-        showSignaturePicker = showSignaturePicker && libraryActionsVisible,
-        onDismissSignaturePicker = { showSignaturePicker = false },
-        documents = documentsState.documents,
-        isLoading = documentsState.isLoading,
-        loadError = documentsState.loadError,
-        onRetry = { documentsViewModel.onEvent(DocumentsEvent.RetryLoad) },
-        onImport = { importForTool(PdfImportDestination.SIGN) },
-        onSign = { documentId ->
-            viewModel.navigateTo(AppRoute.DocumentViewer(documentId, toolOrigin = DocumentToolOrigin.SIGNATURE))
-            viewModel.navigateTo(AppRoute.DocumentSignature(documentId))
-        },
-        actionsViewModel = actionsViewModel,
-        mergeViewModel = mergeViewModel,
-        vault = vault,
-    )
-    AdaptiveNavigationFrame(
-        currentRoute = currentRoute,
-        drawerState = drawerState,
-        navigationEnabled = canStartDocumentAction,
-        onNavigate = viewModel::navigateToTopLevel,
-        onImportPdf = importPdf,
-        drawerContent = { permanent ->
-            AppNavigationDrawer(
-                currentRoute = currentRoute,
-                onClose = {
-                    if (canStartDocumentAction) scope.launch {
-                        drawerState.close()
-                        viewModel.navigateToTopLevel(AppRoute.Documents)
-                    }
-                },
-                onImportPdf = importPdf,
-                onNavigate = { route ->
+        fillAndSignDocumentId?.let { documentId ->
+            DocumentFillAndSignDialog(
+                onFill = {
+                    fillAndSignDocumentId = null
                     if (canStartDocumentAction) {
-                        if (permanent) viewModel.navigateToTopLevel(route) else navigate(route)
+                        viewModel.navigateTo(
+                            AppRoute.DocumentViewer(
+                                documentId,
+                                toolOrigin = DocumentToolOrigin.FILL_PAGE
+                            )
+                        )
+                        viewModel.navigateTo(
+                            AppRoute.DocumentEditorTool(
+                                documentId,
+                                DocumentTool.FORMS
+                            )
+                        )
                     }
                 },
-                permanent = permanent,
-                navigationEnabled = canStartDocumentAction,
-            )
-        },
-    ) { hasPersistentNavigation ->
-        Box(Modifier.fillMaxSize()) {
-        NavDisplay(
-            backStack = viewModel.backStack,
-            entryDecorators = listOf(
-                rememberSaveableStateHolderNavEntryDecorator(),
-                rememberViewModelStoreNavEntryDecorator(),
-            ),
-            modifier = Modifier.fillMaxSize(),
-            onBack = {
-                if (currentRoute is AppRoute.DocumentViewer) toolsViewModel.onEvent(DocumentToolsEvent.RequestBack)
-                else viewModel.goBack()
-            },
-            entryProvider = entryProvider {
-                entry<AppRoute.Documents> {
-                    DocumentsRoute(
-                        viewModel = documentsViewModel,
-                        actionsViewModel = actionsViewModel,
-                        onOpenMenu = { scope.launch { drawerState.open() } },
-                        showNavigationMenu = !hasPersistentNavigation,
-                        onImportPdf = importPdf,
-                        onSearch = { viewModel.navigateTo(AppRoute.DocumentSearch) },
-                        onAllTools = { if (canStartDocumentAction) viewModel.navigateTo(AppRoute.Tools) },
-                        onMergePdfs = { if (canStartDocumentAction) viewModel.navigateTo(AppRoute.DocumentMerge()) },
-                        onSignDocument = { if (canStartDocumentAction) showSignaturePicker = true },
-                        onOpenDocument = { viewModel.navigateTo(AppRoute.DocumentReader(it)) },
-                        adsEnabled = currentRoute == AppRoute.Documents && canStartDocumentAction &&
-                            !showSignaturePicker && drawerState.currentValue == DrawerValue.Closed &&
-                            drawerState.targetValue == DrawerValue.Closed,
-                    )
-                }
-                entry<AppRoute.Tools> {
-                    val toast = rememberDocumentToastState(actionsState.message) {
-                        actionsViewModel.onDocumentAction(DocumentActionEvent.DismissMessage)
+                onSign = {
+                    fillAndSignDocumentId = null
+                    if (canStartDocumentAction) {
+                        viewModel.navigateTo(
+                            AppRoute.DocumentViewer(
+                                documentId,
+                                toolOrigin = DocumentToolOrigin.SIGNATURE
+                            )
+                        )
+                        viewModel.navigateTo(AppRoute.DocumentSignature(documentId))
                     }
-                    ToolsHubScreen(
-                        documents = documentsState,
-                        enabled = canStartDocumentAction,
-                        onBack = viewModel::goBack,
-                        onImport = importPdf,
-                        onMerge = { if (canStartDocumentAction) viewModel.navigateTo(AppRoute.DocumentMerge()) },
-                        onSignDocument = { id ->
-                            if (canStartDocumentAction) {
-                                viewModel.navigateTo(AppRoute.DocumentViewer(id, toolOrigin = DocumentToolOrigin.SIGNATURE))
-                                viewModel.navigateTo(AppRoute.DocumentSignature(id))
+                },
+                onDismiss = { fillAndSignDocumentId = null },
+            )
+        }
+        DocumentActionsHandler(
+            viewModel = actionsViewModel,
+            onDocumentCreated = { creation ->
+                documentsViewModel.onEvent(
+                    DocumentsEvent.DocumentCreated(
+                        creation.documentId,
+                        creation.tagId
+                    )
+                )
+            },
+        )
+        DocumentToolsHandler(
+            viewModel = toolsViewModel,
+            onNavigateBack = viewModel::goBack,
+            onNavigateSignatures = { viewModel.navigateTo(AppRoute.Signatures) },
+            onNavigateSignatureEditor = { viewModel.navigateTo(AppRoute.DocumentSignature(it)) },
+            onNavigateMergeEditor = { viewModel.navigateTo(AppRoute.DocumentMerge(it)) },
+            onNavigateEditorTool = { documentId, tool ->
+                viewModel.navigateTo(AppRoute.DocumentEditorTool(documentId, tool))
+            },
+            onEditorToolApplied = { documentId, tool ->
+                if (viewModel.backStack.lastOrNull() == AppRoute.DocumentEditorTool(
+                        documentId,
+                        tool
+                    )
+                ) {
+                    viewModel.goBack()
+                }
+            },
+            onMergeCompleted = { documentId ->
+                if (viewModel.backStack.lastOrNull() == AppRoute.DocumentMerge(documentId)) viewModel.goBack()
+            },
+            onNavigatePasswordSettings = { viewModel.navigateTo(AppRoute.PasswordSettings) },
+        )
+        PdfImportHandler(
+            viewModel = importViewModel,
+            actionsViewModel = actionsViewModel,
+            defaultTagId = documentsState.selectedTagId,
+            vault = vault,
+            showDialogs = libraryActionsVisible || currentRoute is AppRoute.PdfUtilityTool,
+            onPasswordSettings = { viewModel.navigateTo(AppRoute.PasswordSettings) },
+            onToolImported = { id, destination ->
+                documentsViewModel.onEvent(DocumentsEvent.DocumentCreated(id, null))
+                when (destination) {
+                    PdfImportDestination.EXTRACT_PAGES, PdfImportDestination.PDF_TO_IMAGES,
+                    PdfImportDestination.COMPRESS_PDF -> {
+                        val utility = when (destination) {
+                            PdfImportDestination.EXTRACT_PAGES -> PdfUtility.EXTRACT_PAGES
+                            PdfImportDestination.PDF_TO_IMAGES -> PdfUtility.PDF_TO_IMAGES
+                            else -> PdfUtility.COMPRESS_PDF
+                        }
+                        utilityImportedTool = utility
+                        utilityImportedDocumentId = id
+                        if (viewModel.backStack.lastOrNull() != AppRoute.PdfUtilityTool(utility)) {
+                            viewModel.navigateTo(AppRoute.PdfUtilityTool(utility))
+                        }
+                    }
+
+                    else -> {
+                        val destinationRoute = when (destination) {
+                            PdfImportDestination.FILL_PAGE -> AppRoute.DocumentEditorTool(
+                                id,
+                                DocumentTool.FORMS
+                            )
+
+                            PdfImportDestination.SIGN -> AppRoute.DocumentSignature(id)
+                            else -> AppRoute.DocumentViewer(id)
+                        }
+                        if (viewModel.backStack.lastOrNull() != destinationRoute) {
+                            val origin = when (destination) {
+                                PdfImportDestination.SIGN -> DocumentToolOrigin.SIGNATURE
+                                PdfImportDestination.FILL_PAGE -> DocumentToolOrigin.FILL_PAGE
+                                else -> null
                             }
-                        },
-                        onImportForSign = { importForTool(PdfImportDestination.SIGN) },
-                        onUtility = { if (canStartDocumentAction) viewModel.navigateTo(AppRoute.PdfUtilityTool(it)) },
-                        onEdit = { id, tool ->
-                            if (canStartDocumentAction) {
-                                viewModel.navigateTo(AppRoute.DocumentViewer(id, toolOrigin =
-                                    DocumentToolOrigin.FILL_PAGE.takeIf { tool == DocumentTool.FORMS }))
-                                if (tool != null) viewModel.navigateTo(AppRoute.DocumentEditorTool(id, tool))
-                            }
-                        },
-                        onImportForEditor = { tool -> importForTool(if (tool == DocumentTool.FORMS)
-                            PdfImportDestination.FILL_PAGE else PdfImportDestination.EDITOR) },
-                        onRetryDocuments = { documentsViewModel.onEvent(DocumentsEvent.RetryLoad) },
-                        snackbarHost = { AppToastHost(toast) },
-                        banner = {
-                            if (currentRoute == AppRoute.Tools && !showSignaturePicker &&
-                                drawerState.currentValue == DrawerValue.Closed &&
-                                drawerState.targetValue == DrawerValue.Closed
-                            ) ToolsBannerAd()
-                        },
-                    )
-                }
-                entry<AppRoute.PdfUtilityTool> { route ->
-                    PdfUtilityRoute(
-                        tool = route.tool,
-                        onBack = viewModel::goBack,
-                        onImport = {
-                            when (route.tool) {
-                                PdfUtility.EXTRACT_PAGES -> importForTool(PdfImportDestination.EXTRACT_PAGES)
-                                PdfUtility.PDF_TO_IMAGES -> importForTool(PdfImportDestination.PDF_TO_IMAGES)
-                                PdfUtility.COMPRESS_PDF -> importForTool(PdfImportDestination.COMPRESS_PDF)
-                                else -> importPdf()
-                            }
-                        },
-                        importBusy = importState.isActive,
-                        actionsViewModel = actionsViewModel,
-                        importedDocumentId = utilityImportedDocumentId.takeIf { utilityImportedTool == route.tool },
-                        onImportedSelected = {
-                            utilityImportedDocumentId = null
-                            utilityImportedTool = null
-                        },
-                        onOpenDocument = { id -> viewModel.navigateTo(AppRoute.DocumentReader(id)) },
-                    )
-                }
-                entry<AppRoute.DocumentCertificates> { DocumentCertificatesRoute(onBack = viewModel::goBack) }
-                entry<AppRoute.DocumentSearch> {
-                    DocumentSearchRoute(
-                        onBack = viewModel::goBack,
-                        onOpenDocument = { documentId, pageNumber ->
-                            viewModel.navigateTo(AppRoute.DocumentReader(documentId, pageNumber))
-                        },
-                    )
-                }
-                entry<AppRoute.DocumentReader> { route ->
-                    DocumentReaderRoute(
-                        documentId = route.documentId,
-                        initialPageNumber = route.initialPageNumber,
-                        isActive = currentRoute == route,
-                        viewModel = viewerViewModel,
-                        readerViewModel = readerViewModel,
-                        actionsViewModel = actionsViewModel,
-                        onNavigationBack = viewModel::goBack,
-                        onEdit = { pageNumber ->
-                            viewModel.navigateTo(AppRoute.DocumentViewer(route.documentId, pageNumber))
-                        },
-                        onNavigatePasswordSettings = { viewModel.navigateTo(AppRoute.PasswordSettings) },
-                    )
-                }
-                entry<AppRoute.DocumentViewer> { route ->
-                    DocumentViewerRoute(
-                        documentId = route.documentId,
-                        initialPageNumber = route.initialPageNumber,
-                        isActive = currentRoute == route,
-                        saveAdOrigin = when (route.toolOrigin) {
-                            DocumentToolOrigin.SIGNATURE -> RewardedTool.SIGNATURE
-                            DocumentToolOrigin.FILL_PAGE -> RewardedTool.FILL_PAGE
-                            null -> null
-                        },
-                        viewModel = viewerViewModel,
-                        actionsViewModel = actionsViewModel,
-                        toolsViewModel = toolsViewModel,
-                        onNavigationBack = viewModel::goBack,
-                        banner = {
-                            if (currentRoute == route && drawerState.currentValue == DrawerValue.Closed &&
-                                drawerState.targetValue == DrawerValue.Closed
-                            ) EditorBannerAd()
-                        },
-                    )
-                }
-                entry<AppRoute.DocumentSignature> { route ->
-                    DocumentSignatureRoute(
-                        documentId = route.documentId,
-                        viewerViewModel = viewerViewModel,
-                        toolsViewModel = toolsViewModel,
-                        isActive = currentRoute == route,
-                        onBack = viewModel::goBack,
-                    )
-                }
-                entry<AppRoute.DocumentMerge> { route ->
-                    DocumentMergeDestination(
-                        documentId = route.documentId,
-                        documentsState = documentsState,
-                        canStart = canStartDocumentAction,
-                        viewerViewModel = viewerViewModel,
-                        toolsViewModel = toolsViewModel,
-                        actionsViewModel = actionsViewModel,
-                        mergeViewModel = mergeViewModel,
-                        isActive = currentRoute == route,
-                        onRetryDocuments = { documentsViewModel.onEvent(DocumentsEvent.RetryLoad) },
-                        onOpenDocument = { id -> viewModel.navigateTo(AppRoute.DocumentReader(id)) },
-                        onBack = viewModel::goBack,
-                    )
-                }
-                entry<AppRoute.DocumentEditorTool> { route ->
-                    DocumentEditorToolRoute(
-                        documentId = route.documentId,
-                        tool = route.tool,
-                        viewerViewModel = viewerViewModel,
-                        toolsViewModel = toolsViewModel,
-                        isActive = currentRoute == route,
-                        onBack = viewModel::goBack,
-                    )
-                }
-                entry<AppRoute.Trash> { TrashRoute(onBack = viewModel::goBack) }
-                entry<AppRoute.Tags> {
-                    TagsRoute(
-                        onNavigationBack = viewModel::goBack,
-                        onCreateTag = { viewModel.navigateTo(AppRoute.TagEditor()) },
-                        onEditTag = { id -> viewModel.navigateTo(AppRoute.TagEditor(id)) },
-                    )
-                }
-                entry<AppRoute.TagEditor> { route ->
-                    TagEditorRoute(tagId = route.tagId, onBack = viewModel::goBack)
-                }
-                entry<AppRoute.Signatures> { SignaturesScreen(onBack = viewModel::goBack) }
-                entry<AppRoute.Premium> { PremiumRoute(onBack = viewModel::goBack) }
-                entry<AppRoute.Settings> {
-                    SettingsDestination(
-                        section = SettingsSection.HOME, onBack = viewModel::goBack,
-                        onPersonalization = { viewModel.navigateTo(AppRoute.Personalization) },
-                        onPdf = { viewModel.navigateTo(AppRoute.PdfPreferences) },
-                        onBackup = { viewModel.navigateTo(AppRoute.DriveBackup) },
-                        onLanguage = { viewModel.navigateTo(AppRoute.LanguageSettings) },
-                        onPremium = { viewModel.navigateTo(AppRoute.Premium) },
-                    )
-                }
-                entry<AppRoute.LanguageSettings> { LanguageSettingsRoute(onBack = viewModel::goBack) }
-                entry<AppRoute.Personalization> {
-                    SettingsDestination(section = SettingsSection.PERSONALIZATION, onBack = viewModel::goBack)
-                }
-                entry<AppRoute.PdfPreferences> {
-                    SettingsDestination(
-                        section = SettingsSection.PDF, onBack = viewModel::goBack,
-                        onPremium = { viewModel.navigateTo(AppRoute.Premium) },
-                    )
-                }
-                // Older saved back stacks can still contain this retired destination.
-                entry<AppRoute.PasswordSettings> {
-                    LaunchedEffect(Unit) { viewModel.goBack() }
-                }
-                entry<AppRoute.DriveBackup> {
-                    DriveBackupRoute(
-                        onBack = viewModel::goBack,
-                        onPremium = { viewModel.navigateTo(AppRoute.Premium) },
-                    )
+                            viewModel.navigateTo(AppRoute.DocumentViewer(id, toolOrigin = origin))
+                            if (destinationRoute !is AppRoute.DocumentViewer) viewModel.navigateTo(
+                                destinationRoute
+                            )
+                        }
+                    }
                 }
             },
         )
-        if (currentRoute != AppRoute.Premium) {
-            DocumentActionOverlays(actionsState, actionsViewModel::onDocumentAction)
-        }
-        AppToastHost(
-            widgetToast,
-            Modifier.align(Alignment.BottomCenter).safeDrawingPadding().imePadding(),
+        DocumentQuickActionsHost(
+            showSignaturePicker = showSignaturePicker && libraryActionsVisible,
+            onDismissSignaturePicker = { showSignaturePicker = false },
+            documents = documentsState.documents,
+            isLoading = documentsState.isLoading,
+            loadError = documentsState.loadError,
+            onRetry = { documentsViewModel.onEvent(DocumentsEvent.RetryLoad) },
+            onImport = { importForTool(PdfImportDestination.SIGN) },
+            onSign = { documentId ->
+                viewModel.navigateTo(
+                    AppRoute.DocumentViewer(
+                        documentId,
+                        toolOrigin = DocumentToolOrigin.SIGNATURE
+                    )
+                )
+                viewModel.navigateTo(AppRoute.DocumentSignature(documentId))
+            },
+            actionsViewModel = actionsViewModel,
+            mergeViewModel = mergeViewModel,
+            vault = vault,
         )
+        AdaptiveNavigationFrame(
+            currentRoute = currentRoute,
+            drawerState = drawerState,
+            navigationEnabled = canStartDocumentAction,
+            onNavigate = viewModel::navigateToTopLevel,
+            onImportPdf = importPdf,
+            drawerContent = { permanent ->
+                AppNavigationDrawer(
+                    currentRoute = currentRoute,
+                    onClose = {
+                        if (canStartDocumentAction) scope.launch {
+                            drawerState.close()
+                            viewModel.navigateToTopLevel(AppRoute.Documents)
+                        }
+                    },
+                    onImportPdf = importPdf,
+                    onNavigate = { route ->
+                        if (canStartDocumentAction) {
+                            if (permanent) viewModel.navigateToTopLevel(route) else navigate(route)
+                        }
+                    },
+                    permanent = permanent,
+                    navigationEnabled = canStartDocumentAction,
+                )
+            },
+        ) { hasPersistentNavigation ->
+            Box(Modifier.fillMaxSize()) {
+                NavDisplay(
+                    backStack = viewModel.backStack,
+                    entryDecorators = listOf(
+                        rememberSaveableStateHolderNavEntryDecorator(),
+                        rememberViewModelStoreNavEntryDecorator(),
+                    ),
+                    modifier = Modifier.fillMaxSize(),
+                    onBack = {
+                        if (currentRoute is AppRoute.DocumentViewer) toolsViewModel.onEvent(
+                            DocumentToolsEvent.RequestBack
+                        )
+                        else viewModel.goBack()
+                    },
+                    entryProvider = entryProvider {
+                        entry<AppRoute.Documents> {
+                            DocumentsRoute(
+                                viewModel = documentsViewModel,
+                                actionsViewModel = actionsViewModel,
+                                onOpenMenu = { scope.launch { drawerState.open() } },
+                                showNavigationMenu = !hasPersistentNavigation,
+                                onImportPdf = importPdf,
+                                onSearch = { viewModel.navigateTo(AppRoute.DocumentSearch) },
+                                onAllTools = {
+                                    if (canStartDocumentAction) viewModel.navigateTo(
+                                        AppRoute.Tools
+                                    )
+                                },
+                                onMergePdfs = {
+                                    if (canStartDocumentAction) viewModel.navigateTo(
+                                        AppRoute.DocumentMerge()
+                                    )
+                                },
+                                onSignDocument = {
+                                    if (canStartDocumentAction) showSignaturePicker = true
+                                },
+                                onOpenDocument = { viewModel.navigateTo(AppRoute.DocumentReader(it)) },
+                                onFileAction = { document, action ->
+                                    if (canStartDocumentAction) {
+                                        when (action) {
+                                            DocumentFileAction.SHARE -> actionsViewModel.onDocumentAction(
+                                                DocumentActionEvent.Share(document),
+                                            )
+
+                                            DocumentFileAction.COPY_TO_DRIVE -> actionsViewModel.onDocumentAction(
+                                                DocumentActionEvent.CopyToDrive(document),
+                                            )
+
+                                            DocumentFileAction.EXPORT_PDF -> actionsViewModel.onDocumentAction(
+                                                DocumentActionEvent.Download(document),
+                                            )
+
+                                            DocumentFileAction.RENAME -> actionsViewModel.onDocumentAction(
+                                                DocumentActionEvent.EditMetadata(document),
+                                            )
+
+                                            DocumentFileAction.DELETE -> actionsViewModel.onDocumentAction(
+                                                DocumentActionEvent.RequestDelete(document),
+                                            )
+
+                                            DocumentFileAction.PRINT -> actionsViewModel.onDocumentAction(
+                                                DocumentActionEvent.Print(document),
+                                            )
+
+                                            DocumentFileAction.VIEW -> viewModel.navigateTo(
+                                                AppRoute.DocumentReader(
+                                                    document.id
+                                                )
+                                            )
+
+                                            DocumentFileAction.EDIT_SCAN -> viewModel.navigateTo(
+                                                AppRoute.DocumentViewer(document.id)
+                                            )
+
+                                            DocumentFileAction.MERGE -> {
+                                                viewModel.navigateTo(
+                                                    AppRoute.DocumentViewer(
+                                                        document.id
+                                                    )
+                                                )
+                                                viewModel.navigateTo(AppRoute.DocumentMerge(document.id))
+                                            }
+
+                                            DocumentFileAction.SET_PASSWORD -> {
+                                                viewModel.navigateTo(
+                                                    AppRoute.DocumentViewer(
+                                                        document.id
+                                                    )
+                                                )
+                                                viewModel.navigateTo(
+                                                    AppRoute.DocumentEditorTool(
+                                                        document.id,
+                                                        DocumentTool.PROTECTION
+                                                    )
+                                                )
+                                            }
+
+                                            DocumentFileAction.FILL_AND_SIGN -> fillAndSignDocumentId =
+                                                document.id
+
+                                            DocumentFileAction.COMPRESS_PDF -> viewModel.navigateTo(
+                                                AppRoute.PdfUtilityTool(
+                                                    PdfUtility.COMPRESS_PDF,
+                                                    document.id
+                                                ),
+                                            )
+
+                                            DocumentFileAction.SAVE_AS_JPEG -> viewModel.navigateTo(
+                                                AppRoute.PdfUtilityTool(
+                                                    PdfUtility.PDF_TO_IMAGES,
+                                                    document.id,
+                                                    PdfImageFormat.JPEG
+                                                ),
+                                            )
+                                        }
+                                    }
+                                },
+                                adsEnabled = currentRoute == AppRoute.Documents && canStartDocumentAction &&
+                                        !showSignaturePicker && fillAndSignDocumentId == null && drawerState.currentValue == DrawerValue.Closed &&
+                                        drawerState.targetValue == DrawerValue.Closed,
+                            )
+                        }
+                        entry<AppRoute.Tools> {
+                            val toast = rememberDocumentToastState(actionsState.message) {
+                                actionsViewModel.onDocumentAction(DocumentActionEvent.DismissMessage)
+                            }
+                            ToolsHubScreen(
+                                documents = documentsState,
+                                enabled = canStartDocumentAction,
+                                onBack = viewModel::goBack,
+                                onImport = importPdf,
+                                onMerge = {
+                                    if (canStartDocumentAction) viewModel.navigateTo(
+                                        AppRoute.DocumentMerge()
+                                    )
+                                },
+                                onSignDocument = { id ->
+                                    if (canStartDocumentAction) {
+                                        viewModel.navigateTo(
+                                            AppRoute.DocumentViewer(
+                                                id,
+                                                toolOrigin = DocumentToolOrigin.SIGNATURE
+                                            )
+                                        )
+                                        viewModel.navigateTo(AppRoute.DocumentSignature(id))
+                                    }
+                                },
+                                onImportForSign = { importForTool(PdfImportDestination.SIGN) },
+                                onUtility = {
+                                    if (canStartDocumentAction) viewModel.navigateTo(
+                                        AppRoute.PdfUtilityTool(it)
+                                    )
+                                },
+                                onEdit = { id, tool ->
+                                    if (canStartDocumentAction) {
+                                        viewModel.navigateTo(
+                                            AppRoute.DocumentViewer(
+                                                id, toolOrigin =
+                                                    DocumentToolOrigin.FILL_PAGE.takeIf { tool == DocumentTool.FORMS })
+                                        )
+                                        if (tool != null) viewModel.navigateTo(
+                                            AppRoute.DocumentEditorTool(
+                                                id,
+                                                tool
+                                            )
+                                        )
+                                    }
+                                },
+                                onImportForEditor = { tool ->
+                                    importForTool(
+                                        if (tool == DocumentTool.FORMS)
+                                            PdfImportDestination.FILL_PAGE else PdfImportDestination.EDITOR
+                                    )
+                                },
+                                onRetryDocuments = { documentsViewModel.onEvent(DocumentsEvent.RetryLoad) },
+                                snackbarHost = { AppToastHost(toast) },
+                                banner = {
+                                    if (currentRoute == AppRoute.Tools && !showSignaturePicker &&
+                                        drawerState.currentValue == DrawerValue.Closed &&
+                                        drawerState.targetValue == DrawerValue.Closed
+                                    ) ToolsBannerAd()
+                                },
+                            )
+                        }
+                        entry<AppRoute.PdfUtilityTool> { route ->
+                            PdfUtilityRoute(
+                                tool = route.tool,
+                                onBack = viewModel::goBack,
+                                onImport = {
+                                    when (route.tool) {
+                                        PdfUtility.EXTRACT_PAGES -> importForTool(
+                                            PdfImportDestination.EXTRACT_PAGES
+                                        )
+
+                                        PdfUtility.PDF_TO_IMAGES -> importForTool(
+                                            PdfImportDestination.PDF_TO_IMAGES
+                                        )
+
+                                        PdfUtility.COMPRESS_PDF -> importForTool(
+                                            PdfImportDestination.COMPRESS_PDF
+                                        )
+
+                                        else -> importPdf()
+                                    }
+                                },
+                                importBusy = importState.isActive,
+                                actionsViewModel = actionsViewModel,
+                                importedDocumentId = utilityImportedDocumentId.takeIf { utilityImportedTool == route.tool },
+                                initialDocumentId = route.documentId,
+                                initialImageFormat = route.imageFormat,
+                                onImportedSelected = {
+                                    utilityImportedDocumentId = null
+                                    utilityImportedTool = null
+                                },
+                                onOpenDocument = { id ->
+                                    viewModel.navigateTo(
+                                        AppRoute.DocumentReader(
+                                            id
+                                        )
+                                    )
+                                },
+                            )
+                        }
+                        entry<AppRoute.DocumentCertificates> { DocumentCertificatesRoute(onBack = viewModel::goBack) }
+                        entry<AppRoute.DocumentSearch> {
+                            DocumentSearchRoute(
+                                onBack = viewModel::goBack,
+                                onOpenDocument = { documentId, pageNumber ->
+                                    viewModel.navigateTo(
+                                        AppRoute.DocumentReader(
+                                            documentId,
+                                            pageNumber
+                                        )
+                                    )
+                                },
+                            )
+                        }
+                        entry<AppRoute.DocumentReader> { route ->
+                            DocumentReaderRoute(
+                                documentId = route.documentId,
+                                initialPageNumber = route.initialPageNumber,
+                                isActive = currentRoute == route,
+                                viewModel = viewerViewModel,
+                                readerViewModel = readerViewModel,
+                                actionsViewModel = actionsViewModel,
+                                onNavigationBack = viewModel::goBack,
+                                onEdit = { pageNumber ->
+                                    viewModel.navigateTo(
+                                        AppRoute.DocumentViewer(
+                                            route.documentId,
+                                            pageNumber
+                                        )
+                                    )
+                                },
+                                onNavigatePasswordSettings = { viewModel.navigateTo(AppRoute.PasswordSettings) },
+                            )
+                        }
+                        entry<AppRoute.DocumentViewer> { route ->
+                            DocumentViewerRoute(
+                                documentId = route.documentId,
+                                initialPageNumber = route.initialPageNumber,
+                                isActive = currentRoute == route,
+                                saveAdOrigin = when (route.toolOrigin) {
+                                    DocumentToolOrigin.SIGNATURE -> RewardedTool.SIGNATURE
+                                    DocumentToolOrigin.FILL_PAGE -> RewardedTool.FILL_PAGE
+                                    null -> null
+                                },
+                                viewModel = viewerViewModel,
+                                actionsViewModel = actionsViewModel,
+                                toolsViewModel = toolsViewModel,
+                                onNavigationBack = viewModel::goBack,
+                                banner = {
+                                    if (currentRoute == route && drawerState.currentValue == DrawerValue.Closed &&
+                                        drawerState.targetValue == DrawerValue.Closed
+                                    ) EditorBannerAd()
+                                },
+                            )
+                        }
+                        entry<AppRoute.DocumentSignature> { route ->
+                            DocumentSignatureRoute(
+                                documentId = route.documentId,
+                                viewerViewModel = viewerViewModel,
+                                toolsViewModel = toolsViewModel,
+                                isActive = currentRoute == route,
+                                onBack = viewModel::goBack,
+                            )
+                        }
+                        entry<AppRoute.DocumentMerge> { route ->
+                            DocumentMergeDestination(
+                                documentId = route.documentId,
+                                documentsState = documentsState,
+                                canStart = canStartDocumentAction,
+                                viewerViewModel = viewerViewModel,
+                                toolsViewModel = toolsViewModel,
+                                actionsViewModel = actionsViewModel,
+                                mergeViewModel = mergeViewModel,
+                                isActive = currentRoute == route,
+                                onRetryDocuments = { documentsViewModel.onEvent(DocumentsEvent.RetryLoad) },
+                                onOpenDocument = { id ->
+                                    viewModel.navigateTo(
+                                        AppRoute.DocumentReader(
+                                            id
+                                        )
+                                    )
+                                },
+                                onBack = viewModel::goBack,
+                            )
+                        }
+                        entry<AppRoute.DocumentEditorTool> { route ->
+                            DocumentEditorToolRoute(
+                                documentId = route.documentId,
+                                tool = route.tool,
+                                viewerViewModel = viewerViewModel,
+                                toolsViewModel = toolsViewModel,
+                                isActive = currentRoute == route,
+                                onBack = viewModel::goBack,
+                            )
+                        }
+                        entry<AppRoute.Trash> { TrashRoute(onBack = viewModel::goBack) }
+                        entry<AppRoute.Tags> {
+                            TagsRoute(
+                                onNavigationBack = viewModel::goBack,
+                                onCreateTag = { viewModel.navigateTo(AppRoute.TagEditor()) },
+                                onEditTag = { id -> viewModel.navigateTo(AppRoute.TagEditor(id)) },
+                            )
+                        }
+                        entry<AppRoute.TagEditor> { route ->
+                            TagEditorRoute(tagId = route.tagId, onBack = viewModel::goBack)
+                        }
+                        entry<AppRoute.Signatures> { SignaturesScreen(onBack = viewModel::goBack) }
+                        entry<AppRoute.Premium> { PremiumRoute(onBack = viewModel::goBack) }
+                        entry<AppRoute.Settings> {
+                            SettingsDestination(
+                                section = SettingsSection.HOME, onBack = viewModel::goBack,
+                                onPersonalization = { viewModel.navigateTo(AppRoute.Personalization) },
+                                onPdf = { viewModel.navigateTo(AppRoute.PdfPreferences) },
+                                onBackup = { viewModel.navigateTo(AppRoute.DriveBackup) },
+                                onLanguage = { viewModel.navigateTo(AppRoute.LanguageSettings) },
+                                onPremium = { viewModel.navigateTo(AppRoute.Premium) },
+                            )
+                        }
+                        entry<AppRoute.LanguageSettings> { LanguageSettingsRoute(onBack = viewModel::goBack) }
+                        entry<AppRoute.Personalization> {
+                            SettingsDestination(
+                                section = SettingsSection.PERSONALIZATION,
+                                onBack = viewModel::goBack
+                            )
+                        }
+                        entry<AppRoute.PdfPreferences> {
+                            SettingsDestination(
+                                section = SettingsSection.PDF, onBack = viewModel::goBack,
+                                onPremium = { viewModel.navigateTo(AppRoute.Premium) },
+                            )
+                        }
+                        // Older saved back stacks can still contain this retired destination.
+                        entry<AppRoute.PasswordSettings> {
+                            LaunchedEffect(Unit) { viewModel.goBack() }
+                        }
+                        entry<AppRoute.DriveBackup> {
+                            DriveBackupRoute(
+                                onBack = viewModel::goBack,
+                                onPremium = { viewModel.navigateTo(AppRoute.Premium) },
+                            )
+                        }
+                    },
+                )
+                if (currentRoute != AppRoute.Premium) {
+                    DocumentActionOverlays(actionsState, actionsViewModel::onDocumentAction)
+                }
+                AppToastHost(
+                    widgetToast,
+                    Modifier
+                        .align(Alignment.BottomCenter)
+                        .safeDrawingPadding()
+                        .imePadding(),
+                )
+            }
         }
-    }
     }
 }

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="document_sheet_tools">أدوات PDF</string>
+    <string name="document_sheet_save">حفظ وإرسال</string>
+    <string name="document_sheet_organize">تنظيم</string>
+    <string name="document_sheet_copy_to_drive">نسخ إلى Google Drive</string>
+    <string name="document_sheet_export_pdf">تصدير PDF</string>
+    <string name="document_sheet_merge">دمج الملفات</string>
+    <string name="document_sheet_password">تعيين كلمة مرور</string>
+    <string name="document_sheet_compress">ضغط PDF</string>
+    <string name="document_sheet_fill_sign">تعبئة وتوقيع</string>
+    <string name="document_sheet_jpeg">حفظ الصفحات بصيغة JPEG</string>
+    <string name="document_sheet_edit_scan">تعديل المسح الضوئي</string>
+    <string name="document_sheet_rename">إعادة تسمية</string>
+    <string name="document_sheet_print">طباعة</string>
+    <string name="document_sheet_view">عرض</string>
+    <string name="document_sheet_delete">حذف</string>
+    <string name="document_sheet_close">إغلاق خيارات المستند</string>
+    <string name="document_sheet_details">PDF · %1$s · %2$s</string>
+</resources>

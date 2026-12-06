@@ -81,7 +81,7 @@ internal fun LanguageSettingsScreen(
     val bidi = remember(displayLocale) { BidiFormatter.getInstance(displayLocale) }
     Scaffold(
         modifier = modifier.fillMaxSize(),
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        containerColor = MaterialTheme.colorScheme.surface,
         topBar = {
             TopAppBar(
                 title = {

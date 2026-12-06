@@ -9,5 +9,7 @@ enum class DocumentMessage {
     PREPARE_ERROR,
     EXPORT_ERROR,
     SHARE_ERROR,
+    DRIVE_ERROR,
+    PRINT_ERROR,
     DELETE_ERROR,
 }

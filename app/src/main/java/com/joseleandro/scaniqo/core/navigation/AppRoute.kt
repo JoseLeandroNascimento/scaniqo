@@ -1,6 +1,7 @@
 package com.joseleandro.scaniqo.core.navigation
 
 import androidx.navigation3.runtime.NavKey
+import com.joseleandro.scaniqo.domain.model.PdfImageFormat
 import com.joseleandro.scaniqo.domain.model.PdfUtility
 import com.joseleandro.scaniqo.ui.documentEditor.model.DocumentTool
 import kotlinx.serialization.SerialName
@@ -26,7 +27,11 @@ sealed interface AppRoute : NavKey {
 
     @Serializable
     @SerialName("pdf_utility")
-    data class PdfUtilityTool(val tool: PdfUtility) : AppRoute
+    data class PdfUtilityTool(
+        val tool: PdfUtility,
+        val documentId: Long? = null,
+        val imageFormat: PdfImageFormat? = null,
+    ) : AppRoute
 
     @Serializable
     @SerialName("document_certificates")

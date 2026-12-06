@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="500" viewBox="0 0 1024 500" role="img" aria-labelledby="title description">
+  <title id="title">Scaniqo — Seus documentos, do papel ao PDF</title>
+  <desc id="description">Banner do Scaniqo com fundo azul-petróleo, texto à esquerda e uma ilustração de documento digital à direita.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#06364A"/>
+      <stop offset="1" stop-color="#10555D"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFDF6"/>
+      <stop offset="1" stop-color="#FFF1DA"/>
+    </linearGradient>
+    <filter id="shadow" x="-40%" y="-30%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="14" stdDeviation="15" flood-color="#022630" flood-opacity=".24"/>
+    </filter>
+  </defs>
+  <rect width="1024" height="500" fill="url(#background)"/>
+  <circle cx="844" cy="245" r="263" fill="#71E2C3" opacity=".035"/>
+  <circle cx="844" cy="245" r="207" fill="none" stroke="#71E2C3" stroke-width="1" opacity=".10"/>
+  <circle cx="844" cy="245" r="167" fill="none" stroke="#71E2C3" stroke-width="1" opacity=".08"/>
+  <path d="M0 452C194 408 296 550 536 490" fill="none" stroke="#71E2C3" stroke-width="1.5" opacity=".12"/>
+  <g transform="translate(72 99) scale(.82) translate(-24 -24)">
+    <path d="M31,40V36Q31,31 36,31H40M77,68V72Q77,77 72,77H68" fill="none" stroke="#71E2C3" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="rotate(-8 54 54)">
+      <path d="M42,30H59L73,44V68Q73,76 65,76H42Q34,76 34,68V38Q34,30 42,30Z" fill="#FFF9EC"/>
+      <path d="M59,30L73,44H65Q59,44 59,38Z" fill="#FF866F"/>
+      <path d="M43 41H50" fill="none" stroke="#7DABA8" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M44.5 49.5V53" fill="none" stroke="#06364A" stroke-width="3.6" stroke-linecap="round"/>
+      <path d="M57 52Q60 48.5 63 52" fill="none" stroke="#06364A" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M45.5 61Q53.5 68.5 62 60" fill="none" stroke="#06364A" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="132" y="135" fill="#FFF9EC" font-size="31" font-weight="600" letter-spacing="-.7">Scaniqo</text>
+    <text x="76" y="224" fill="#FFF9EC" font-size="48" font-weight="700" letter-spacing="-1.5">Seus documentos,</text>
+    <text x="76" y="284" fill="#71E2C3" font-size="48" font-weight="700" letter-spacing="-1.5">do papel ao PDF.</text>
+    <text x="78" y="337" fill="#C4DEDC" font-size="23" font-weight="400">Digitalize. Preencha. Organize.</text>
+  </g>
+  <g transform="rotate(8 789 250)">
+    <rect x="682" y="122" width="215" height="276" rx="22" fill="#71E2C3" opacity=".14"/>
+    <rect x="669" y="110" width="215" height="276" rx="22" fill="#71E2C3" opacity=".18"/>
+  </g>
+  <g filter="url(#shadow)">
+    <path d="M678 107H814L874 167V360Q874 382 852 382H678Q656 382 656 360V129Q656 107 678 107Z" fill="url(#paper)"/>
+    <path d="M814 107L874 167H836Q814 167 814 145Z" fill="#FF866F"/>
+    <rect x="686" y="157" width="72" height="10" rx="5" fill="#06364A"/>
+    <rect x="686" y="197" width="145" height="7" rx="3.5" fill="#C4D5CF"/>
+    <rect x="686" y="219" width="145" height="7" rx="3.5" fill="#C4D5CF"/>
+    <rect x="686" y="241" width="102" height="7" rx="3.5" fill="#C4D5CF"/>
+    <path d="M687 289C712 262 721 266 707 288C698 302 706 310 723 292C738 277 726 308 744 294C755 286 758 293 773 293" fill="none" stroke="#236B70" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="686" y="327" width="77" height="31" rx="9" fill="#06364A"/>
+    <text x="724.5" y="349" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="1.5" fill="#FFF9EC">PDF</text>
+    <circle cx="826" cy="343" r="17" fill="#71E2C3"/>
+    <path d="M819 343L824 348L834 337" fill="none" stroke="#06364A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M632 160V116Q632 85 663 85H707M823 406H867Q898 406 898 375V331" fill="none" stroke="#71E2C3" stroke-width="6" stroke-linecap="round"/>
+</svg>

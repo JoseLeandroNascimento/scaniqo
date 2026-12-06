@@ -1,7 +1,6 @@
 package com.joseleandro.scaniqo.ui.documents.components
 
 import com.joseleandro.scaniqo.core.resources.R as CoreResourcesR
-import com.joseleandro.scaniqo.feature.library.R
 
 import android.content.res.Configuration
 import androidx.compose.foundation.BorderStroke
@@ -17,14 +16,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -49,6 +47,7 @@ import com.joseleandro.scaniqo.domain.model.TagModel
 import com.joseleandro.scaniqo.ui.documentCommon.components.DocumentTagLabel
 import com.joseleandro.scaniqo.ui.documentCommon.components.DocumentThumbnail
 import com.joseleandro.scaniqo.ui.documentCommon.event.DocumentActionEvent
+import com.joseleandro.scaniqo.ui.documents.event.DocumentFileAction
 
 @Composable
 internal fun DocumentCard(
@@ -60,6 +59,7 @@ internal fun DocumentCard(
     onEvent: (DocumentActionEvent) -> Unit,
     modifier: Modifier = Modifier,
     showLargePreview: Boolean = false,
+    onFileAction: (DocumentFileAction) -> Unit = {},
 ) {
     val dark = MaterialTheme.colorScheme.surface.luminance() < .5f
     Surface(
@@ -99,6 +99,7 @@ internal fun DocumentCard(
                     actionsEnabled = actionsEnabled,
                     onOpen = onOpen,
                     onEvent = onEvent,
+                    onFileAction = onFileAction,
                     modifier = Modifier.padding(12.dp),
                 )
             }
@@ -131,6 +132,7 @@ internal fun DocumentCard(
                         actionsEnabled = actionsEnabled,
                         onOpen = onOpen,
                         onEvent = onEvent,
+                        onFileAction = onFileAction,
                         modifier = Modifier.weight(1f),
                     )
                 }
@@ -148,8 +150,12 @@ private fun DocumentCardDetails(
     onOpen: () -> Unit,
     onEvent: (DocumentActionEvent) -> Unit,
     modifier: Modifier = Modifier,
+    onFileAction: (DocumentFileAction) -> Unit = {},
 ) {
-    var showMenu by remember(document.id) { mutableStateOf(false) }
+    var showActions by remember(document.id) { mutableStateOf(false) }
+    LaunchedEffect(actionsEnabled, isBusy) {
+        if (!actionsEnabled || isBusy) showActions = false
+    }
     Column(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -170,7 +176,7 @@ private fun DocumentCardDetails(
             )
             Box {
                 IconButton(
-                    onClick = { showMenu = true },
+                    onClick = { showActions = true },
                     enabled = actionsEnabled && !isBusy,
                     modifier = Modifier.size(48.dp),
                 ) {
@@ -187,63 +193,7 @@ private fun DocumentCardDetails(
                         )
                     }
                 }
-                DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
-                    DropdownMenuItem(
-                        text = { Text(stringResource(R.string.document_edit)) },
-                        leadingIcon = { Icon(painterResource(CoreResourcesR.drawable.edit_24px), null) },
-                        onClick = { showMenu = false; onOpen() },
-                    )
-                    DropdownMenuItem(
-                        text = { Text(stringResource(CoreResourcesR.string.document_download)) },
-                        leadingIcon = {
-                            Icon(
-                                painterResource(CoreResourcesR.drawable.ic_document_download),
-                                null
-                            )
-                        },
-                        onClick = {
-                            showMenu = false; onEvent(
-                            DocumentActionEvent.Download(
-                                document
-                            )
-                        )
-                        },
-                    )
-                    DropdownMenuItem(
-                        text = { Text(stringResource(CoreResourcesR.string.document_share)) },
-                        leadingIcon = {
-                            Icon(
-                                painterResource(CoreResourcesR.drawable.ic_document_share),
-                                null
-                            )
-                        },
-                        onClick = {
-                            showMenu = false; onEvent(DocumentActionEvent.Share(document))
-                        },
-                    )
-                    DropdownMenuItem(
-                        text = {
-                            Text(
-                                stringResource(CoreResourcesR.string.document_delete),
-                                color = MaterialTheme.colorScheme.error
-                            )
-                        },
-                        leadingIcon = {
-                            Icon(
-                                painterResource(CoreResourcesR.drawable.delete_24px),
-                                null,
-                                tint = MaterialTheme.colorScheme.error
-                            )
-                        },
-                        onClick = {
-                            showMenu = false; onEvent(
-                            DocumentActionEvent.RequestDelete(
-                                document
-                            )
-                        )
-                        },
-                    )
-                }
+
             }
         }
         Text(
@@ -258,7 +208,22 @@ private fun DocumentCardDetails(
         )
         if (tag != null) DocumentTagLabel(tag)
     }
-
+    if (showActions && actionsEnabled && !isBusy) {
+        DocumentActionsSheet(
+            document = document,
+            onDismiss = { showActions = false },
+            onAction = { action ->
+                when (action) {
+                    DocumentFileAction.VIEW -> onOpen()
+                    DocumentFileAction.EXPORT_PDF -> onEvent(DocumentActionEvent.Download(document))
+                    DocumentFileAction.SHARE -> onEvent(DocumentActionEvent.Share(document))
+                    DocumentFileAction.RENAME -> onEvent(DocumentActionEvent.EditMetadata(document))
+                    DocumentFileAction.DELETE -> onEvent(DocumentActionEvent.RequestDelete(document))
+                    else -> onFileAction(action)
+                }
+            },
+        )
+    }
 }
 
 @Preview(name = "Card claro", widthDp = 390)

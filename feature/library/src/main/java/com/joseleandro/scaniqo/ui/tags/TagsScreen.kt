@@ -122,6 +122,7 @@ fun TagsScreen(
                 },
             )
         },
+        containerColor = MaterialTheme.colorScheme.surface,
         snackbarHost = { AppToastHost(state = toastState) },
         floatingActionButton = {
             ExtendedFloatingActionButton(
@@ -130,19 +131,31 @@ fun TagsScreen(
                     .onSizeChanged { createButtonHeightPx = it.height }
                     .semantics { contentDescription = createLabel },
                 icon = {
-                    Icon(painterResource(CoreResourcesR.drawable.add_24px), contentDescription = null)
+                    Icon(
+                        painterResource(CoreResourcesR.drawable.add_24px),
+                        contentDescription = null
+                    )
                 },
                 text = { Text(createLabel) },
             )
         },
     ) { innerPadding ->
         Box(
-            modifier = Modifier.fillMaxSize().padding(innerPadding).consumeWindowInsets(innerPadding),
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .consumeWindowInsets(innerPadding),
             contentAlignment = Alignment.TopCenter,
         ) {
             LazyVerticalGrid(
-                columns = GridCells.Adaptive(300.dp * LocalDensity.current.fontScale.coerceAtLeast(1f)),
-                modifier = Modifier.widthIn(max = 1200.dp).fillMaxSize(),
+                columns = GridCells.Adaptive(
+                    300.dp * LocalDensity.current.fontScale.coerceAtLeast(
+                        1f
+                    )
+                ),
+                modifier = Modifier
+                    .widthIn(max = 1200.dp)
+                    .fillMaxSize(),
                 contentPadding = PaddingValues(
                     start = dimensions.screenPadding,
                     end = dimensions.screenPadding,
@@ -161,9 +174,13 @@ fun TagsScreen(
                 }
 
                 when {
-                    uiState.isLoading -> item(key = "loading", span = { GridItemSpan(maxLineSpan) }) {
+                    uiState.isLoading -> item(
+                        key = "loading",
+                        span = { GridItemSpan(maxLineSpan) }) {
                         Column(
-                            modifier = Modifier.fillMaxWidth().padding(vertical = 64.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 64.dp),
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.spacedBy(16.dp),
                         ) {
@@ -175,12 +192,17 @@ fun TagsScreen(
                             )
                         }
                     }
+
                     uiState.loadError -> item(key = "error", span = { GridItemSpan(maxLineSpan) }) {
                         TagsLoadError(onRetry = { onEvent(TagsEvent.RetryLoad) })
                     }
-                    uiState.tags.isEmpty() -> item(key = "empty", span = { GridItemSpan(maxLineSpan) }) {
+
+                    uiState.tags.isEmpty() -> item(
+                        key = "empty",
+                        span = { GridItemSpan(maxLineSpan) }) {
                         TagsEmptyState()
                     }
+
                     else -> items(uiState.tags, key = { it.id }) { tag ->
                         TagItemCard(
                             tag = tag,
@@ -277,7 +299,9 @@ private fun TagItemCard(
     ) {
         if (largeText) {
             Column(
-                modifier = Modifier.fillMaxWidth().padding(16.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 Row(
@@ -292,7 +316,9 @@ private fun TagItemCard(
             }
         } else {
             Row(
-                modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 16.dp, bottom = 16.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(start = 16.dp, end = 8.dp, top = 16.dp, bottom = 16.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
@@ -350,7 +376,10 @@ private fun TagActionsMenu(
             DropdownMenuItem(
                 text = { Text(stringResource(CoreResourcesR.string.editar)) },
                 leadingIcon = {
-                    Icon(painterResource(CoreResourcesR.drawable.edit_24px), contentDescription = null)
+                    Icon(
+                        painterResource(CoreResourcesR.drawable.edit_24px),
+                        contentDescription = null
+                    )
                 },
                 onClick = {
                     showMenu = false
@@ -389,7 +418,9 @@ private fun TagsEmptyState() {
 @Composable
 private fun TagsLoadError(onRetry: () -> Unit) {
     Column(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 48.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 24.dp, vertical = 48.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -459,7 +490,13 @@ private fun DeleteTagDialog(
 @Preview(name = "Escuro", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Preview(name = "Tags tela externa", widthDp = 320, heightDp = 720, locale = "pt-rBR")
 @Preview(name = "Tags tablet", widthDp = 1280, heightDp = 800, locale = "pt-rBR")
-@Preview(name = "Tags texto grande", widthDp = 320, heightDp = 640, fontScale = 2f, locale = "pt-rBR")
+@Preview(
+    name = "Tags texto grande",
+    widthDp = 320,
+    heightDp = 640,
+    fontScale = 2f,
+    locale = "pt-rBR"
+)
 @Composable
 private fun TagsScreenPreview() {
     ScaniqoTheme {
@@ -468,9 +505,24 @@ private fun TagsScreenPreview() {
             uiState = TagsUiState(
                 isLoading = false,
                 tags = listOf(
-                    TagModel(id = 1, name = "Comprovantes", colorArgb = Color(0xFF2B6F91).toArgb(), iconKey = TagIcon.DOCUMENT.key),
-                    TagModel(id = 2, name = "Trabalho", colorArgb = Color(0xFF7D5BA6).toArgb(), iconKey = TagIcon.FOLDER.key),
-                    TagModel(id = 3, name = "Pessoal", colorArgb = Color(0xFF39765A).toArgb(), iconKey = TagIcon.FOLDER.key),
+                    TagModel(
+                        id = 1,
+                        name = "Comprovantes",
+                        colorArgb = Color(0xFF2B6F91).toArgb(),
+                        iconKey = TagIcon.DOCUMENT.key
+                    ),
+                    TagModel(
+                        id = 2,
+                        name = "Trabalho",
+                        colorArgb = Color(0xFF7D5BA6).toArgb(),
+                        iconKey = TagIcon.FOLDER.key
+                    ),
+                    TagModel(
+                        id = 3,
+                        name = "Pessoal",
+                        colorArgb = Color(0xFF39765A).toArgb(),
+                        iconKey = TagIcon.FOLDER.key
+                    ),
                 ),
             ),
             onEvent = {},
@@ -480,7 +532,13 @@ private fun TagsScreenPreview() {
 
 @Preview(name = "Sem tags", widthDp = 390, heightDp = 780, locale = "pt-rBR")
 @Preview(name = "Sem tags escuro", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
-@Preview(name = "Sem tags fonte ampliada", widthDp = 320, heightDp = 640, fontScale = 1.5f, locale = "pt-rBR")
+@Preview(
+    name = "Sem tags fonte ampliada",
+    widthDp = 320,
+    heightDp = 640,
+    fontScale = 1.5f,
+    locale = "pt-rBR"
+)
 @Preview(name = "Sem tags tablet", widthDp = 1280, heightDp = 800, locale = "pt-rBR")
 @Composable
 private fun TagsEmptyPreview() {

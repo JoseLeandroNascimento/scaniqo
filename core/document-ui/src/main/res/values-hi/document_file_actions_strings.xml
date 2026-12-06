@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="document_drive_error">Google Drive नहीं खोला जा सका। जाँचें कि ऐप इंस्टॉल है और फिर से कोशिश करें।</string>
+    <string name="document_print_error">यह PDF प्रिंट करने के लिए तैयार नहीं किया जा सका। फिर से कोशिश करें।</string>
+    <string name="document_print_password_title">प्रिंट करने का पासवर्ड</string>
+    <string name="document_print_password_body">प्रिंट करने के लिए अस्थायी कॉपी तैयार करने हेतु इस PDF का पासवर्ड दर्ज करें।</string>
+    <string name="document_print_password_label">PDF का पासवर्ड</string>
+    <string name="document_print_password_incorrect">गलत पासवर्ड। फिर से कोशिश करें।</string>
+    <string name="document_print_password_confirm">जारी रखें</string>
+    <string name="document_print_password_cancel">रद्द करें</string>
+</resources>

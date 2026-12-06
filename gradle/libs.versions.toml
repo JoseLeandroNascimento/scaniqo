@@ -1,5 +1,5 @@
 [versions]
-agp = "9.6.0-alpha06"
+agp = "9.6.0-alpha08"
 coreKtx = "1.19.1"
 appcompat = "1.8.0"
 coreSplashscreen = "1.2.0"

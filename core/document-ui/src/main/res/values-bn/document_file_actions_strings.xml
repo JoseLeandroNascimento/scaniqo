@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="document_drive_error">Google Drive খোলা যায়নি। অ্যাপটি ইনস্টল করা আছে কি না দেখুন এবং আবার চেষ্টা করুন।</string>
+    <string name="document_print_error">এই PDF প্রিন্ট করার জন্য প্রস্তুত করা যায়নি। আবার চেষ্টা করুন।</string>
+    <string name="document_print_password_title">প্রিন্ট করার পাসওয়ার্ড</string>
+    <string name="document_print_password_body">প্রিন্ট করার জন্য একটি অস্থায়ী কপি তৈরি করতে এই PDF-এর পাসওয়ার্ড লিখুন।</string>
+    <string name="document_print_password_label">PDF-এর পাসওয়ার্ড</string>
+    <string name="document_print_password_incorrect">ভুল পাসওয়ার্ড। আবার চেষ্টা করুন।</string>
+    <string name="document_print_password_confirm">এগিয়ে যান</string>
+    <string name="document_print_password_cancel">বাতিল</string>
+</resources>

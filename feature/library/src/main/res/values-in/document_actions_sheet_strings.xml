@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="document_sheet_tools">Alat PDF</string>
+    <string name="document_sheet_save">Simpan dan kirim</string>
+    <string name="document_sheet_organize">Atur</string>
+    <string name="document_sheet_copy_to_drive">Salin ke Google Drive</string>
+    <string name="document_sheet_export_pdf">Ekspor PDF</string>
+    <string name="document_sheet_merge">Gabungkan berkas</string>
+    <string name="document_sheet_password">Atur kata sandi</string>
+    <string name="document_sheet_compress">Kompres PDF</string>
+    <string name="document_sheet_fill_sign">Isi dan tanda tangani</string>
+    <string name="document_sheet_jpeg">Simpan halaman sebagai JPEG</string>
+    <string name="document_sheet_edit_scan">Edit pindaian</string>
+    <string name="document_sheet_rename">Ubah nama</string>
+    <string name="document_sheet_print">Cetak</string>
+    <string name="document_sheet_view">Lihat</string>
+    <string name="document_sheet_delete">Hapus</string>
+    <string name="document_sheet_close">Tutup opsi dokumen</string>
+    <string name="document_sheet_details">PDF · %1$s · %2$s</string>
+</resources>

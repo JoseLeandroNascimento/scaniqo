@@ -1,0 +1,142 @@
+{
+  "pt-BR": [
+    {
+      "slug": "01-library",
+      "title": "Do papel à sua biblioteca",
+      "phoneTitle": [
+        "Do papel à sua",
+        "biblioteca"
+      ],
+      "tabletTitle": [
+        "Do papel",
+        "à sua",
+        "biblioteca"
+      ],
+      "description": "Digitalize documentos e organize seus PDFs com tags."
+    },
+    {
+      "slug": "02-filters",
+      "title": "Ajuste cada detalhe do PDF",
+      "phoneTitle": [
+        "Ajuste cada detalhe",
+        "do PDF"
+      ],
+      "tabletTitle": [
+        "Ajuste cada",
+        "detalhe",
+        "do PDF"
+      ],
+      "description": "Aplique filtros, recorte e ajuste as páginas do documento."
+    },
+    {
+      "slug": "03-fill",
+      "title": "Preencha seus formulários em PDF",
+      "phoneTitle": [
+        "Preencha seus",
+        "formulários em PDF"
+      ],
+      "tabletTitle": [
+        "Preencha seus",
+        "formulários",
+        "em PDF"
+      ],
+      "description": "Adicione textos e marcações onde você precisar."
+    },
+    {
+      "slug": "04-signature",
+      "title": "Sua assinatura, pronta para usar",
+      "phoneTitle": [
+        "Sua assinatura,",
+        "pronta para usar"
+      ],
+      "tabletTitle": [
+        "Sua assinatura,",
+        "pronta",
+        "para usar"
+      ],
+      "description": "Crie, salve e posicione assinaturas nos seus documentos."
+    },
+    {
+      "slug": "05-tools",
+      "title": "Mais possibilidades para seus PDFs",
+      "phoneTitle": [
+        "Mais possibilidades",
+        "para seus PDFs"
+      ],
+      "tabletTitle": [
+        "Mais",
+        "possibilidades",
+        "para seus PDFs"
+      ],
+      "description": "Junte arquivos, extraia páginas, comprima PDFs e exporte imagens."
+    }
+  ],
+  "en-US": [
+    {
+      "slug": "01-library",
+      "title": "From paper to your library",
+      "phoneTitle": [
+        "From paper to",
+        "your library"
+      ],
+      "tabletTitle": [
+        "From paper",
+        "to your",
+        "library"
+      ],
+      "description": "Scan documents and organize your PDFs with tags."
+    },
+    {
+      "slug": "02-filters",
+      "title": "Refine every PDF page",
+      "phoneTitle": [
+        "Refine every",
+        "PDF page"
+      ],
+      "tabletTitle": [
+        "Refine every",
+        "PDF page"
+      ],
+      "description": "Apply filters, crop images, and adjust your document pages."
+    },
+    {
+      "slug": "03-fill",
+      "title": "Fill out your PDF forms",
+      "phoneTitle": [
+        "Fill out your",
+        "PDF forms"
+      ],
+      "tabletTitle": [
+        "Fill out your",
+        "PDF forms"
+      ],
+      "description": "Add text and checkmarks wherever you need them."
+    },
+    {
+      "slug": "04-signature",
+      "title": "Your signature, ready to use",
+      "phoneTitle": [
+        "Your signature,",
+        "ready to use"
+      ],
+      "tabletTitle": [
+        "Your signature,",
+        "ready to use"
+      ],
+      "description": "Create, save, and place signatures on your documents."
+    },
+    {
+      "slug": "05-tools",
+      "title": "More ways to use PDFs",
+      "phoneTitle": [
+        "More ways to",
+        "use PDFs"
+      ],
+      "tabletTitle": [
+        "More ways",
+        "to use PDFs"
+      ],
+      "description": "Merge files, extract pages, compress PDFs, and export images."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="document_drive_error">Google Drive tidak dapat dibuka. Pastikan aplikasi sudah terinstal dan coba lagi.</string>
+    <string name="document_print_error">PDF ini tidak dapat disiapkan untuk dicetak. Coba lagi.</string>
+    <string name="document_print_password_title">Kata sandi untuk mencetak</string>
+    <string name="document_print_password_body">Masukkan kata sandi PDF ini untuk menyiapkan salinan sementara yang akan dicetak.</string>
+    <string name="document_print_password_label">Kata sandi PDF</string>
+    <string name="document_print_password_incorrect">Kata sandi salah. Coba lagi.</string>
+    <string name="document_print_password_confirm">Lanjutkan</string>
+    <string name="document_print_password_cancel">Batal</string>
+</resources>

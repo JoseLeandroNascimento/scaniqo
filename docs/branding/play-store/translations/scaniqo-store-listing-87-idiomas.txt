@@ -1,0 +1,2259 @@
+Locale: pt-BR
+Language: Português (Brasil)
+App name: Scaniqo
+
+Short description:
+Digitalize, organize, preencha e assine PDFs no celular ou tablet.
+
+Full description:
+Transforme documentos em papel em PDFs e mantenha seus arquivos organizados com o Scaniqo. Digitalize com a câmera ou importe um PDF para começar.
+
+Digitalize e organize
+Digitalize documentos e organize sua biblioteca de PDFs com tags.
+
+Edite e preencha
+Recorte páginas, aplique filtros e ajuste imagens. Adicione textos e marcações para preencher formulários.
+
+Crie assinaturas
+Crie e salve sua assinatura para adicioná-la aos seus documentos.
+
+Trabalhe com PDFs
+Junte PDFs, extraia páginas, comprima arquivos e exporte páginas de PDF como imagens.
+
+Para materiais de estudo, formulários e documentos do dia a dia, o Scaniqo reúne digitalização, edição e organização no seu celular ou tablet.
+
+========================================================================
+
+Locale: af
+Language: Afrikaans
+App name: Scaniqo
+
+Short description:
+Skandeer, orden, vul PDF's in en onderteken dit op jou foon of tablet.
+
+Full description:
+Verander papierdokumente in PDF's en hou jou lêers met Scaniqo georden. Skandeer met jou kamera of voer 'n PDF in om te begin.
+
+Skandeer en orden
+Skandeer dokumente en orden jou PDF-biblioteek met etikette.
+
+Redigeer en vul in
+Sny bladsye by, pas filters toe en verstel beelde. Voeg teks en regmerkies by om vorms in te vul.
+
+Skep handtekeninge
+Skep en stoor jou handtekening en plaas dit dan in jou dokumente.
+
+Werk met PDF's
+Voeg PDF's saam, onttrek bladsye, verklein lêergroottes en voer PDF-bladsye as beelde uit.
+
+Van studienotas en vorms tot alledaagse papierwerk: Scaniqo bring skandering, redigering en ordening op jou foon of tablet bymekaar.
+
+========================================================================
+
+Locale: sq
+Language: Shqip
+App name: Scaniqo
+
+Short description:
+Skanoni, organizoni, plotësoni e nënshkruani PDF në telefon ose tablet.
+
+Full description:
+Ktheni dokumentet në letër në PDF dhe mbajini skedarët të organizuar me Scaniqo. Skanoni me kamerën ose importoni një PDF për të filluar.
+
+Skanoni dhe organizoni
+Skanoni dokumente dhe organizoni bibliotekën tuaj të PDF-ve me etiketa.
+
+Redaktoni dhe plotësoni
+Pritni faqet, aplikoni filtra dhe rregulloni imazhet. Shtoni tekst dhe shenja përzgjedhjeje për të plotësuar formularë.
+
+Krijoni nënshkrime
+Krijoni dhe ruani nënshkrimin tuaj, pastaj vendoseni në dokumente.
+
+Punoni me PDF
+Bashkoni PDF, nxirrni faqe, kompresoni skedarë dhe eksportoni faqet e PDF-ve si imazhe.
+
+Për shënime studimi, formularë dhe dokumente të përditshme, Scaniqo bashkon skanimin, redaktimin dhe organizimin në telefonin ose tabletin tuaj.
+
+========================================================================
+
+Locale: de-DE
+Language: Deutsch (Deutschland)
+App name: Scaniqo
+
+Short description:
+PDFs scannen, ordnen, ausfüllen und unterschreiben – auf Handy und Tablet.
+
+Full description:
+Verwandle Papierdokumente in PDFs und behalte mit Scaniqo den Überblick über deine Dateien. Scanne mit deiner Kamera oder importiere eine PDF, um loszulegen.
+
+Scannen und organisieren
+Scanne Dokumente und organisiere deine PDF-Bibliothek mit Tags.
+
+Bearbeiten und ausfüllen
+Schneide Seiten zu, wende Filter an und passe Bilder an. Füge Text und Häkchen hinzu, um Formulare auszufüllen.
+
+Unterschriften erstellen
+Erstelle und speichere deine Unterschrift und füge sie dann in deine Dokumente ein.
+
+Mit PDFs arbeiten
+Führe PDFs zusammen, extrahiere Seiten, komprimiere Dateien und exportiere PDF-Seiten als Bilder.
+
+Ob Lernnotizen, Formulare oder alltäglicher Papierkram: Scaniqo vereint Scannen, Bearbeiten und Organisieren auf deinem Handy oder Tablet.
+
+========================================================================
+
+Locale: am
+Language: አማርኛ
+App name: Scaniqo
+
+Short description:
+በስልክዎ ወይም በታብሌትዎ PDF ስካን ያድርጉ፣ ያደራጁ፣ ይሙሉ እና ይፈርሙ።
+
+Full description:
+በScaniqo የወረቀት ሰነዶችን ወደ PDF ይቀይሩ እና ፋይሎችዎን በሥርዓት ያስቀምጡ። ለመጀመር በካሜራዎ ስካን ያድርጉ ወይም የPDF ፋይል ያስመጡ።
+
+ስካን ያድርጉ እና ያደራጁ
+ሰነዶችን ስካን ያድርጉ እና መለያዎችን በመጠቀም የPDF ስብስብዎን ያደራጁ።
+
+ያርትዑ እና ይሙሉ
+የገጾችን ጠርዞች ይከርክሙ፣ ማጣሪያዎችን ይተግብሩ እና ምስሎችን ያስተካክሉ። ቅጾችን ለመሙላት ጽሑፍ እና የማረጋገጫ ምልክቶችን ያክሉ።
+
+ፊርማዎችን ይፍጠሩ
+ፊርማዎን ይፍጠሩ እና ያስቀምጡ፣ ከዚያም በሰነዶችዎ ላይ ያስቀምጡት።
+
+በPDF ፋይሎች ይሥሩ
+የPDF ፋይሎችን ያዋህዱ፣ ገጾችን አውጥተው ይለዩ፣ የፋይሎችን መጠን ይቀንሱ እና የPDF ገጾችን እንደ ምስሎች ወደ ውጭ ይላኩ።
+
+ለጥናት ማስታወሻዎች፣ ለቅጾች እና ለዕለት ተዕለት ሰነዶች፣ Scaniqo ስካን ማድረግን፣ ማርትዕን እና ማደራጀትን በስልክዎ ወይም በታብሌትዎ ላይ አንድ ላይ ያቀርባል።
+
+========================================================================
+
+Locale: hy-AM
+Language: Հայերեն
+App name: Scaniqo
+
+Short description:
+Սկանավորեք, դասավորեք, լրացրեք և ստորագրեք PDF-ներ։
+
+Full description:
+Scaniqo-ի միջոցով թղթային փաստաթղթերը վերածեք PDF-ների և ձեր ֆայլերը պահեք կարգավորված։ Սկսելու համար սկանավորեք տեսախցիկով կամ ներմուծեք PDF։
+
+Սկանավորեք և դասավորեք
+Սկանավորեք փաստաթղթերը և պիտակներով դասավորեք ձեր PDF գրադարանը։
+
+Խմբագրեք և լրացրեք
+Կտրեք էջերի եզրերը, կիրառեք զտիչներ և կարգավորեք պատկերները։ Ձևաթղթերը լրացնելու համար ավելացրեք տեքստ և ստուգանշաններ։
+
+Ստեղծեք ստորագրություններ
+Ստեղծեք և պահեք ձեր ստորագրությունը, ապա տեղադրեք այն ձեր փաստաթղթերում։
+
+Աշխատեք PDF-ների հետ
+Միավորեք PDF-ները, առանձնացրեք էջերը, սեղմեք ֆայլերը և արտահանեք PDF էջերը որպես պատկերներ։
+
+Ուսումնական գրառումների, ձևաթղթերի և առօրյա փաստաթղթերի համար Scaniqo-ն մեկտեղում է սկանավորումը, խմբագրումն ու դասավորումը ձեր հեռախոսում կամ պլանշետում։
+
+========================================================================
+
+Locale: az-AZ
+Language: Azərbaycanca
+App name: Scaniqo
+
+Short description:
+PDF-ləri skan edin, səliqəyə salın, doldurun və imzalayın.
+
+Full description:
+Scaniqo ilə kağız sənədləri PDF-ə çevirin və fayllarınızı səliqəli saxlayın. Başlamaq üçün kameranızla skan edin və ya PDF idxal edin.
+
+Skan edin və səliqəyə salın
+Sənədləri skan edin və PDF kitabxananızı etiketlərlə təşkil edin.
+
+Redaktə edin və doldurun
+Səhifələrin kənarlarını kəsin, filtrlər tətbiq edin və şəkilləri tənzimləyin. Formaları doldurmaq üçün mətn və təsdiq işarələri əlavə edin.
+
+İmzalar yaradın
+İmzanızı yaradıb yadda saxlayın, sonra sənədlərinizə yerləşdirin.
+
+PDF-lərlə işləyin
+PDF-ləri birləşdirin, səhifələri ayırın, faylları sıxın və PDF səhifələrini şəkil kimi ixrac edin.
+
+Dərs qeydləri, formalar və gündəlik sənədlər üçün Scaniqo skan etmə, redaktə və təşkil etmə imkanlarını telefonunuzda və ya planşetinizdə bir araya gətirir.
+
+========================================================================
+
+Locale: eu-ES
+Language: Euskara
+App name: Scaniqo
+
+Short description:
+Eskaneatu, antolatu, bete eta sinatu PDFak mugikorrean edo tabletan.
+
+Full description:
+Bihurtu paperezko dokumentuak PDF eta mantendu fitxategiak antolatuta Scaniqorekin. Hasteko, eskaneatu kamerarekin edo inportatu PDF bat.
+
+Eskaneatu eta antolatu
+Eskaneatu dokumentuak eta antolatu zure PDF liburutegia etiketen bidez.
+
+Editatu eta bete
+Moztu orriak, aplikatu iragazkiak eta doitu irudiak. Gehitu testua eta hautatze-markak inprimakiak betetzeko.
+
+Sortu sinadurak
+Sortu eta gorde zure sinadura, eta txertatu dokumentuetan.
+
+Lan egin PDFekin
+Bateratu PDFak, erauzi orriak, konprimitu fitxategiak eta esportatu PDFetako orriak irudi gisa.
+
+Ikasteko apunteetarako, inprimakietarako eta eguneroko dokumentuetarako, Scaniqok eskaneatzea, edizioa eta antolaketa bateratzen ditu zure mugikorrean edo tabletan.
+
+========================================================================
+
+Locale: bn-BD
+Language: বাংলা (বাংলাদেশ)
+App name: Scaniqo
+
+Short description:
+ফোন বা ট্যাবলেটে PDF স্ক্যান, সাজান, পূরণ ও স্বাক্ষর করুন।
+
+Full description:
+Scaniqo দিয়ে কাগজের নথিকে PDF-এ রূপান্তর করুন এবং আপনার ফাইলগুলো গুছিয়ে রাখুন। শুরু করতে ক্যামেরা দিয়ে স্ক্যান করুন অথবা একটি PDF আমদানি করুন।
+
+স্ক্যান করুন ও গুছিয়ে রাখুন
+নথি স্ক্যান করুন এবং ট্যাগ দিয়ে আপনার PDF সংগ্রহ সাজান।
+
+সম্পাদনা করুন ও পূরণ করুন
+পৃষ্ঠা কাটছাঁট করুন, ফিল্টার প্রয়োগ করুন এবং ছবি ঠিক করুন। ফর্ম পূরণ করতে লেখা ও টিকচিহ্ন যোগ করুন।
+
+স্বাক্ষর তৈরি করুন
+আপনার স্বাক্ষর তৈরি করে সংরক্ষণ করুন, তারপর নথিতে বসান।
+
+PDF নিয়ে কাজ করুন
+একাধিক PDF একত্র করুন, পৃষ্ঠা আলাদা করুন, ফাইলের আকার কমান এবং PDF-এর পৃষ্ঠাগুলো ছবি হিসেবে রপ্তানি করুন।
+
+পড়াশোনার নোট, ফর্ম ও দৈনন্দিন কাগজপত্রের জন্য Scaniqo আপনার ফোন বা ট্যাবলেটে স্ক্যান, সম্পাদনা ও ফাইল গোছানোর সুবিধা একসঙ্গে নিয়ে আসে।
+
+========================================================================
+
+Locale: be
+Language: Беларуская
+App name: Scaniqo
+
+Short description:
+Сканіруйце, упарадкоўвайце, запаўняйце і падпісвайце PDF.
+
+Full description:
+Ператварайце папяровыя дакументы ў PDF і падтрымлівайце парадак у файлах са Scaniqo. Каб пачаць, адсканіруйце дакумент камерай або імпартуйце PDF.
+
+Сканіруйце і ўпарадкоўвайце
+Сканіруйце дакументы і ўпарадкоўвайце сваю бібліятэку PDF з дапамогай тэгаў.
+
+Рэдагуйце і запаўняйце
+Абразайце старонкі, ужывайце фільтры і наладжвайце выявы. Дадавайце тэкст і птушачкі для запаўнення формаў.
+
+Стварайце подпісы
+Стварыце і захавайце свой подпіс, а затым размяшчайце яго ў дакументах.
+
+Працуйце з PDF
+Аб'ядноўвайце PDF, вымайце старонкі, сціскайце файлы і экспартуйце старонкі PDF як выявы.
+
+Для вучэбных нататак, формаў і паўсядзённых дакументаў Scaniqo аб'ядноўвае сканіраванне, рэдагаванне і ўпарадкаванне на вашым тэлефоне або планшэце.
+
+========================================================================
+
+Locale: my-MM
+Language: မြန်မာ
+App name: Scaniqo
+
+Short description:
+PDF များကို စကင်ဖတ်၊ စီမံ၊ ဖြည့်စွက်ပြီး လက်မှတ်ထိုးပါ။
+
+Full description:
+Scaniqo ဖြင့် စာရွက်စာတမ်းများကို PDF အဖြစ် ပြောင်းပြီး ဖိုင်များကို စနစ်တကျ သိမ်းဆည်းပါ။ စတင်ရန် ကင်မရာဖြင့် စကင်ဖတ်ပါ သို့မဟုတ် PDF တစ်ခုကို ထည့်သွင်းပါ။
+
+စကင်ဖတ်ပြီး စနစ်တကျ စီပါ
+စာရွက်စာတမ်းများကို စကင်ဖတ်ပြီး သင့် PDF စုစည်းမှုကို တဂ်များဖြင့် စနစ်တကျ စီပါ။
+
+ပြင်ဆင်ပြီး ဖြည့်စွက်ပါ
+စာမျက်နှာများကို ဖြတ်တောက်ပါ၊ ဖီလ်တာများ သုံးပါ၊ ပုံများကို ချိန်ညှိပါ။ ဖောင်များကို ဖြည့်ရန် စာသားနှင့် အမှန်ခြစ်များ ထည့်ပါ။
+
+လက်မှတ်များ ဖန်တီးပါ
+သင့်လက်မှတ်ကို ဖန်တီးပြီး သိမ်းဆည်းကာ စာရွက်စာတမ်းများတွင် ထည့်သုံးပါ။
+
+PDF များဖြင့် အလုပ်လုပ်ပါ
+PDF များကို ပေါင်းစည်းပါ၊ စာမျက်နှာများကို သီးခြားထုတ်ယူပါ၊ ဖိုင်အရွယ်အစား လျှော့ပါ၊ PDF စာမျက်နှာများကို ပုံများအဖြစ် ထုတ်ယူပါ။
+
+စာလေ့လာရေး မှတ်စုများ၊ ဖောင်များနှင့် နေ့စဉ်စာရွက်စာတမ်းများအတွက် Scaniqo က စကင်ဖတ်ခြင်း၊ ပြင်ဆင်ခြင်းနှင့် စနစ်တကျ စီမံခြင်းတို့ကို သင့်ဖုန်း သို့မဟုတ် တက်ဘလက်တွင် တစ်နေရာတည်း၌ လုပ်ဆောင်နိုင်စေပါသည်။
+
+========================================================================
+
+Locale: bg
+Language: Български
+App name: Scaniqo
+
+Short description:
+Сканирайте, подреждайте, попълвайте и подписвайте PDF на телефон и таблет.
+
+Full description:
+Превръщайте хартиени документи в PDF и поддържайте файловете си подредени със Scaniqo. Започнете, като сканирате с камерата или импортирате PDF.
+
+Сканиране и подреждане
+Сканирайте документи и подреждайте PDF библиотеката си с етикети.
+
+Редактиране и попълване
+Изрязвайте страници, прилагайте филтри и коригирайте изображения. Добавяйте текст и отметки, за да попълвате формуляри.
+
+Създаване на подписи
+Създайте и запазете подписа си, след което го поставяйте в документите си.
+
+Работа с PDF
+Обединявайте PDF файлове, извличайте страници, компресирайте файлове и експортирайте PDF страници като изображения.
+
+За учебни записки, формуляри и ежедневни документи Scaniqo съчетава сканиране, редактиране и подреждане на вашия телефон или таблет.
+
+========================================================================
+
+Locale: kn-IN
+Language: ಕನ್ನಡ
+App name: Scaniqo
+
+Short description:
+PDF ಸ್ಕ್ಯಾನ್ ಮಾಡಿ, ನಿರ್ವಹಿಸಿ, ಭರ್ತಿ ಮಾಡಿ, ಸಹಿ ಹಾಕಿ.
+
+Full description:
+Scaniqo ಬಳಸಿ ಕಾಗದದ ದಾಖಲೆಗಳನ್ನು PDF ಆಗಿ ಪರಿವರ್ತಿಸಿ ಮತ್ತು ನಿಮ್ಮ ಫೈಲ್‌ಗಳನ್ನು ವ್ಯವಸ್ಥಿತವಾಗಿ ಇರಿಸಿಕೊಳ್ಳಿ. ಪ್ರಾರಂಭಿಸಲು ಕ್ಯಾಮರಾದಿಂದ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಅಥವಾ PDF ಅನ್ನು ಆಮದು ಮಾಡಿ.
+
+ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಮತ್ತು ವ್ಯವಸ್ಥಿತವಾಗಿ ಜೋಡಿಸಿ
+ದಾಖಲೆಗಳನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಮತ್ತು ಟ್ಯಾಗ್‌ಗಳ ಮೂಲಕ ನಿಮ್ಮ PDF ಸಂಗ್ರಹವನ್ನು ವ್ಯವಸ್ಥಿತವಾಗಿ ಜೋಡಿಸಿ.
+
+ಸಂಪಾದಿಸಿ ಮತ್ತು ಭರ್ತಿ ಮಾಡಿ
+ಪುಟಗಳನ್ನು ಕ್ರಾಪ್ ಮಾಡಿ, ಫಿಲ್ಟರ್‌ಗಳನ್ನು ಅನ್ವಯಿಸಿ ಮತ್ತು ಚಿತ್ರಗಳನ್ನು ಹೊಂದಿಸಿ. ಫಾರ್ಮ್‌ಗಳನ್ನು ಭರ್ತಿ ಮಾಡಲು ಪಠ್ಯ ಮತ್ತು ಟಿಕ್ ಗುರುತುಗಳನ್ನು ಸೇರಿಸಿ.
+
+ಸಹಿಗಳನ್ನು ರಚಿಸಿ
+ನಿಮ್ಮ ಸಹಿಯನ್ನು ರಚಿಸಿ, ಉಳಿಸಿ, ನಂತರ ನಿಮ್ಮ ದಾಖಲೆಗಳಲ್ಲಿ ಇರಿಸಿ.
+
+PDF ಫೈಲ್‌ಗಳೊಂದಿಗೆ ಕೆಲಸ ಮಾಡಿ
+PDF ಫೈಲ್‌ಗಳನ್ನು ವಿಲೀನಗೊಳಿಸಿ, ಪುಟಗಳನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ಹೊರತೆಗೆಯಿರಿ, ಫೈಲ್‌ಗಳ ಗಾತ್ರವನ್ನು ಕುಗ್ಗಿಸಿ ಮತ್ತು PDF ಪುಟಗಳನ್ನು ಚಿತ್ರಗಳಾಗಿ ರಫ್ತು ಮಾಡಿ.
+
+ಅಧ್ಯಯನದ ಟಿಪ್ಪಣಿಗಳು, ಫಾರ್ಮ್‌ಗಳು ಮತ್ತು ದೈನಂದಿನ ದಾಖಲೆಗಳಿಗಾಗಿ ಸ್ಕ್ಯಾನಿಂಗ್, ಸಂಪಾದನೆ ಮತ್ತು ವ್ಯವಸ್ಥಿತ ನಿರ್ವಹಣೆಯನ್ನು Scaniqo ನಿಮ್ಮ ಫೋನ್ ಅಥವಾ ಟ್ಯಾಬ್ಲೆಟ್‌ನಲ್ಲಿ ಒಂದೇ ಕಡೆ ಒದಗಿಸುತ್ತದೆ.
+
+========================================================================
+
+Locale: ca
+Language: Català
+App name: Scaniqo
+
+Short description:
+Escaneja, organitza, emplena i signa PDF al mòbil o a la tauleta.
+
+Full description:
+Converteix documents en paper en PDF i mantén els fitxers organitzats amb Scaniqo. Escaneja amb la càmera o importa un PDF per començar.
+
+Escaneja i organitza
+Escaneja documents i organitza la biblioteca de PDF amb etiquetes.
+
+Edita i emplena
+Retalla pàgines, aplica filtres i ajusta imatges. Afegeix text i marques de verificació per emplenar formularis.
+
+Crea signatures
+Crea i desa la teva signatura i després col·loca-la als documents.
+
+Treballa amb PDF
+Combina PDF, extreu pàgines, comprimeix fitxers i exporta pàgines de PDF com a imatges.
+
+Per a apunts d'estudi, formularis i documents del dia a dia, Scaniqo reuneix l'escaneig, l'edició i l'organització al mòbil o a la tauleta.
+
+========================================================================
+
+Locale: kk
+Language: Қазақ тілі
+App name: Scaniqo
+
+Short description:
+PDF файлдарын сканерлеңіз, реттеңіз, толтырыңыз және қол қойыңыз.
+
+Full description:
+Scaniqo көмегімен қағаз құжаттарды PDF пішіміне айналдырып, файлдарыңызды реттеп сақтаңыз. Бастау үшін камерамен сканерлеңіз немесе PDF файлын импорттаңыз.
+
+Сканерлеңіз және реттеңіз
+Құжаттарды сканерлеп, PDF кітапханаңызды тегтер арқылы реттеңіз.
+
+Өңдеңіз және толтырыңыз
+Беттердің шеттерін қиыңыз, сүзгілер қолданыңыз және кескіндерді реттеңіз. Пішіндерді толтыру үшін мәтін мен құсбелгілер қосыңыз.
+
+Қолтаңба жасаңыз
+Қолтаңбаңызды жасап, сақтаңыз, содан кейін оны құжаттарыңызға орналастырыңыз.
+
+PDF файлдарымен жұмыс істеңіз
+PDF файлдарын біріктіріңіз, беттерді бөліп шығарыңыз, файлдарды сығыңыз және PDF беттерін кескін ретінде экспорттаңыз.
+
+Оқу жазбалары, пішіндер және күнделікті құжаттар үшін Scaniqo сканерлеу, өңдеу және реттеу мүмкіндіктерін телефоныңызда немесе планшетіңізде біріктіреді.
+
+========================================================================
+
+Locale: zh-HK
+Language: 中文（香港）
+App name: Scaniqo
+
+Short description:
+在手機或平板電腦上掃描、整理 PDF、填寫表格及加入簽名。
+
+Full description:
+使用 Scaniqo 將紙本文件轉換成 PDF，並有條理地整理檔案。透過相機掃描或匯入 PDF，即可開始使用。
+
+掃描及整理
+掃描文件，並使用標籤整理你的 PDF 文件庫。
+
+編輯及填寫
+裁剪頁面、套用濾鏡及調整圖片。加入文字和剔號，填寫表格。
+
+建立簽名
+建立並儲存你的簽名，再放到文件中。
+
+處理 PDF
+合併 PDF、擷取頁面、壓縮檔案，以及將 PDF 頁面匯出為圖片。
+
+無論是學習筆記、表格還是日常文件，Scaniqo 都讓你在手機或平板電腦上，一站式完成掃描、編輯及整理。
+
+========================================================================
+
+Locale: zh-CN
+Language: 中文（简体）
+App name: Scaniqo
+
+Short description:
+在手机或平板电脑上扫描、整理 PDF、填写表单并添加签名。
+
+Full description:
+使用 Scaniqo 将纸质文档转换为 PDF，让文件井井有条。使用相机扫描或导入 PDF，即可开始。
+
+扫描与整理
+扫描文档，并通过标签整理你的 PDF 文档库。
+
+编辑与填写
+裁剪页面、应用滤镜并调整图像。添加文字和勾选标记，填写表单。
+
+创建签名
+创建并保存你的签名，再将其放入文档中。
+
+处理 PDF
+合并 PDF、提取页面、压缩文件，并将 PDF 页面导出为图像。
+
+无论是学习笔记、表单还是日常文书，Scaniqo 都能让你在手机或平板电脑上完成扫描、编辑和整理。
+
+========================================================================
+
+Locale: zh-TW
+Language: 中文（繁體）
+App name: Scaniqo
+
+Short description:
+在手機或平板上掃描、整理 PDF、填寫表單並加入簽名。
+
+Full description:
+使用 Scaniqo 將紙本文件轉換成 PDF，讓檔案井然有序。透過相機掃描或匯入 PDF，即可開始使用。
+
+掃描與整理
+掃描文件，並使用標籤整理你的 PDF 文件庫。
+
+編輯與填寫
+裁切頁面、套用濾鏡並調整圖片。加入文字和勾選記號，填寫表單。
+
+建立簽名
+建立並儲存你的簽名，再放入文件中。
+
+處理 PDF
+合併 PDF、擷取頁面、壓縮檔案，並將 PDF 頁面匯出為圖片。
+
+無論是學習筆記、表單還是日常文件，Scaniqo 都能讓你在手機或平板上完成掃描、編輯與整理。
+
+========================================================================
+
+Locale: si-LK
+Language: සිංහල
+App name: Scaniqo
+
+Short description:
+PDF ස්කෑන් කර, සංවිධානය කර, පුරවා අත්සන් කරන්න.
+
+Full description:
+Scaniqo සමඟ කඩදාසි ලේඛන PDF බවට පත් කර ඔබේ ගොනු පිළිවෙළට තබාගන්න. ආරම්භ කිරීමට කැමරාවෙන් ස්කෑන් කරන්න හෝ PDF ගොනුවක් ආයාත කරන්න.
+
+ස්කෑන් කර සංවිධානය කරන්න
+ලේඛන ස්කෑන් කර ටැග් භාවිතයෙන් ඔබේ PDF එකතුව සංවිධානය කරන්න.
+
+සංස්කරණය කර පුරවන්න
+පිටු කපා සකසන්න, පෙරහන් යොදන්න සහ රූප සකසන්න. පෝරම පිරවීමට පෙළ සහ හරි ලකුණු එක් කරන්න.
+
+අත්සන් සාදන්න
+ඔබේ අත්සන සාදා සුරකින්න, ඉන්පසු එය ඔබේ ලේඛනවලට එක් කරන්න.
+
+PDF සමඟ වැඩ කරන්න
+PDF ගොනු ඒකාබද්ධ කරන්න, පිටු වෙන් කර ගන්න, ගොනු සම්පීඩනය කරන්න සහ PDF පිටු රූප ලෙස නිර්යාත කරන්න.
+
+අධ්‍යයන සටහන්, පෝරම සහ එදිනෙදා ලේඛන සඳහා ස්කෑන් කිරීම, සංස්කරණය කිරීම සහ සංවිධානය කිරීම Scaniqo ඔබේ දුරකථනයේ හෝ ටැබ්ලටයේ එකම තැනකට ගෙන එයි.
+
+========================================================================
+
+Locale: ko-KR
+Language: 한국어
+App name: Scaniqo
+
+Short description:
+휴대전화나 태블릿에서 PDF를 스캔하고 정리하고 양식을 작성하고 서명하세요.
+
+Full description:
+Scaniqo로 종이 문서를 PDF로 만들고 파일을 체계적으로 정리하세요. 카메라로 스캔하거나 PDF를 가져와 시작할 수 있습니다.
+
+스캔 및 정리
+문서를 스캔하고 태그를 사용해 PDF 라이브러리를 정리하세요.
+
+편집 및 양식 작성
+페이지를 자르고 필터를 적용하고 이미지를 조정하세요. 텍스트와 체크 표시를 추가해 양식을 작성하세요.
+
+서명 만들기
+서명을 만들고 저장한 다음 문서에 배치하세요.
+
+PDF 작업
+PDF 병합, 페이지 추출, 파일 압축은 물론 PDF 페이지를 이미지로 내보낼 수 있습니다.
+
+학습 노트, 양식, 일상적인 서류 작업까지, Scaniqo는 스캔과 편집, 정리 기능을 휴대전화나 태블릿 한곳에 모아 제공합니다.
+
+========================================================================
+
+Locale: hr
+Language: Hrvatski
+App name: Scaniqo
+
+Short description:
+Skenirajte, organizirajte, ispunite i potpišite PDF na mobitelu ili tabletu.
+
+Full description:
+Pretvorite papirnate dokumente u PDF i održavajte datoteke organiziranima uz Scaniqo. Za početak skenirajte kamerom ili uvezite PDF.
+
+Skenirajte i organizirajte
+Skenirajte dokumente i organizirajte svoju PDF biblioteku pomoću oznaka.
+
+Uređujte i ispunjavajte
+Obrezujte stranice, primjenjujte filtre i prilagođavajte slike. Dodajte tekst i kvačice za ispunjavanje obrazaca.
+
+Izradite potpise
+Izradite i spremite svoj potpis, a zatim ga postavite u dokumente.
+
+Radite s PDF-ovima
+Spajajte PDF-ove, izdvajajte stranice, komprimirajte datoteke i izvozite PDF stranice kao slike.
+
+Za bilješke za učenje, obrasce i svakodnevnu papirologiju, Scaniqo objedinjuje skeniranje, uređivanje i organiziranje na vašem mobitelu ili tabletu.
+
+========================================================================
+
+Locale: da-DK
+Language: Dansk
+App name: Scaniqo
+
+Short description:
+Scan, organisér, udfyld og underskriv PDF'er på din telefon eller tablet.
+
+Full description:
+Omvandl papirdokumenter til PDF'er, og hold styr på dine filer med Scaniqo. Scan med dit kamera, eller importér en PDF for at komme i gang.
+
+Scan og organisér
+Scan dokumenter, og organisér dit PDF-bibliotek med tags.
+
+Redigér og udfyld
+Beskær sider, anvend filtre, og justér billeder. Tilføj tekst og flueben for at udfylde formularer.
+
+Opret underskrifter
+Opret og gem din underskrift, og indsæt den derefter i dine dokumenter.
+
+Arbejd med PDF'er
+Flet PDF'er, udtræk sider, komprimér filer, og eksportér PDF-sider som billeder.
+
+Til studienoter, formularer og hverdagens papirarbejde samler Scaniqo scanning, redigering og organisering på din telefon eller tablet.
+
+========================================================================
+
+Locale: sk
+Language: Slovenčina
+App name: Scaniqo
+
+Short description:
+Skenujte, organizujte, vypĺňajte a podpisujte PDF v mobile či tablete.
+
+Full description:
+Premeňte papierové dokumenty na PDF a udržujte si poriadok v súboroch so Scaniqo. Začnite skenovaním pomocou fotoaparátu alebo importovaním PDF.
+
+Skenovanie a organizovanie
+Skenujte dokumenty a organizujte svoju knižnicu PDF pomocou štítkov.
+
+Úpravy a vypĺňanie
+Orezávajte strany, používajte filtre a upravujte obrázky. Pridávajte text a značky začiarknutia na vypĺňanie formulárov.
+
+Vytváranie podpisov
+Vytvorte a uložte si podpis a potom ho vložte do dokumentov.
+
+Práca s PDF
+Zlučujte PDF, extrahujte strany, komprimujte súbory a exportujte strany PDF ako obrázky.
+
+Na študijné poznámky, formuláre aj každodenné dokumenty spája Scaniqo skenovanie, úpravy a organizovanie v telefóne alebo tablete.
+
+========================================================================
+
+Locale: sl
+Language: Slovenščina
+App name: Scaniqo
+
+Short description:
+Skenirajte, uredite, izpolnite in podpišite PDF na telefonu ali tablici.
+
+Full description:
+Pretvorite papirnate dokumente v PDF in s Scaniqo ohranite svoje datoteke urejene. Za začetek skenirajte s kamero ali uvozite PDF.
+
+Skeniranje in organiziranje
+Skenirajte dokumente in organizirajte svojo knjižnico PDF z oznakami.
+
+Urejanje in izpolnjevanje
+Obrežite strani, uporabite filtre in prilagodite slike. Dodajte besedilo in kljukice za izpolnjevanje obrazcev.
+
+Ustvarjanje podpisov
+Ustvarite in shranite svoj podpis ter ga nato vstavite v dokumente.
+
+Delo s PDF-ji
+Združujte PDF-je, izvlecite strani, stisnite datoteke in izvozite strani PDF kot slike.
+
+Za študijske zapiske, obrazce in vsakodnevno dokumentacijo Scaniqo združuje skeniranje, urejanje in organiziranje na telefonu ali tablici.
+
+========================================================================
+
+Locale: es-419
+Language: Español (Latinoamérica)
+App name: Scaniqo
+
+Short description:
+Escanea, organiza, rellena y firma PDF en tu celular o tablet.
+
+Full description:
+Convierte documentos en papel en PDF y mantén tus archivos organizados con Scaniqo. Escanea con tu cámara o importa un PDF para empezar.
+
+Escanea y organiza
+Escanea documentos y organiza tu biblioteca de PDF con etiquetas.
+
+Edita y rellena
+Recorta páginas, aplica filtros y ajusta imágenes. Agrega texto y marcas de verificación para rellenar formularios.
+
+Crea firmas
+Crea y guarda tu firma y luego colócala en tus documentos.
+
+Trabaja con PDF
+Combina PDF, extrae páginas, comprime archivos y exporta páginas de PDF como imágenes.
+
+Para apuntes de estudio, formularios y documentos del día a día, Scaniqo reúne escaneo, edición y organización en tu celular o tablet.
+
+========================================================================
+
+Locale: es-ES
+Language: Español (España)
+App name: Scaniqo
+
+Short description:
+Escanea, organiza, rellena y firma PDF en tu móvil o tableta.
+
+Full description:
+Convierte documentos en papel en PDF y mantén tus archivos organizados con Scaniqo. Escanea con la cámara o importa un PDF para empezar.
+
+Escanea y organiza
+Escanea documentos y organiza tu biblioteca de PDF con etiquetas.
+
+Edita y rellena
+Recorta páginas, aplica filtros y ajusta imágenes. Añade texto y marcas de verificación para rellenar formularios.
+
+Crea firmas
+Crea y guarda tu firma y después colócala en tus documentos.
+
+Trabaja con PDF
+Combina PDF, extrae páginas, comprime archivos y exporta páginas de PDF como imágenes.
+
+Para apuntes de estudio, formularios y documentos del día a día, Scaniqo reúne escaneo, edición y organización en tu móvil o tableta.
+
+========================================================================
+
+Locale: es-US
+Language: Español (Estados Unidos)
+App name: Scaniqo
+
+Short description:
+Escanea, organiza, completa y firma PDF en tu celular o tablet.
+
+Full description:
+Convierte documentos en papel en PDF y mantén tus archivos organizados con Scaniqo. Escanea con tu cámara o importa un PDF para empezar.
+
+Escanea y organiza
+Escanea documentos y organiza tu biblioteca de PDF con etiquetas.
+
+Edita y completa
+Recorta páginas, aplica filtros y ajusta imágenes. Agrega texto y marcas de verificación para completar formularios.
+
+Crea firmas
+Crea y guarda tu firma y luego colócala en tus documentos.
+
+Trabaja con PDF
+Combina PDF, extrae páginas, comprime archivos y exporta páginas de PDF como imágenes.
+
+Para apuntes de estudio, formularios y documentos del día a día, Scaniqo reúne escaneo, edición y organización en tu celular o tablet.
+
+========================================================================
+
+Locale: et
+Language: Eesti
+App name: Scaniqo
+
+Short description:
+Skanni, korrasta, täida ja allkirjasta PDF-e telefonis või tahvelarvutis.
+
+Full description:
+Muuda paberdokumendid PDF-ideks ja hoia oma failid Scaniqoga korras. Alustamiseks skanni kaameraga või impordi PDF.
+
+Skanni ja korrasta
+Skanni dokumente ja korrasta oma PDF-kogu siltide abil.
+
+Muuda ja täida
+Kärbi lehti, rakenda filtreid ja kohanda pilte. Vormide täitmiseks lisa teksti ja linnukesi.
+
+Loo allkirju
+Loo ja salvesta oma allkiri ning lisa see seejärel dokumentidesse.
+
+Tööta PDF-idega
+Ühenda PDF-e, eralda lehti, tihenda faile ja ekspordi PDF-lehti piltidena.
+
+Scaniqo ühendab skannimise, muutmise ja korrastamise sinu telefonis või tahvelarvutis, olgu tegu õppemärkmete, vormide või igapäevaste dokumentidega.
+
+========================================================================
+
+Locale: fil
+Language: Filipino
+App name: Scaniqo
+
+Short description:
+I-scan, ayusin, punan at lagdaan ang mga PDF sa iyong telepono o tablet.
+
+Full description:
+Gawing PDF ang mga dokumentong papel at panatilihing organisado ang iyong mga file gamit ang Scaniqo. Mag-scan gamit ang camera o mag-import ng PDF para magsimula.
+
+Mag-scan at mag-ayos
+Mag-scan ng mga dokumento at ayusin ang iyong koleksiyon ng mga PDF gamit ang mga tag.
+
+Mag-edit at punan ang mga form
+I-crop ang mga pahina, gumamit ng mga filter at ayusin ang mga larawan. Magdagdag ng teksto at mga tsek para punan ang mga form.
+
+Gumawa ng mga lagda
+Gumawa at mag-save ng iyong lagda, saka ilagay ito sa iyong mga dokumento.
+
+Mga gamit para sa PDF
+Pagsamahin ang mga PDF, kunin ang mga pahina, paliitin ang laki ng mga file at i-export ang mga pahina ng PDF bilang mga larawan.
+
+Para sa mga tala sa pag-aaral, mga form at pang-araw-araw na dokumento, pinagsasama ng Scaniqo ang pag-scan, pag-edit at pag-aayos sa iyong telepono o tablet.
+
+========================================================================
+
+Locale: fi-FI
+Language: Suomi
+App name: Scaniqo
+
+Short description:
+Skannaa, järjestä, täytä ja allekirjoita PDF:t puhelimella tai tabletilla.
+
+Full description:
+Muunna paperiasiakirjat PDF-tiedostoiksi ja pidä tiedostosi järjestyksessä Scaniqolla. Aloita skannaamalla kameralla tai tuomalla PDF-tiedosto.
+
+Skannaa ja järjestä
+Skannaa asiakirjoja ja järjestä PDF-kirjastosi tunnisteiden avulla.
+
+Muokkaa ja täytä
+Rajaa sivuja, käytä suodattimia ja säädä kuvia. Täytä lomakkeita lisäämällä tekstiä ja valintamerkkejä.
+
+Luo allekirjoituksia
+Luo ja tallenna allekirjoituksesi ja lisää se sitten asiakirjoihisi.
+
+Käsittele PDF-tiedostoja
+Yhdistä PDF-tiedostoja, poimi sivuja, pakkaa tiedostoja ja vie PDF-sivuja kuvina.
+
+Opiskelumuistiinpanoista lomakkeisiin ja arjen asiakirjoihin: Scaniqo tuo skannauksen, muokkauksen ja järjestämisen yhteen puhelimellasi tai tabletillasi.
+
+========================================================================
+
+Locale: fr-CA
+Language: Français (Canada)
+App name: Scaniqo
+
+Short description:
+Numérisez, classez, remplissez et signez des PDF sur téléphone ou tablette.
+
+Full description:
+Transformez vos documents papier en PDF et gardez vos fichiers organisés avec Scaniqo. Numérisez avec votre appareil photo ou importez un PDF pour commencer.
+
+Numériser et organiser
+Numérisez des documents et organisez votre bibliothèque de PDF à l'aide d'étiquettes.
+
+Modifier et remplir
+Recadrez les pages, appliquez des filtres et ajustez les images. Ajoutez du texte et des coches pour remplir des formulaires.
+
+Créer des signatures
+Créez et enregistrez votre signature, puis placez-la dans vos documents.
+
+Travailler avec des PDF
+Fusionnez des PDF, extrayez des pages, compressez des fichiers et exportez des pages PDF sous forme d'images.
+
+Pour les notes d'étude, les formulaires et les documents du quotidien, Scaniqo réunit la numérisation, la modification et l'organisation sur votre téléphone ou votre tablette.
+
+========================================================================
+
+Locale: fr-FR
+Language: Français (France)
+App name: Scaniqo
+
+Short description:
+Scannez, classez, remplissez et signez des PDF sur téléphone ou tablette.
+
+Full description:
+Transformez vos documents papier en PDF et gardez vos fichiers organisés avec Scaniqo. Scannez avec votre appareil photo ou importez un PDF pour commencer.
+
+Scanner et organiser
+Scannez des documents et organisez votre bibliothèque de PDF à l'aide d'étiquettes.
+
+Modifier et remplir
+Recadrez les pages, appliquez des filtres et ajustez les images. Ajoutez du texte et des coches pour remplir des formulaires.
+
+Créer des signatures
+Créez et enregistrez votre signature, puis placez-la dans vos documents.
+
+Travailler avec des PDF
+Fusionnez des PDF, extrayez des pages, compressez des fichiers et exportez des pages PDF sous forme d'images.
+
+Pour les notes de cours, les formulaires et les documents du quotidien, Scaniqo réunit la numérisation, la modification et l'organisation sur votre téléphone ou votre tablette.
+
+========================================================================
+
+Locale: gl-ES
+Language: Galego
+App name: Scaniqo
+
+Short description:
+Dixitaliza, organiza, enche e asina PDF no móbil ou na tableta.
+
+Full description:
+Converte documentos en papel en PDF e mantén os teus ficheiros organizados con Scaniqo. Dixitaliza coa cámara ou importa un PDF para comezar.
+
+Dixitaliza e organiza
+Dixitaliza documentos e organiza a túa biblioteca de PDF con etiquetas.
+
+Edita e enche
+Recorta páxinas, aplica filtros e axusta imaxes. Engade texto e marcas de verificación para encher formularios.
+
+Crea sinaturas
+Crea e garda a túa sinatura e despois colócaa nos documentos.
+
+Traballa con PDF
+Combina PDF, extrae páxinas, comprime ficheiros e exporta páxinas de PDF como imaxes.
+
+Para apuntamentos de estudo, formularios e documentos do día a día, Scaniqo reúne a dixitalización, a edición e a organización no móbil ou na tableta.
+
+========================================================================
+
+Locale: ka-GE
+Language: ქართული
+App name: Scaniqo
+
+Short description:
+დაასკანერეთ, მოაწესრიგეთ, შეავსეთ და ხელი მოაწერეთ PDF-ებს.
+
+Full description:
+Scaniqo-ს დახმარებით ქაღალდის დოკუმენტები PDF-ებად აქციეთ და ფაილები მოწესრიგებულად შეინახეთ. დასაწყებად დაასკანერეთ კამერით ან შემოიტანეთ PDF.
+
+დაასკანერეთ და მოაწესრიგეთ
+დაასკანერეთ დოკუმენტები და ტეგებით მოაწესრიგეთ თქვენი PDF ბიბლიოთეკა.
+
+დაარედაქტირეთ და შეავსეთ
+ჩამოჭერით გვერდების კიდეები, გამოიყენეთ ფილტრები და დაარეგულირეთ გამოსახულებები. ფორმების შესავსებად დაამატეთ ტექსტი და მონიშვნის ნიშნები.
+
+შექმენით ხელმოწერები
+შექმენით და შეინახეთ თქვენი ხელმოწერა, შემდეგ კი განათავსეთ ის დოკუმენტებში.
+
+იმუშავეთ PDF-ებთან
+გააერთიანეთ PDF-ები, ცალკე ამოიღეთ გვერდები, შეკუმშეთ ფაილები და PDF გვერდები გამოსახულებებად გაიტანეთ.
+
+სასწავლო ჩანაწერებისთვის, ფორმებისა და ყოველდღიური დოკუმენტებისთვის Scaniqo თქვენს ტელეფონსა თუ ტაბლეტში აერთიანებს სკანირებას, რედაქტირებასა და მოწესრიგებას.
+
+========================================================================
+
+Locale: el-GR
+Language: Ελληνικά
+App name: Scaniqo
+
+Short description:
+Σαρώστε, οργανώστε, συμπληρώστε και υπογράψτε PDF σε κινητό ή tablet.
+
+Full description:
+Μετατρέψτε έντυπα έγγραφα σε PDF και κρατήστε τα αρχεία σας οργανωμένα με το Scaniqo. Σαρώστε με την κάμερα ή εισαγάγετε ένα PDF για να ξεκινήσετε.
+
+Σάρωση και οργάνωση
+Σαρώστε έγγραφα και οργανώστε τη βιβλιοθήκη PDF σας με ετικέτες.
+
+Επεξεργασία και συμπλήρωση
+Περικόψτε σελίδες, εφαρμόστε φίλτρα και προσαρμόστε εικόνες. Προσθέστε κείμενο και σημάδια επιλογής για να συμπληρώσετε φόρμες.
+
+Δημιουργία υπογραφών
+Δημιουργήστε και αποθηκεύστε την υπογραφή σας και στη συνέχεια τοποθετήστε τη στα έγγραφά σας.
+
+Εργασία με PDF
+Συγχωνεύστε PDF, εξαγάγετε σελίδες, συμπιέστε αρχεία και εξαγάγετε σελίδες PDF ως εικόνες.
+
+Για σημειώσεις μελέτης, φόρμες και καθημερινά έγγραφα, το Scaniqo συνδυάζει σάρωση, επεξεργασία και οργάνωση στο κινητό ή το tablet σας.
+
+========================================================================
+
+Locale: gu
+Language: ગુજરાતી
+App name: Scaniqo
+
+Short description:
+PDF સ્કૅન કરો, ગોઠવો, ફોર્મ ભરો અને સહી કરો.
+
+Full description:
+Scaniqo વડે કાગળના દસ્તાવેજોને PDFમાં ફેરવો અને તમારી ફાઇલો ગોઠવીને રાખો. શરૂ કરવા માટે કૅમેરાથી સ્કૅન કરો અથવા PDF આયાત કરો.
+
+સ્કૅન કરો અને ગોઠવો
+દસ્તાવેજો સ્કૅન કરો અને ટૅગ વડે તમારા PDF સંગ્રહને ગોઠવો.
+
+સંપાદિત કરો અને ભરો
+પાનાંની કિનારીઓ કાપો, ફિલ્ટર લાગુ કરો અને ચિત્રોમાં ફેરફાર કરો. ફોર્મ ભરવા માટે લખાણ અને ટિકનાં ચિહ્નો ઉમેરો.
+
+સહી બનાવો
+તમારી સહી બનાવીને સાચવો, પછી તેને તમારા દસ્તાવેજોમાં મૂકો.
+
+PDF સાથે કામ કરો
+PDF જોડો, પાનાં અલગ કાઢો, ફાઇલોનું કદ ઘટાડો અને PDFનાં પાનાં ચિત્રો તરીકે નિકાસ કરો.
+
+અભ્યાસની નોંધો, ફોર્મ અને રોજિંદા કાગળકામ માટે Scaniqo તમારા ફોન અથવા ટૅબ્લેટ પર સ્કૅનિંગ, સંપાદન અને ગોઠવણીની સુવિધાઓ એક જ જગ્યાએ લાવે છે.
+
+========================================================================
+
+Locale: iw-IL
+Language: עברית
+App name: Scaniqo
+
+Short description:
+סריקה, ארגון, מילוי וחתימה על קובצי PDF בטלפון או בטאבלט.
+
+Full description:
+הפכו מסמכי נייר לקובצי PDF ושמרו על סדר בקבצים עם Scaniqo. כדי להתחיל, סרקו באמצעות המצלמה או ייבאו קובץ PDF.
+
+סריקה וארגון
+סרקו מסמכים וארגנו את ספריית ה-PDF שלכם בעזרת תגיות.
+
+עריכה ומילוי
+חתכו עמודים, החילו מסננים והתאימו תמונות. הוסיפו טקסט וסימני וי כדי למלא טפסים.
+
+יצירת חתימות
+צרו ושמרו את החתימה שלכם, ואז מקמו אותה במסמכים.
+
+עבודה עם קובצי PDF
+מזגו קובצי PDF, חלצו עמודים, דחסו קבצים וייצאו עמודי PDF כתמונות.
+
+לסיכומי לימודים, לטפסים ולמסמכים יומיומיים, Scaniqo מרכזת סריקה, עריכה וארגון בטלפון או בטאבלט שלכם.
+
+========================================================================
+
+Locale: hi-IN
+Language: हिन्दी
+App name: Scaniqo
+
+Short description:
+PDF स्कैन करें, व्यवस्थित करें, फ़ॉर्म भरें और हस्ताक्षर करें।
+
+Full description:
+Scaniqo से कागज़ी दस्तावेज़ों को PDF में बदलें और अपनी फ़ाइलों को व्यवस्थित रखें। शुरू करने के लिए कैमरे से स्कैन करें या कोई PDF इंपोर्ट करें।
+
+स्कैन करें और व्यवस्थित रखें
+दस्तावेज़ स्कैन करें और टैग की मदद से अपनी PDF लाइब्रेरी को व्यवस्थित करें।
+
+संपादित करें और फ़ॉर्म भरें
+पेज क्रॉप करें, फ़िल्टर लगाएं और इमेज में बदलाव करें। फ़ॉर्म भरने के लिए टेक्स्ट और सही के निशान जोड़ें।
+
+हस्ताक्षर बनाएं
+अपने हस्ताक्षर बनाकर सेव करें, फिर उन्हें अपने दस्तावेज़ों में लगाएं।
+
+PDF पर काम करें
+PDF जोड़ें, पेज अलग निकालें, फ़ाइलों का आकार कम करें और PDF के पेज इमेज के रूप में एक्सपोर्ट करें।
+
+पढ़ाई के नोट्स, फ़ॉर्म और रोज़मर्रा के कागज़ी काम के लिए Scaniqo आपके फ़ोन या टैबलेट पर स्कैनिंग, संपादन और फ़ाइलों को व्यवस्थित करने की सुविधाएं एक साथ लाता है।
+
+========================================================================
+
+Locale: nl-NL
+Language: Nederlands (Nederland)
+App name: Scaniqo
+
+Short description:
+Scan, orden, vul PDF's in en onderteken ze op je telefoon of tablet.
+
+Full description:
+Zet papieren documenten om in PDF's en houd je bestanden geordend met Scaniqo. Scan met je camera of importeer een PDF om te beginnen.
+
+Scannen en ordenen
+Scan documenten en orden je PDF-bibliotheek met tags.
+
+Bewerken en invullen
+Snijd pagina's bij, pas filters toe en pas afbeeldingen aan. Voeg tekst en vinkjes toe om formulieren in te vullen.
+
+Handtekeningen maken
+Maak en bewaar je handtekening en plaats deze vervolgens in je documenten.
+
+Werken met PDF's
+Voeg PDF's samen, extraheer pagina's, comprimeer bestanden en exporteer PDF-pagina's als afbeeldingen.
+
+Voor studieaantekeningen, formulieren en dagelijks papierwerk brengt Scaniqo scannen, bewerken en ordenen samen op je telefoon of tablet.
+
+========================================================================
+
+Locale: hu-HU
+Language: Magyar
+App name: Scaniqo
+
+Short description:
+Szkennelj, rendszerezz, tölts ki és írj alá PDF-eket mobilon vagy tableten.
+
+Full description:
+Alakítsd papírdokumentumaidat PDF-fájlokká, és tartsd rendben fájljaidat a Scaniqo segítségével. A kezdéshez szkennelj a kamerával, vagy importálj egy PDF-et.
+
+Szkennelés és rendszerezés
+Szkennelj dokumentumokat, és rendszerezd PDF-könyvtáradat címkékkel.
+
+Szerkesztés és kitöltés
+Vágd körbe az oldalakat, alkalmazz szűrőket, és módosítsd a képeket. Adj hozzá szöveget és pipákat az űrlapok kitöltéséhez.
+
+Aláírások létrehozása
+Hozd létre és mentsd el az aláírásodat, majd helyezd el a dokumentumaidban.
+
+PDF-ek kezelése
+Egyesíts PDF-eket, nyerj ki oldalakat, tömöríts fájlokat, és exportáld a PDF-oldalakat képként.
+
+Legyen szó tanulási jegyzetekről, űrlapokról vagy mindennapi papírmunkáról, a Scaniqo egyesíti a szkennelést, a szerkesztést és a rendszerezést a telefonodon vagy tableteden.
+
+========================================================================
+
+Locale: id
+Language: Bahasa Indonesia
+App name: Scaniqo
+
+Short description:
+Pindai, atur, isi, dan tanda tangani PDF di ponsel atau tablet.
+
+Full description:
+Ubah dokumen kertas menjadi PDF dan kelola file Anda dengan Scaniqo. Pindai dengan kamera atau impor PDF untuk memulai.
+
+Pindai dan atur
+Pindai dokumen dan atur koleksi PDF Anda dengan tag.
+
+Edit dan isi
+Potong halaman, terapkan filter, dan sesuaikan gambar. Tambahkan teks dan tanda centang untuk mengisi formulir.
+
+Buat tanda tangan
+Buat dan simpan tanda tangan Anda, lalu letakkan pada dokumen.
+
+Kelola PDF
+Gabungkan PDF, ekstrak halaman, kompres file, dan ekspor halaman PDF sebagai gambar.
+
+Untuk catatan belajar, formulir, dan dokumen sehari-hari, Scaniqo menyatukan pemindaian, pengeditan, dan pengelolaan di ponsel atau tablet Anda.
+
+========================================================================
+
+Locale: en-AU
+Language: English (Australia)
+App name: Scaniqo
+
+Short description:
+Scan, organise, fill out and sign PDFs on your phone or tablet.
+
+Full description:
+Turn paper documents into PDFs and keep your files organised with Scaniqo. Scan with your camera or import a PDF to get started.
+
+Scan and organise
+Scan documents and organise your PDF library with tags.
+
+Edit and fill out
+Crop pages, apply filters and adjust images. Add text and checkmarks to fill out forms.
+
+Create signatures
+Create and save your signature, then place it in your documents.
+
+Work with PDFs
+Merge PDFs, extract pages, compress files and export PDF pages as images.
+
+For study notes, forms and everyday paperwork, Scaniqo brings scanning, editing and organisation together on your phone or tablet.
+
+========================================================================
+
+Locale: en-CA
+Language: English (Canada)
+App name: Scaniqo
+
+Short description:
+Scan, organize, fill out and sign PDFs on your phone or tablet.
+
+Full description:
+Turn paper documents into PDFs and keep your files organized with Scaniqo. Scan with your camera or import a PDF to get started.
+
+Scan and organize
+Scan documents and organize your PDF library with tags.
+
+Edit and fill out
+Crop pages, apply filters and adjust images. Add text and checkmarks to fill out forms.
+
+Create signatures
+Create and save your signature, then place it in your documents.
+
+Work with PDFs
+Merge PDFs, extract pages, compress files and export PDF pages as images.
+
+For study notes, forms and everyday paperwork, Scaniqo brings scanning, editing and organization together on your phone or tablet.
+
+========================================================================
+
+Locale: en-US
+Language: English (United States)
+App name: Scaniqo
+
+Short description:
+Scan, organize, fill out and sign PDFs on your phone or tablet.
+
+Full description:
+Turn paper documents into PDFs and keep your files organized with Scaniqo. Scan with your camera or import a PDF to get started.
+
+Scan and organize
+Scan documents and organize your PDF library with tags.
+
+Edit and fill out
+Crop pages, apply filters and adjust images. Add text and checkmarks to fill out forms.
+
+Create signatures
+Create and save your signature, then place it in your documents.
+
+Work with PDFs
+Merge PDFs, extract pages, compress files and export PDF pages as images.
+
+For study notes, forms and everyday paperwork, Scaniqo brings scanning, editing and organization together on your phone or tablet.
+
+========================================================================
+
+Locale: en-GB
+Language: English (United Kingdom)
+App name: Scaniqo
+
+Short description:
+Scan, organise, fill out and sign PDFs on your phone or tablet.
+
+Full description:
+Turn paper documents into PDFs and keep your files organised with Scaniqo. Scan with your camera or import a PDF to get started.
+
+Scan and organise
+Scan documents and organise your PDF library with tags.
+
+Edit and fill out
+Crop pages, apply filters and adjust images. Add text and checkmarks to fill out forms.
+
+Create signatures
+Create and save your signature, then place it in your documents.
+
+Work with PDFs
+Merge PDFs, extract pages, compress files and export PDF pages as images.
+
+For study notes, forms and everyday paperwork, Scaniqo brings scanning, editing and organisation together on your phone or tablet.
+
+========================================================================
+
+Locale: en-IN
+Language: English (India)
+App name: Scaniqo
+
+Short description:
+Scan, organise, fill out and sign PDFs on your phone or tablet.
+
+Full description:
+Turn paper documents into PDFs and keep your files organised with Scaniqo. Scan with your camera or import a PDF to get started.
+
+Scan and organise
+Scan documents and organise your PDF library with tags.
+
+Edit and fill out
+Crop pages, apply filters and adjust images. Add text and checkmarks to fill out forms.
+
+Create signatures
+Create and save your signature, then place it in your documents.
+
+Work with PDFs
+Merge PDFs, extract pages, compress files and export PDF pages as images.
+
+For study notes, forms and everyday paperwork, Scaniqo brings scanning, editing and organisation together on your phone or tablet.
+
+========================================================================
+
+Locale: en-SG
+Language: English (Singapore)
+App name: Scaniqo
+
+Short description:
+Scan, organise, fill out and sign PDFs on your phone or tablet.
+
+Full description:
+Turn paper documents into PDFs and keep your files organised with Scaniqo. Scan with your camera or import a PDF to get started.
+
+Scan and organise
+Scan documents and organise your PDF library with tags.
+
+Edit and fill out
+Crop pages, apply filters and adjust images. Add text and checkmarks to fill out forms.
+
+Create signatures
+Create and save your signature, then place it in your documents.
+
+Work with PDFs
+Merge PDFs, extract pages, compress files and export PDF pages as images.
+
+For study notes, forms and everyday paperwork, Scaniqo brings scanning, editing and organisation together on your phone or tablet.
+
+========================================================================
+
+Locale: en-ZA
+Language: English (South Africa)
+App name: Scaniqo
+
+Short description:
+Scan, organise, fill out and sign PDFs on your phone or tablet.
+
+Full description:
+Turn paper documents into PDFs and keep your files organised with Scaniqo. Scan with your camera or import a PDF to get started.
+
+Scan and organise
+Scan documents and organise your PDF library with tags.
+
+Edit and fill out
+Crop pages, apply filters and adjust images. Add text and checkmarks to fill out forms.
+
+Create signatures
+Create and save your signature, then place it in your documents.
+
+Work with PDFs
+Merge PDFs, extract pages, compress files and export PDF pages as images.
+
+For study notes, forms and everyday paperwork, Scaniqo brings scanning, editing and organisation together on your phone or tablet.
+
+========================================================================
+
+Locale: is-IS
+Language: Íslenska
+App name: Scaniqo
+
+Short description:
+Skannaðu, raðaðu, fylltu út og undirritaðu PDF í síma eða spjaldtölvu.
+
+Full description:
+Breyttu pappírsskjölum í PDF og haltu skránum þínum skipulögðum með Scaniqo. Skannaðu með myndavélinni eða flyttu inn PDF-skjal til að byrja.
+
+Skanna og skipuleggja
+Skannaðu skjöl og skipuleggðu PDF-safnið þitt með merkjum.
+
+Breyta og fylla út
+Skerðu síður til, notaðu síur og lagfærðu myndir. Bættu við texta og hakmerkjum til að fylla út eyðublöð.
+
+Búa til undirskriftir
+Búðu til og vistaðu undirskriftina þína og settu hana síðan í skjölin þín.
+
+Vinna með PDF
+Sameinaðu PDF-skjöl, dragðu út síður, þjappaðu skrám og flyttu út PDF-síður sem myndir.
+
+Fyrir námsglósur, eyðublöð og daglega pappírsvinnu sameinar Scaniqo skönnun, breytingar og skipulag í símanum þínum eða spjaldtölvunni.
+
+========================================================================
+
+Locale: it-IT
+Language: Italiano
+App name: Scaniqo
+
+Short description:
+Scansiona, organizza, compila e firma PDF su smartphone e tablet.
+
+Full description:
+Trasforma i documenti cartacei in PDF e tieni in ordine i tuoi file con Scaniqo. Scansiona con la fotocamera o importa un PDF per iniziare.
+
+Scansiona e organizza
+Scansiona documenti e organizza la tua libreria PDF con le etichette.
+
+Modifica e compila
+Ritaglia le pagine, applica filtri e regola le immagini. Aggiungi testo e segni di spunta per compilare i moduli.
+
+Crea firme
+Crea e salva la tua firma, poi inseriscila nei documenti.
+
+Lavora con i PDF
+Unisci PDF, estrai pagine, comprimi file ed esporta le pagine dei PDF come immagini.
+
+Per appunti di studio, moduli e documenti di ogni giorno, Scaniqo riunisce scansione, modifica e organizzazione sul tuo smartphone o tablet.
+
+========================================================================
+
+Locale: ja-JP
+Language: 日本語
+App name: Scaniqo
+
+Short description:
+スマートフォンやタブレットで、PDFのスキャン、整理、フォームへの記入、署名を。
+
+Full description:
+Scaniqoで紙の書類をPDFに変換し、ファイルをすっきり整理しましょう。カメラでスキャンするか、PDFを読み込むだけで始められます。
+
+スキャンと整理
+書類をスキャンし、タグを使ってPDFライブラリを整理できます。
+
+編集とフォームへの記入
+ページのトリミング、フィルターの適用、画像の調整ができます。テキストやチェックマークを追加して、フォームに記入しましょう。
+
+署名の作成
+自分の署名を作成して保存し、書類に配置できます。
+
+PDFの操作
+PDFの結合、ページの抽出、ファイルの圧縮、PDFページの画像への書き出しができます。
+
+学習ノート、フォーム、日々の書類作業に。Scaniqoなら、スマートフォンやタブレットでスキャン、編集、整理をまとめて行えます。
+
+========================================================================
+
+Locale: km-KH
+Language: ខ្មែរ
+App name: Scaniqo
+
+Short description:
+ស្កេន រៀបចំ បំពេញ និងចុះហត្ថលេខាលើ PDF។
+
+Full description:
+បម្លែងឯកសារក្រដាសទៅជា PDF និងរៀបចំឯកសាររបស់អ្នកឱ្យមានរបៀបរៀបរយជាមួយ Scaniqo។ ស្កេនដោយប្រើកាមេរ៉ា ឬនាំចូល PDF ដើម្បីចាប់ផ្តើម។
+
+ស្កេន និងរៀបចំ
+ស្កេនឯកសារ និងរៀបចំបណ្ណាល័យ PDF របស់អ្នកដោយប្រើស្លាក។
+
+កែសម្រួល និងបំពេញ
+កាត់តម្រឹមទំព័រ ប្រើតម្រង និងកែតម្រូវរូបភាព។ បន្ថែមអត្ថបទ និងសញ្ញាធីក ដើម្បីបំពេញទម្រង់បែបបទ។
+
+បង្កើតហត្ថលេខា
+បង្កើត និងរក្សាទុកហត្ថលេខារបស់អ្នក រួចដាក់វានៅក្នុងឯកសាររបស់អ្នក។
+
+ធ្វើការជាមួយ PDF
+បញ្ចូល PDF ចូលគ្នា ដកទំព័រចេញដោយឡែក បង្រួមទំហំឯកសារ និងនាំចេញទំព័រ PDF ជារូបភាព។
+
+សម្រាប់កំណត់ត្រាសិក្សា ទម្រង់បែបបទ និងការងារឯកសារប្រចាំថ្ងៃ Scaniqo ប្រមូលមុខងារស្កេន កែសម្រួល និងរៀបចំឯកសារឱ្យនៅកន្លែងតែមួយលើទូរសព្ទ ឬថេប្លេតរបស់អ្នក។
+
+========================================================================
+
+Locale: lo-LA
+Language: ລາວ
+App name: Scaniqo
+
+Short description:
+ສະແກນ, ຈັດລະບຽບ, ຕື່ມຂໍ້ມູນ ແລະເຊັນ PDF.
+
+Full description:
+ປ່ຽນເອກະສານເຈ້ຍເປັນ PDF ແລະຈັດໄຟລ໌ຂອງທ່ານໃຫ້ເປັນລະບຽບດ້ວຍ Scaniqo. ເລີ່ມຕົ້ນໂດຍການສະແກນດ້ວຍກ້ອງ ຫຼືນຳເຂົ້າ PDF.
+
+ສະແກນ ແລະຈັດລະບຽບ
+ສະແກນເອກະສານ ແລະໃຊ້ແທັກເພື່ອຈັດລະບຽບຄັງ PDF ຂອງທ່ານ.
+
+ແກ້ໄຂ ແລະຕື່ມຂໍ້ມູນ
+ຕັດຂອບໜ້າເອກະສານ, ໃຊ້ຟິລເຕີ ແລະປັບຮູບພາບ. ເພີ່ມຂໍ້ຄວາມ ແລະເຄື່ອງໝາຍຖືກເພື່ອຕື່ມແບບຟອມ.
+
+ສ້າງລາຍເຊັນ
+ສ້າງ ແລະບັນທຶກລາຍເຊັນຂອງທ່ານ ຈາກນັ້ນວາງໃສ່ເອກະສານ.
+
+ເຮັດວຽກກັບ PDF
+ລວມ PDF, ແຍກໜ້າເອກະສານອອກມາ, ບີບອັດໄຟລ໌ ແລະສົ່ງອອກໜ້າ PDF ເປັນຮູບພາບ.
+
+ສຳລັບບັນທຶກການຮຽນ, ແບບຟອມ ແລະວຽກເອກະສານປະຈຳວັນ, Scaniqo ລວມການສະແກນ, ການແກ້ໄຂ ແລະການຈັດລະບຽບໄວ້ໃນໂທລະສັບ ຫຼືແທັບເລັດຂອງທ່ານ.
+
+========================================================================
+
+Locale: lv
+Language: Latviešu
+App name: Scaniqo
+
+Short description:
+Skenējiet, kārtojiet, aizpildiet un parakstiet PDF tālrunī vai planšetē.
+
+Full description:
+Pārvērtiet papīra dokumentus PDF failos un uzturiet savus failus sakārtotus ar Scaniqo. Skenējiet ar kameru vai importējiet PDF failu, lai sāktu.
+
+Skenējiet un kārtojiet
+Skenējiet dokumentus un kārtojiet savu PDF bibliotēku ar birkām.
+
+Rediģējiet un aizpildiet
+Apgrieziet lapas, lietojiet filtrus un pielāgojiet attēlus. Pievienojiet tekstu un ķeksīšus, lai aizpildītu veidlapas.
+
+Sagatavojiet parakstu
+Izveidojiet un saglabājiet savu parakstu, pēc tam ievietojiet to dokumentos.
+
+Darbs ar PDF
+Apvienojiet PDF failus, izvelciet lapas, saspiediet failus un eksportējiet PDF lapas kā attēlus.
+
+Scaniqo apvieno skenēšanu, rediģēšanu un kārtošanu tālrunī vai planšetē, lai jūs varētu strādāt ar mācību piezīmēm, veidlapām un ikdienas dokumentiem.
+
+========================================================================
+
+Locale: lt
+Language: Lietuvių
+App name: Scaniqo
+
+Short description:
+Skenuokite, tvarkykite, pildykite ir pasirašykite PDF telefone ar planšetėje.
+
+Full description:
+Paverskite popierinius dokumentus PDF failais ir tvarkykite savo failus su Scaniqo. Pradėkite skenuodami kamera arba importuodami PDF failą.
+
+Skenuokite ir tvarkykite
+Skenuokite dokumentus ir tvarkykite PDF biblioteką naudodami žymas.
+
+Redaguokite ir pildykite
+Apkirpkite puslapius, taikykite filtrus ir koreguokite vaizdus. Pridėkite tekstą ir varneles, kad užpildytumėte formas.
+
+Kurkite parašus
+Sukurkite ir išsaugokite savo parašą, tada įterpkite jį į dokumentus.
+
+Darbas su PDF
+Sujunkite PDF failus, išskirkite puslapius, glaudinkite failus ir eksportuokite PDF puslapius kaip vaizdus.
+
+Scaniqo sujungia skenavimą, redagavimą ir tvarkymą jūsų telefone ar planšetėje, kad būtų patogu dirbti su mokymosi užrašais, formomis ir kasdieniais dokumentais.
+
+========================================================================
+
+Locale: mk-MK
+Language: Македонски
+App name: Scaniqo
+
+Short description:
+Скенирајте, организирајте, пополнувајте и потпишувајте PDF-документи.
+
+Full description:
+Претворете ги хартиените документи во PDF и одржувајте ги датотеките организирани со Scaniqo. За да започнете, скенирајте со камерата или увезете PDF.
+
+Скенирајте и организирајте
+Скенирајте документи и организирајте ја вашата PDF-библиотека со ознаки.
+
+Уредувајте и пополнувајте
+Отсекувајте ги рабовите на страниците, применувајте филтри и прилагодувајте ги сликите. Додавајте текст и знаци за штиклирање за да пополните обрасци.
+
+Создавајте потписи
+Создајте и зачувајте го вашиот потпис, па поставете го во документите.
+
+Работете со PDF
+Спојувајте PDF-документи, издвојувајте страници, компресирајте датотеки и извезувајте PDF-страници како слики.
+
+За белешки за учење, обрасци и секојдневни документи, Scaniqo ги обединува скенирањето, уредувањето и организирањето на вашиот телефон или таблет.
+
+========================================================================
+
+Locale: ml-IN
+Language: മലയാളം
+App name: Scaniqo
+
+Short description:
+PDF സ്കാൻ ചെയ്യൂ, ക്രമീകരിക്കൂ, പൂരിപ്പിക്കൂ, ഒപ്പിടൂ.
+
+Full description:
+Scaniqo ഉപയോഗിച്ച് കടലാസ് രേഖകൾ PDF ആക്കി മാറ്റൂ, ഫയലുകൾ ക്രമമായി സൂക്ഷിക്കൂ. തുടങ്ങാൻ ക്യാമറ ഉപയോഗിച്ച് സ്കാൻ ചെയ്യുക അല്ലെങ്കിൽ ഒരു PDF ഇമ്പോർട്ട് ചെയ്യുക.
+
+സ്കാൻ ചെയ്യൂ, ക്രമീകരിക്കൂ
+രേഖകൾ സ്കാൻ ചെയ്ത് ടാഗുകൾ ഉപയോഗിച്ച് നിങ്ങളുടെ PDF ശേഖരം ക്രമീകരിക്കൂ.
+
+എഡിറ്റ് ചെയ്യൂ, പൂരിപ്പിക്കൂ
+പേജുകൾ ക്രോപ്പ് ചെയ്യൂ, ഫിൽട്ടറുകൾ പ്രയോഗിക്കൂ, ചിത്രങ്ങൾ ക്രമീകരിക്കൂ. ഫോമുകൾ പൂരിപ്പിക്കാൻ എഴുത്തും ടിക്ക് അടയാളങ്ങളും ചേർക്കൂ.
+
+ഒപ്പുകൾ സൃഷ്ടിക്കൂ
+നിങ്ങളുടെ ഒപ്പ് സൃഷ്ടിച്ച് സൂക്ഷിക്കൂ, തുടർന്ന് രേഖകളിൽ ചേർക്കൂ.
+
+PDF ഉപയോഗിച്ചുള്ള ജോലികൾ
+PDF ഫയലുകൾ ഒന്നിപ്പിക്കൂ, പേജുകൾ വേർതിരിച്ചെടുക്കൂ, ഫയലുകളുടെ വലുപ്പം കുറയ്ക്കൂ, PDF പേജുകൾ ചിത്രങ്ങളായി എക്സ്പോർട്ട് ചെയ്യൂ.
+
+പഠനക്കുറിപ്പുകൾക്കും ഫോമുകൾക്കും ദൈനംദിന രേഖകൾക്കും വേണ്ടി സ്കാനിംഗ്, എഡിറ്റിംഗ്, ക്രമീകരണം എന്നിവ Scaniqo നിങ്ങളുടെ ഫോണിലോ ടാബ്‌ലെറ്റിലോ ഒരിടത്ത് ലഭ്യമാക്കുന്നു.
+
+========================================================================
+
+Locale: ms-MY
+Language: Bahasa Melayu (Malaysia)
+App name: Scaniqo
+
+Short description:
+Imbas, susun, isi dan tandatangani PDF pada telefon atau tablet.
+
+Full description:
+Tukar dokumen kertas kepada PDF dan susun fail anda dengan Scaniqo. Imbas menggunakan kamera atau import PDF untuk bermula.
+
+Imbas dan susun
+Imbas dokumen dan susun pustaka PDF anda dengan tag.
+
+Sunting dan isi
+Pangkas halaman, gunakan penapis dan laraskan imej. Tambahkan teks dan tanda semak untuk mengisi borang.
+
+Cipta tandatangan
+Cipta dan simpan tandatangan anda, kemudian letakkannya pada dokumen anda.
+
+Urus PDF
+Gabungkan PDF, ekstrak halaman, mampatkan fail dan eksport halaman PDF sebagai imej.
+
+Untuk nota pembelajaran, borang dan dokumen harian, Scaniqo menggabungkan pengimbasan, penyuntingan dan penyusunan pada telefon atau tablet anda.
+
+========================================================================
+
+Locale: ms
+Language: Bahasa Melayu
+App name: Scaniqo
+
+Short description:
+Imbas, susun, isi dan tandatangani PDF pada telefon atau tablet.
+
+Full description:
+Tukar dokumen kertas kepada PDF dan susun fail anda dengan Scaniqo. Imbas menggunakan kamera atau import PDF untuk bermula.
+
+Imbas dan susun
+Imbas dokumen dan susun pustaka PDF anda dengan tag.
+
+Sunting dan isi
+Pangkas halaman, gunakan penapis dan laraskan imej. Tambahkan teks dan tanda semak untuk mengisi borang.
+
+Cipta tandatangan
+Cipta dan simpan tandatangan anda, kemudian letakkannya pada dokumen anda.
+
+Urus PDF
+Gabungkan PDF, ekstrak halaman, mampatkan fail dan eksport halaman PDF sebagai imej.
+
+Untuk nota pembelajaran, borang dan dokumen harian, Scaniqo menggabungkan pengimbasan, penyuntingan dan penyusunan pada telefon atau tablet anda.
+
+========================================================================
+
+Locale: mr-IN
+Language: मराठी
+App name: Scaniqo
+
+Short description:
+PDF स्कॅन करा, नीट लावा, फॉर्म भरा आणि सही करा.
+
+Full description:
+Scaniqo वापरून कागदी दस्तऐवज PDF मध्ये बदला आणि तुमच्या फाइल व्यवस्थित ठेवा. सुरुवात करण्यासाठी कॅमेऱ्याने स्कॅन करा किंवा PDF इंपोर्ट करा.
+
+स्कॅन करा आणि व्यवस्थित ठेवा
+दस्तऐवज स्कॅन करा आणि टॅग वापरून तुमचा PDF संग्रह व्यवस्थित लावा.
+
+संपादित करा आणि फॉर्म भरा
+पानांचे कडे कापा, फिल्टर लावा आणि प्रतिमा समायोजित करा. फॉर्म भरण्यासाठी मजकूर आणि बरोबरच्या खुणा जोडा.
+
+सह्या तयार करा
+तुमची सही तयार करून जतन करा, नंतर ती तुमच्या दस्तऐवजांमध्ये ठेवा.
+
+PDF वर काम करा
+PDF एकत्र करा, पाने वेगळी काढा, फाइलचा आकार कमी करा आणि PDF ची पाने प्रतिमा म्हणून एक्सपोर्ट करा.
+
+अभ्यासाच्या टिपा, फॉर्म आणि रोजच्या कागदपत्रांसाठी Scaniqo तुमच्या फोन किंवा टॅबलेटवर स्कॅनिंग, संपादन आणि सुव्यवस्थित मांडणी एकाच ठिकाणी आणते.
+
+========================================================================
+
+Locale: mn-MN
+Language: Монгол
+App name: Scaniqo
+
+Short description:
+PDF сканнердаж, цэгцэлж, маягт бөглөн, гарын үсэг зураарай.
+
+Full description:
+Scaniqo ашиглан цаасан баримт бичгийг PDF болгож, файлуудаа эмх цэгцтэй хадгалаарай. Эхлэхийн тулд камераараа сканнердах эсвэл PDF файл импортлоорой.
+
+Сканнердаж, цэгцлэх
+Баримт бичгээ сканнердаж, PDF сангаа шошгоор ангилан цэгцлээрэй.
+
+Засварлах, бөглөх
+Хуудасны ирмэгийг тайрч, шүүлтүүр ашиглан зургаа тохируулаарай. Маягт бөглөхдөө бичвэр болон чагт тэмдэг нэмээрэй.
+
+Гарын үсэг үүсгэх
+Гарын үсгээ үүсгэж хадгалаад, баримт бичигтээ байрлуулаарай.
+
+PDF файлтай ажиллах
+PDF файлуудыг нэгтгэж, хуудсуудыг тусад нь гаргаж, файлыг шахаж, PDF хуудсуудыг зураг болгон экспортлоорой.
+
+Хичээлийн тэмдэглэл, маягт болон өдөр тутмын баримт бичигт зориулан Scaniqo нь сканнердах, засварлах, цэгцлэх боломжуудыг таны утас эсвэл таблетад нэг дор нэгтгэнэ.
+
+========================================================================
+
+Locale: ne-NP
+Language: नेपाली
+App name: Scaniqo
+
+Short description:
+PDF स्क्यान, मिलाउने, फाराम भर्ने र हस्ताक्षर गर्ने सुविधा।
+
+Full description:
+Scaniqo मार्फत कागजी कागजातहरूलाई PDF मा बदल्नुहोस् र आफ्ना फाइलहरू व्यवस्थित राख्नुहोस्। सुरु गर्न क्यामेराले स्क्यान गर्नुहोस् वा PDF आयात गर्नुहोस्।
+
+स्क्यान र व्यवस्थित गर्नुहोस्
+कागजातहरू स्क्यान गर्नुहोस् र ट्यागको मद्दतले आफ्नो PDF सङ्ग्रह व्यवस्थित गर्नुहोस्।
+
+सम्पादन गर्नुहोस् र फाराम भर्नुहोस्
+पृष्ठहरू काटछाँट गर्नुहोस्, फिल्टर लगाउनुहोस् र तस्बिरहरू मिलाउनुहोस्। फाराम भर्न पाठ र ठीक चिह्नहरू थप्नुहोस्।
+
+हस्ताक्षर बनाउनुहोस्
+आफ्नो हस्ताक्षर बनाएर सुरक्षित राख्नुहोस्, अनि त्यसलाई कागजातहरूमा राख्नुहोस्।
+
+PDF सम्बन्धी काम गर्नुहोस्
+PDF जोड्नुहोस्, पृष्ठहरू छुट्याउनुहोस्, फाइलको आकार घटाउनुहोस् र PDF का पृष्ठहरू तस्बिरका रूपमा निर्यात गर्नुहोस्।
+
+पढाइका नोट, फाराम र दैनिक कागजी कामका लागि Scaniqo ले तपाईंको फोन वा ट्याब्लेटमा स्क्यानिङ, सम्पादन र व्यवस्थापनका सुविधा एकै ठाउँमा उपलब्ध गराउँछ।
+
+========================================================================
+
+Locale: no-NO
+Language: Norsk bokmål
+App name: Scaniqo
+
+Short description:
+Skann, organiser, fyll ut og signer PDF-er på mobil eller nettbrett.
+
+Full description:
+Gjør papirdokumenter om til PDF-er og hold orden på filene dine med Scaniqo. Skann med kameraet eller importer en PDF for å komme i gang.
+
+Skann og organiser
+Skann dokumenter og organiser PDF-biblioteket ditt med etiketter.
+
+Rediger og fyll ut
+Beskjær sider, bruk filtre og juster bilder. Legg til tekst og hakemerker for å fylle ut skjemaer.
+
+Lag signaturer
+Lag og lagre signaturen din, og plasser den deretter i dokumentene dine.
+
+Arbeid med PDF-er
+Slå sammen PDF-er, trekk ut sider, komprimer filer og eksporter PDF-sider som bilder.
+
+Scaniqo samler skanning, redigering og organisering på mobilen eller nettbrettet, enten du jobber med studienotater, skjemaer eller hverdagsdokumenter.
+
+========================================================================
+
+Locale: pa
+Language: ਪੰਜਾਬੀ
+App name: Scaniqo
+
+Short description:
+PDF ਸਕੈਨ ਕਰੋ, ਤਰਤੀਬ ਵਿੱਚ ਰੱਖੋ, ਫਾਰਮ ਭਰੋ ਅਤੇ ਦਸਤਖ਼ਤ ਕਰੋ।
+
+Full description:
+Scaniqo ਨਾਲ ਕਾਗਜ਼ੀ ਦਸਤਾਵੇਜ਼ਾਂ ਨੂੰ PDF ਵਿੱਚ ਬਦਲੋ ਅਤੇ ਆਪਣੀਆਂ ਫਾਈਲਾਂ ਨੂੰ ਤਰਤੀਬ ਵਿੱਚ ਰੱਖੋ। ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਕੈਮਰੇ ਨਾਲ ਸਕੈਨ ਕਰੋ ਜਾਂ ਕੋਈ PDF ਇੰਪੋਰਟ ਕਰੋ।
+
+ਸਕੈਨ ਕਰੋ ਅਤੇ ਤਰਤੀਬ ਵਿੱਚ ਰੱਖੋ
+ਦਸਤਾਵੇਜ਼ ਸਕੈਨ ਕਰੋ ਅਤੇ ਟੈਗਾਂ ਦੀ ਮਦਦ ਨਾਲ ਆਪਣੀ PDF ਲਾਇਬ੍ਰੇਰੀ ਨੂੰ ਤਰਤੀਬ ਵਿੱਚ ਰੱਖੋ।
+
+ਸੰਪਾਦਿਤ ਕਰੋ ਅਤੇ ਫਾਰਮ ਭਰੋ
+ਸਫ਼ਿਆਂ ਨੂੰ ਕੱਟ-ਛਾਂਟ ਕਰੋ, ਫਿਲਟਰ ਲਗਾਓ ਅਤੇ ਤਸਵੀਰਾਂ ਨੂੰ ਵਿਵਸਥਿਤ ਕਰੋ। ਫਾਰਮ ਭਰਨ ਲਈ ਲਿਖਤ ਅਤੇ ਸਹੀ ਦੇ ਨਿਸ਼ਾਨ ਜੋੜੋ।
+
+ਦਸਤਖ਼ਤ ਬਣਾਓ
+ਆਪਣੇ ਦਸਤਖ਼ਤ ਬਣਾਓ ਅਤੇ ਸੰਭਾਲੋ, ਫਿਰ ਉਨ੍ਹਾਂ ਨੂੰ ਆਪਣੇ ਦਸਤਾਵੇਜ਼ਾਂ ਵਿੱਚ ਲਗਾਓ।
+
+PDF ਨਾਲ ਕੰਮ ਕਰੋ
+PDF ਜੋੜੋ, ਸਫ਼ੇ ਵੱਖ ਕੱਢੋ, ਫਾਈਲਾਂ ਦਾ ਆਕਾਰ ਘਟਾਓ ਅਤੇ PDF ਦੇ ਸਫ਼ਿਆਂ ਨੂੰ ਤਸਵੀਰਾਂ ਵਜੋਂ ਐਕਸਪੋਰਟ ਕਰੋ।
+
+ਪੜ੍ਹਾਈ ਦੇ ਨੋਟਸ, ਫਾਰਮਾਂ ਅਤੇ ਰੋਜ਼ਾਨਾ ਕਾਗਜ਼ੀ ਕੰਮ ਲਈ Scaniqo ਤੁਹਾਡੇ ਫ਼ੋਨ ਜਾਂ ਟੈਬਲੇਟ ਉੱਤੇ ਸਕੈਨਿੰਗ, ਸੰਪਾਦਨ ਅਤੇ ਤਰਤੀਬ ਦੇਣ ਦੀਆਂ ਸਹੂਲਤਾਂ ਇੱਕੋ ਥਾਂ ਲਿਆਉਂਦਾ ਹੈ।
+
+========================================================================
+
+Locale: fa
+Language: فارسی
+App name: Scaniqo
+
+Short description:
+اسکن، مرتب‌سازی، تکمیل و امضای PDF در تلفن یا تبلت.
+
+Full description:
+با Scaniqo اسناد کاغذی را به PDF تبدیل کنید و فایل‌هایتان را مرتب نگه دارید. برای شروع، با دوربین اسکن کنید یا یک فایل PDF وارد کنید.
+
+اسکن و مرتب‌سازی
+اسناد را اسکن کنید و کتابخانهٔ PDF خود را با برچسب‌ها مرتب کنید.
+
+ویرایش و تکمیل
+حاشیهٔ صفحات را برش دهید، فیلتر اعمال کنید و تصاویر را تنظیم کنید. برای پر کردن فرم‌ها، متن و علامت تیک اضافه کنید.
+
+ساخت امضا
+امضای خود را بسازید و ذخیره کنید، سپس آن را در اسنادتان قرار دهید.
+
+کار با PDF
+فایل‌های PDF را ادغام کنید، صفحات را استخراج کنید، فایل‌ها را فشرده کنید و صفحات PDF را به‌صورت تصویر خروجی بگیرید.
+
+برای یادداشت‌های درسی، فرم‌ها و اسناد روزمره، Scaniqo امکانات اسکن، ویرایش و مرتب‌سازی را در تلفن یا تبلت شما یکجا فراهم می‌کند.
+
+========================================================================
+
+Locale: fa-AE
+Language: فارسی (امارات متحدهٔ عربی)
+App name: Scaniqo
+
+Short description:
+اسکن، مرتب‌سازی، تکمیل و امضای PDF در تلفن یا تبلت.
+
+Full description:
+با Scaniqo اسناد کاغذی را به PDF تبدیل کنید و فایل‌هایتان را مرتب نگه دارید. برای شروع، با دوربین اسکن کنید یا یک فایل PDF وارد کنید.
+
+اسکن و مرتب‌سازی
+اسناد را اسکن کنید و کتابخانهٔ PDF خود را با برچسب‌ها مرتب کنید.
+
+ویرایش و تکمیل
+حاشیهٔ صفحات را برش دهید، فیلتر اعمال کنید و تصاویر را تنظیم کنید. برای پر کردن فرم‌ها، متن و علامت تیک اضافه کنید.
+
+ساخت امضا
+امضای خود را بسازید و ذخیره کنید، سپس آن را در اسنادتان قرار دهید.
+
+کار با PDF
+فایل‌های PDF را ادغام کنید، صفحات را استخراج کنید، فایل‌ها را فشرده کنید و صفحات PDF را به‌صورت تصویر خروجی بگیرید.
+
+برای یادداشت‌های درسی، فرم‌ها و اسناد روزمره، Scaniqo امکانات اسکن، ویرایش و مرتب‌سازی را در تلفن یا تبلت شما یکجا فراهم می‌کند.
+
+========================================================================
+
+Locale: fa-AF
+Language: دری (افغانستان)
+App name: Scaniqo
+
+Short description:
+اسکن، تنظیم، خانه‌پُری و امضای PDF در تیلفون یا تبلت.
+
+Full description:
+با Scaniqo اسناد کاغذی را به PDF تبدیل کنید و فایل‌های خود را منظم نگه دارید. برای آغاز، با کمره اسکن کنید یا یک فایل PDF وارد کنید.
+
+اسکن و تنظیم
+اسناد را اسکن کنید و کتابخانهٔ PDF خود را با برچسب‌ها تنظیم کنید.
+
+ویرایش و خانه‌پُری
+حاشیهٔ صفحه‌ها را برش دهید، فیلترها را به کار ببرید و تصویرها را تنظیم کنید. برای خانه‌پُری فورم‌ها، متن و علامت تیک اضافه کنید.
+
+ساخت امضا
+امضای خود را بسازید و ذخیره کنید، سپس آن را در اسناد خود قرار دهید.
+
+کار با PDF
+فایل‌های PDF را یکجا کنید، صفحه‌ها را استخراج کنید، فایل‌ها را فشرده کنید و صفحه‌های PDF را به شکل تصویر صادر کنید.
+
+برای یادداشت‌های درسی، فورم‌ها و اسناد روزمره، Scaniqo امکانات اسکن، ویرایش و تنظیم را در تیلفون یا تبلت شما یکجا فراهم می‌کند.
+
+========================================================================
+
+Locale: fa-IR
+Language: فارسی (ایران)
+App name: Scaniqo
+
+Short description:
+اسکن، مرتب‌سازی، تکمیل و امضای PDF در تلفن یا تبلت.
+
+Full description:
+با Scaniqo اسناد کاغذی را به PDF تبدیل کنید و فایل‌هایتان را مرتب نگه دارید. برای شروع، با دوربین اسکن کنید یا یک فایل PDF وارد کنید.
+
+اسکن و مرتب‌سازی
+اسناد را اسکن کنید و کتابخانهٔ PDF خود را با برچسب‌ها مرتب کنید.
+
+ویرایش و تکمیل
+حاشیهٔ صفحات را برش دهید، فیلتر اعمال کنید و تصاویر را تنظیم کنید. برای پر کردن فرم‌ها، متن و علامت تیک اضافه کنید.
+
+ساخت امضا
+امضای خود را بسازید و ذخیره کنید، سپس آن را در اسنادتان قرار دهید.
+
+کار با PDF
+فایل‌های PDF را ادغام کنید، صفحات را استخراج کنید، فایل‌ها را فشرده کنید و صفحات PDF را به‌صورت تصویر خروجی بگیرید.
+
+برای یادداشت‌های درسی، فرم‌ها و اسناد روزمره، Scaniqo امکانات اسکن، ویرایش و مرتب‌سازی را در تلفن یا تبلت شما یکجا فراهم می‌کند.
+
+========================================================================
+
+Locale: pl-PL
+Language: Polski
+App name: Scaniqo
+
+Short description:
+Skanuj, porządkuj, wypełniaj i podpisuj pliki PDF na telefonie lub tablecie.
+
+Full description:
+Zamieniaj papierowe dokumenty w pliki PDF i utrzymuj porządek w swoich plikach dzięki Scaniqo. Aby zacząć, zeskanuj dokument aparatem lub zaimportuj plik PDF.
+
+Skanuj i porządkuj
+Skanuj dokumenty i porządkuj swoją bibliotekę PDF za pomocą tagów.
+
+Edytuj i wypełniaj
+Przycinaj strony, stosuj filtry i dostosowuj obrazy. Dodawaj tekst i znaczniki wyboru, aby wypełniać formularze.
+
+Twórz podpisy
+Utwórz i zapisz swój podpis, a następnie umieszczaj go w dokumentach.
+
+Pracuj z plikami PDF
+Łącz pliki PDF, wyodrębniaj strony, kompresuj pliki i eksportuj strony PDF jako obrazy.
+
+Scaniqo łączy skanowanie, edycję i porządkowanie na telefonie lub tablecie — do notatek z nauki, formularzy i codziennych dokumentów.
+
+========================================================================
+
+Locale: pt-PT
+Language: Português (Portugal)
+App name: Scaniqo
+
+Short description:
+Digitalize, organize, preencha e assine PDFs no telemóvel ou tablet.
+
+Full description:
+Transforme documentos em papel em PDFs e mantenha os seus ficheiros organizados com o Scaniqo. Digitalize com a câmara ou importe um PDF para começar.
+
+Digitalize e organize
+Digitalize documentos e organize a sua biblioteca de PDFs com etiquetas.
+
+Edite e preencha
+Recorte páginas, aplique filtros e ajuste imagens. Adicione texto e marcas de verificação para preencher formulários.
+
+Crie assinaturas
+Crie e guarde a sua assinatura e depois coloque-a nos seus documentos.
+
+Trabalhe com PDFs
+Junte PDFs, extraia páginas, comprima ficheiros e exporte páginas de PDF como imagens.
+
+Para apontamentos de estudo, formulários e documentos do dia a dia, o Scaniqo reúne digitalização, edição e organização no seu telemóvel ou tablet.
+
+========================================================================
+
+Locale: ky-KG
+Language: Кыргызча
+App name: Scaniqo
+
+Short description:
+PDF файлдарын сканерлеңиз, иреттеңиз, толтуруңуз жана кол коюңуз.
+
+Full description:
+Scaniqo менен кагаз документтерди PDF форматына айландырып, файлдарыңызды иреттүү сактаңыз. Баштоо үчүн камераңыз менен сканерлеңиз же PDF файлын импорттоңуз.
+
+Сканерлеңиз жана иреттеңиз
+Документтерди сканерлеп, PDF китепканаңызды тегдер менен иреттеңиз.
+
+Түзөтүңүз жана толтуруңуз
+Барактардын четтерин кыркыңыз, чыпкаларды колдонуңуз жана сүрөттөрдү тууралаңыз. Формаларды толтуруу үчүн текст жана ырастоо белгилерин кошуңуз.
+
+Кол тамга түзүңүз
+Кол тамгаңызды түзүп, сактаңыз, андан соң документтериңизге жайгаштырыңыз.
+
+PDF файлдары менен иштеңиз
+PDF файлдарын бириктириңиз, барактарды бөлүп алыңыз, файлдарды кысыңыз жана PDF барактарын сүрөт катары экспорттоңуз.
+
+Окуу жазуулары, формалар жана күнүмдүк документтер үчүн Scaniqo сканерлөөнү, түзөтүүнү жана иреттөөнү телефонуңузда же планшетиңизде бириктирет.
+
+========================================================================
+
+Locale: rm
+Language: Rumantsch
+App name: Scaniqo
+
+Short description:
+Scannai, organisai, empleni e suttascrivai PDFs sin telefon u tablet.
+
+Full description:
+Transfurmai documents da palpiri en PDFs e tegnai urden en vossas datotecas cun Scaniqo. Per cumenzar, scannai cun la camera u importai in PDF.
+
+Scannar ed organisar
+Scannai documents ed organisai vossa biblioteca da PDFs cun etichettas.
+
+Elavurar ed emplenir
+Tagliai ils urs da las paginas, applitgai filters ed adattai ils maletgs. Agiuntai text e segns da conferma per emplenir formulars.
+
+Crear suttascripziuns
+Creai e memorisai vossa suttascripziun e la plazzai alura en voss documents.
+
+Lavurar cun PDFs
+Cumbinai PDFs, extrai paginas, cumprimai datotecas ed exportai paginas da PDF sco maletgs.
+
+Per notizias da studi, formulars e documents dal mintgadi reunescha Scaniqo il scannar, l'elavurar e l'organisar sin voss telefon u tablet.
+
+========================================================================
+
+Locale: ro
+Language: Română
+App name: Scaniqo
+
+Short description:
+Scanează, organizează, completează și semnează PDF-uri pe telefon sau tabletă.
+
+Full description:
+Transformă documentele pe hârtie în PDF-uri și păstrează-ți fișierele organizate cu Scaniqo. Pentru a începe, scanează cu camera sau importă un PDF.
+
+Scanează și organizează
+Scanează documente și organizează-ți biblioteca PDF cu etichete.
+
+Editează și completează
+Decupează pagini, aplică filtre și ajustează imagini. Adaugă text și bife pentru a completa formulare.
+
+Creează semnături
+Creează și salvează semnătura ta, apoi plaseaz-o în documente.
+
+Lucrează cu PDF-uri
+Combină PDF-uri, extrage pagini, comprimă fișiere și exportă pagini PDF ca imagini.
+
+Pentru notițe de studiu, formulare și documente de zi cu zi, Scaniqo reunește scanarea, editarea și organizarea pe telefonul sau tableta ta.
+
+========================================================================
+
+Locale: ru-RU
+Language: Русский
+App name: Scaniqo
+
+Short description:
+Сканируйте, упорядочивайте, заполняйте и подписывайте PDF.
+
+Full description:
+Превращайте бумажные документы в PDF и поддерживайте порядок в файлах со Scaniqo. Чтобы начать, отсканируйте документ камерой или импортируйте PDF.
+
+Сканируйте и упорядочивайте
+Сканируйте документы и упорядочивайте свою библиотеку PDF с помощью тегов.
+
+Редактируйте и заполняйте
+Обрезайте страницы, применяйте фильтры и настраивайте изображения. Добавляйте текст и галочки для заполнения форм.
+
+Создавайте подписи
+Создайте и сохраните свою подпись, а затем размещайте её в документах.
+
+Работайте с PDF
+Объединяйте PDF, извлекайте страницы, сжимайте файлы и экспортируйте страницы PDF как изображения.
+
+Для учебных заметок, форм и повседневных документов Scaniqo объединяет сканирование, редактирование и организацию файлов на вашем телефоне или планшете.
+
+========================================================================
+
+Locale: sw
+Language: Kiswahili
+App name: Scaniqo
+
+Short description:
+Changanua, panga, jaza na tia saini PDF kwenye simu au kompyuta kibao.
+
+Full description:
+Geuza nyaraka za karatasi kuwa PDF na upange faili zako kwa Scaniqo. Changanua kwa kamera yako au ingiza PDF ili kuanza.
+
+Changanua na upange
+Changanua nyaraka na upange maktaba yako ya PDF kwa lebo.
+
+Hariri na ujaze
+Punguza kingo za kurasa, tumia vichujio na urekebishe picha. Ongeza maandishi na alama za tiki ili kujaza fomu.
+
+Unda saini
+Unda na uhifadhi saini yako, kisha uiweke kwenye nyaraka zako.
+
+Fanya kazi na PDF
+Unganisha PDF, toa kurasa, bana faili na uhamishe kurasa za PDF kama picha.
+
+Kwa madokezo ya masomo, fomu na nyaraka za kila siku, Scaniqo inaunganisha uchanganuzi, uhariri na upangaji kwenye simu au kompyuta kibao.
+
+========================================================================
+
+Locale: sv-SE
+Language: Svenska
+App name: Scaniqo
+
+Short description:
+Skanna, ordna, fyll i och signera PDF-filer på mobilen eller surfplattan.
+
+Full description:
+Gör om pappersdokument till PDF-filer och håll ordning på dina filer med Scaniqo. Skanna med kameran eller importera en PDF för att komma igång.
+
+Skanna och organisera
+Skanna dokument och organisera ditt PDF-bibliotek med taggar.
+
+Redigera och fyll i
+Beskär sidor, använd filter och justera bilder. Lägg till text och bockmarkeringar för att fylla i formulär.
+
+Skapa signaturer
+Skapa och spara din signatur och placera den sedan i dina dokument.
+
+Arbeta med PDF-filer
+Slå ihop PDF-filer, extrahera sidor, komprimera filer och exportera PDF-sidor som bilder.
+
+För studieanteckningar, formulär och vardagliga dokument samlar Scaniqo skanning, redigering och organisering på din mobil eller surfplatta.
+
+========================================================================
+
+Locale: sr
+Language: Српски
+App name: Scaniqo
+
+Short description:
+Скенирајте, организујте, попуњавајте и потписујте PDF документе.
+
+Full description:
+Претворите папирне документе у PDF и одржавајте датотеке организованим уз Scaniqo. За почетак, скенирајте камером или увезите PDF.
+
+Скенирајте и организујте
+Скенирајте документе и организујте своју PDF библиотеку помоћу ознака.
+
+Уређујте и попуњавајте
+Исеците ивице страница, примените филтере и подесите слике. Додајте текст и ознаке за потврду да бисте попунили обрасце.
+
+Направите потписе
+Направите и сачувајте свој потпис, а затим га поставите у документе.
+
+Радите са PDF документима
+Спојите PDF документе, издвојите странице, компримујте датотеке и извезите PDF странице као слике.
+
+За белешке за учење, обрасце и свакодневне документе, Scaniqo обједињује скенирање, уређивање и организацију на вашем телефону или таблету.
+
+========================================================================
+
+Locale: th
+Language: ไทย
+App name: Scaniqo
+
+Short description:
+สแกน จัดระเบียบ กรอกและเซ็น PDF บนโทรศัพท์หรือแท็บเล็ต
+
+Full description:
+เปลี่ยนเอกสารกระดาษเป็น PDF และจัดไฟล์ให้เป็นระเบียบด้วย Scaniqo เริ่มต้นด้วยการสแกนผ่านกล้องหรือนำเข้า PDF
+
+สแกนและจัดระเบียบ
+สแกนเอกสารและใช้แท็กเพื่อจัดระเบียบคลัง PDF ของคุณ
+
+แก้ไขและกรอกข้อมูล
+ครอบตัดหน้า ใช้ฟิลเตอร์ และปรับแต่งรูปภาพ เพิ่มข้อความและเครื่องหมายถูกเพื่อกรอกแบบฟอร์ม
+
+สร้างลายเซ็น
+สร้างและบันทึกลายเซ็นของคุณ แล้วนำไปวางในเอกสาร
+
+ทำงานกับ PDF
+รวม PDF แยกหน้า บีบอัดไฟล์ และส่งออกหน้า PDF เป็นรูปภาพ
+
+ไม่ว่าจะเป็นโน้ตเรียน แบบฟอร์ม หรืองานเอกสารในชีวิตประจำวัน Scaniqo รวมการสแกน การแก้ไข และการจัดระเบียบไว้ในโทรศัพท์หรือแท็บเล็ตของคุณ
+
+========================================================================
+
+Locale: cs-CZ
+Language: Čeština
+App name: Scaniqo
+
+Short description:
+Skenujte, organizujte, vyplňujte a podepisujte PDF v mobilu či tabletu.
+
+Full description:
+Převeďte papírové dokumenty do PDF a udržujte své soubory přehledně uspořádané se Scaniqo. Začněte skenováním pomocí fotoaparátu nebo importem PDF.
+
+Skenování a organizace
+Skenujte dokumenty a organizujte svou knihovnu PDF pomocí štítků.
+
+Úpravy a vyplňování
+Ořezávejte stránky, používejte filtry a upravujte obrázky. Přidávejte text a značky zaškrtnutí pro vyplňování formulářů.
+
+Vytváření podpisů
+Vytvořte a uložte svůj podpis a poté jej vkládejte do dokumentů.
+
+Práce s PDF
+Slučujte PDF, extrahujte stránky, komprimujte soubory a exportujte stránky PDF jako obrázky.
+
+Pro studijní poznámky, formuláře i každodenní dokumenty spojuje Scaniqo skenování, úpravy a organizaci v telefonu nebo tabletu.
+
+========================================================================
+
+Locale: tr-TR
+Language: Türkçe
+App name: Scaniqo
+
+Short description:
+Telefon veya tablette PDF tarayın, düzenleyin, doldurun ve imzalayın.
+
+Full description:
+Scaniqo ile kâğıt belgeleri PDF'ye dönüştürün ve dosyalarınızı düzenli tutun. Başlamak için kameranızla tarayın veya bir PDF içe aktarın.
+
+Tarayın ve düzenleyin
+Belgeleri tarayın ve PDF kitaplığınızı etiketlerle düzenleyin.
+
+Düzenleyin ve doldurun
+Sayfaları kırpın, filtre uygulayın ve görüntüleri ayarlayın. Formları doldurmak için metin ve onay işaretleri ekleyin.
+
+İmza oluşturun
+İmzanızı oluşturup kaydedin, ardından belgelerinize yerleştirin.
+
+PDF araçları
+PDF'leri birleştirin, sayfaları çıkarın, dosyaları sıkıştırın ve PDF sayfalarını görüntü olarak dışa aktarın.
+
+Ders notları, formlar ve günlük evrak işleri için Scaniqo; tarama, düzenleme ve dosya organizasyonunu telefonunuzda veya tabletinizde bir araya getirir.
+
+========================================================================
+
+Locale: ta-IN
+Language: தமிழ்
+App name: Scaniqo
+
+Short description:
+PDF-ஐ ஸ்கேன் செய்து, ஒழுங்கமைத்து, நிரப்பி, கையொப்பமிடுங்கள்.
+
+Full description:
+Scaniqo மூலம் காகித ஆவணங்களை PDF ஆக மாற்றி, உங்கள் கோப்புகளை ஒழுங்காக வைத்திருங்கள். தொடங்குவதற்கு கேமராவால் ஸ்கேன் செய்யவும் அல்லது PDF ஒன்றை இறக்குமதி செய்யவும்.
+
+ஸ்கேன் செய்து ஒழுங்கமைக்கவும்
+ஆவணங்களை ஸ்கேன் செய்து, குறிச்சொற்களைப் பயன்படுத்தி உங்கள் PDF தொகுப்பை ஒழுங்கமைக்கவும்.
+
+திருத்தவும், நிரப்பவும்
+பக்கங்களைச் செதுக்கவும், வடிப்பான்களைப் பயன்படுத்தவும், படங்களைச் சரிசெய்யவும். படிவங்களை நிரப்ப உரையையும் சரிக்குறிகளையும் சேர்க்கவும்.
+
+கையொப்பங்களை உருவாக்கவும்
+உங்கள் கையொப்பத்தை உருவாக்கிச் சேமித்து, பின்னர் ஆவணங்களில் வைக்கவும்.
+
+PDF கோப்புகளுடன் பணியாற்றவும்
+PDF கோப்புகளை இணைக்கவும், பக்கங்களைத் தனியாகப் பிரித்தெடுக்கவும், கோப்புகளைச் சுருக்கவும், PDF பக்கங்களைப் படங்களாக ஏற்றுமதி செய்யவும்.
+
+படிப்புக் குறிப்புகள், படிவங்கள் மற்றும் அன்றாட ஆவணப் பணிகளுக்காக ஸ்கேனிங், திருத்தம், ஒழுங்கமைத்தல் ஆகியவற்றை Scaniqo உங்கள் ஃபோன் அல்லது டேப்லெட்டில் ஒரே இடத்தில் வழங்குகிறது.
+
+========================================================================
+
+Locale: te-IN
+Language: తెలుగు
+App name: Scaniqo
+
+Short description:
+PDFలను స్కాన్ చేయండి, క్రమబద్ధీకరించండి, పూరించి సంతకం చేయండి.
+
+Full description:
+Scaniqoతో కాగితపు పత్రాలను PDFలుగా మార్చండి, మీ ఫైల్‌లను క్రమబద్ధంగా ఉంచుకోండి. ప్రారంభించడానికి కెమెరాతో స్కాన్ చేయండి లేదా PDFను దిగుమతి చేయండి.
+
+స్కాన్ చేసి క్రమబద్ధీకరించండి
+పత్రాలను స్కాన్ చేసి, ట్యాగ్‌లతో మీ PDF సేకరణను క్రమబద్ధీకరించండి.
+
+సవరించండి, పూరించండి
+పేజీలను క్రాప్ చేయండి, ఫిల్టర్‌లను వర్తింపజేయండి, చిత్రాలను సర్దుబాటు చేయండి. ఫారమ్‌లను పూరించడానికి టెక్స్ట్, టిక్ గుర్తులను జోడించండి.
+
+సంతకాలను సృష్టించండి
+మీ సంతకాన్ని సృష్టించి సేవ్ చేయండి, ఆపై మీ పత్రాల్లో ఉంచండి.
+
+PDFలతో పని చేయండి
+PDFలను కలపండి, పేజీలను విడిగా తీసుకోండి, ఫైల్‌ల పరిమాణాన్ని తగ్గించండి, PDF పేజీలను చిత్రాలుగా ఎగుమతి చేయండి.
+
+చదువుకు సంబంధించిన నోట్స్, ఫారమ్‌లు, రోజువారీ పత్రాల పనుల కోసం Scaniqo మీ ఫోన్ లేదా టాబ్లెట్‌లో స్కానింగ్, సవరణ, క్రమబద్ధీకరణ సదుపాయాలను ఒకేచోట అందిస్తుంది.
+
+========================================================================
+
+Locale: uk
+Language: Українська
+App name: Scaniqo
+
+Short description:
+Скануйте, упорядковуйте, заповнюйте та підписуйте PDF.
+
+Full description:
+Перетворюйте паперові документи на PDF і підтримуйте порядок у файлах зі Scaniqo. Щоб почати, відскануйте документ камерою або імпортуйте PDF.
+
+Скануйте й упорядковуйте
+Скануйте документи й упорядковуйте свою бібліотеку PDF за допомогою тегів.
+
+Редагуйте та заповнюйте
+Обрізайте сторінки, застосовуйте фільтри й налаштовуйте зображення. Додавайте текст і позначки для заповнення форм.
+
+Створюйте підписи
+Створіть і збережіть свій підпис, а потім розміщуйте його в документах.
+
+Працюйте з PDF
+Об'єднуйте PDF, видобувайте сторінки, стискайте файли й експортуйте сторінки PDF як зображення.
+
+Для навчальних нотаток, форм і повсякденних документів Scaniqo поєднує сканування, редагування й упорядкування на вашому телефоні або планшеті.
+
+========================================================================
+
+Locale: ur
+Language: اردو
+App name: Scaniqo
+
+Short description:
+PDF اسکین اور منظم کریں، فارم پُر کریں اور دستخط کریں۔
+
+Full description:
+Scaniqo کے ساتھ کاغذی دستاویزات کو PDF میں تبدیل کریں اور اپنی فائلیں منظم رکھیں۔ شروع کرنے کے لیے کیمرے سے اسکین کریں یا PDF درآمد کریں۔
+
+اسکین اور منظم کریں
+دستاویزات اسکین کریں اور ٹیگز کی مدد سے اپنی PDF لائبریری کو منظم کریں۔
+
+ترمیم کریں اور فارم پُر کریں
+صفحات کے کنارے تراشیں، فلٹر لگائیں اور تصاویر کو ایڈجسٹ کریں۔ فارم پُر کرنے کے لیے متن اور ٹک کے نشانات شامل کریں۔
+
+دستخط بنائیں
+اپنے دستخط بنائیں اور محفوظ کریں، پھر انہیں اپنی دستاویزات میں لگائیں۔
+
+PDF پر کام کریں
+PDF فائلیں یکجا کریں، صفحات الگ نکالیں، فائلوں کا حجم کم کریں اور PDF صفحات کو تصاویر کے طور پر برآمد کریں۔
+
+پڑھائی کے نوٹس، فارم اور روزمرہ کے کاغذی کام کے لیے Scaniqo آپ کے فون یا ٹیبلٹ پر اسکیننگ، ترمیم اور فائلوں کو منظم کرنے کی سہولتیں ایک جگہ فراہم کرتا ہے۔
+
+========================================================================
+
+Locale: vi
+Language: Tiếng Việt
+App name: Scaniqo
+
+Short description:
+Quét, sắp xếp, điền và ký PDF trên điện thoại hoặc máy tính bảng.
+
+Full description:
+Chuyển tài liệu giấy thành PDF và sắp xếp các tệp gọn gàng với Scaniqo. Quét bằng máy ảnh hoặc nhập một tệp PDF để bắt đầu.
+
+Quét và sắp xếp
+Quét tài liệu và dùng thẻ để sắp xếp thư viện PDF của bạn.
+
+Chỉnh sửa và điền biểu mẫu
+Cắt xén trang, áp dụng bộ lọc và điều chỉnh hình ảnh. Thêm văn bản và dấu tích để điền biểu mẫu.
+
+Tạo chữ ký
+Tạo và lưu chữ ký của bạn, rồi đặt chữ ký vào tài liệu.
+
+Làm việc với PDF
+Gộp PDF, trích xuất trang, nén tệp và xuất các trang PDF dưới dạng hình ảnh.
+
+Dù là ghi chú học tập, biểu mẫu hay giấy tờ hằng ngày, Scaniqo kết hợp các tính năng quét, chỉnh sửa và sắp xếp ngay trên điện thoại hoặc máy tính bảng của bạn.
+
+========================================================================
+
+Locale: zu
+Language: IsiZulu
+App name: Scaniqo
+
+Short description:
+Skena, hlela, gcwalisa futhi usayine ama-PDF ocingweni noma kuthebhulethi.
+
+Full description:
+Guqula amadokhumenti ephepha abe ama-PDF futhi ugcine amafayela akho ehlelekile nge-Scaniqo. Skena ngekhamera yakho noma ungenise i-PDF ukuze uqale.
+
+Skena futhi uhlele
+Skena amadokhumenti futhi uhlele umtapo wakho wama-PDF ngamathegi.
+
+Lungisa futhi ugcwalise
+Nquma imiphetho yamakhasi, sebenzisa izihlungi futhi ulungise izithombe. Faka umbhalo nezimpawu zokumaka ukuze ugcwalise amafomu.
+
+Dala amasiginesha
+Dala futhi ulondoloze isiginesha yakho, bese uyibeka emadokhumentini akho.
+
+Sebenza ngama-PDF
+Hlanganisa ama-PDF, khipha amakhasi, cindezela amafayela futhi ukhiphe amakhasi e-PDF njengezithombe.
+
+Ukuze usebenze ngamanothi okufunda, amafomu namadokhumenti ansuku zonke, i-Scaniqo ihlanganisa ukuskena, ukulungisa nokuhlela amafayela ocingweni noma kuthebhulethi yakho.
+
+========================================================================
+
+Locale: ar
+Language: العربية
+App name: Scaniqo
+
+Short description:
+امسح مستنداتك ونظّم ملفات PDF واملأها ووقّعها على هاتفك أو جهازك اللوحي.
+
+Full description:
+حوّل المستندات الورقية إلى ملفات PDF وحافظ على تنظيم ملفاتك مع Scaniqo. للبدء، امسح المستندات بالكاميرا أو استورد ملف PDF.
+
+المسح والتنظيم
+امسح المستندات ونظّم مكتبة ملفات PDF باستخدام الوسوم.
+
+التحرير والتعبئة
+اقصص حواف الصفحات، وطبّق الفلاتر، واضبط الصور. أضف النصوص وعلامات الاختيار لتعبئة النماذج.
+
+إنشاء التوقيعات
+أنشئ توقيعك واحفظه، ثم ضعه في مستنداتك.
+
+العمل مع ملفات PDF
+ادمج ملفات PDF، واستخرج الصفحات، واضغط الملفات، وصدّر صفحات PDF كصور.
+
+للملاحظات الدراسية والنماذج والمستندات اليومية، يجمع Scaniqo بين المسح والتحرير والتنظيم على هاتفك أو جهازك اللوحي.

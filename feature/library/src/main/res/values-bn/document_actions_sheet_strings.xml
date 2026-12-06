@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="document_sheet_tools">PDF টুল</string>
+    <string name="document_sheet_save">সংরক্ষণ ও পাঠানো</string>
+    <string name="document_sheet_organize">গুছিয়ে রাখুন</string>
+    <string name="document_sheet_copy_to_drive">Google Drive-এ কপি করুন</string>
+    <string name="document_sheet_export_pdf">PDF এক্সপোর্ট করুন</string>
+    <string name="document_sheet_merge">ফাইল একত্র করুন</string>
+    <string name="document_sheet_password">পাসওয়ার্ড সেট করুন</string>
+    <string name="document_sheet_compress">PDF কম্প্রেস করুন</string>
+    <string name="document_sheet_fill_sign">পূরণ ও স্বাক্ষর করুন</string>
+    <string name="document_sheet_jpeg">পাতাগুলো JPEG হিসেবে সংরক্ষণ করুন</string>
+    <string name="document_sheet_edit_scan">স্ক্যান সম্পাদনা করুন</string>
+    <string name="document_sheet_rename">নাম বদলান</string>
+    <string name="document_sheet_print">প্রিন্ট করুন</string>
+    <string name="document_sheet_view">দেখুন</string>
+    <string name="document_sheet_delete">মুছুন</string>
+    <string name="document_sheet_close">নথির বিকল্প বন্ধ করুন</string>
+    <string name="document_sheet_details">PDF · %1$s · %2$s</string>
+</resources>

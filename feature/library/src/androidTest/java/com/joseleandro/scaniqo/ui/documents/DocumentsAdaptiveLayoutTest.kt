@@ -20,6 +20,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.printToString
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.takeScreenshot
@@ -85,7 +86,7 @@ class DocumentsAdaptiveLayoutTest {
         compose.onNodeWithText(documents[0].name).performClick()
         compose.onNodeWithContentDescription(actionsDescription(documents[0])).performClick()
         compose.onNodeWithText(compose.activity.getString(CoreResourcesR.string.document_share))
-            .assertIsDisplayed().performClick()
+            .performScrollTo().assertIsDisplayed().performClick()
         compose.runOnIdle {
             assertEquals(listOf(documents[0].id), opened)
             assertEquals(listOf(DocumentActionEvent.Share(documents[0])), events)
@@ -115,7 +116,7 @@ class DocumentsAdaptiveLayoutTest {
         compose.onNodeWithContentDescription(actionsDescription(documents.last()))
             .assertIsDisplayed().performClick()
         compose.onNodeWithText(compose.activity.getString(CoreResourcesR.string.document_share))
-            .performClick()
+            .performScrollTo().performClick()
         compose.onNodeWithText(scanLabel, useUnmergedTree = true).assertIsDisplayed()
         compose.onNodeWithContentDescription(scanLabel).assertIsDisplayed().performClick()
 

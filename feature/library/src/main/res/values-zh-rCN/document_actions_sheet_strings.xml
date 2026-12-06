@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="document_sheet_tools">PDF 工具</string>
+    <string name="document_sheet_save">保存与发送</string>
+    <string name="document_sheet_organize">整理</string>
+    <string name="document_sheet_copy_to_drive">复制到 Google 云端硬盘</string>
+    <string name="document_sheet_export_pdf">导出 PDF</string>
+    <string name="document_sheet_merge">合并文件</string>
+    <string name="document_sheet_password">设置密码</string>
+    <string name="document_sheet_compress">压缩 PDF</string>
+    <string name="document_sheet_fill_sign">填写和签名</string>
+    <string name="document_sheet_jpeg">将页面保存为 JPEG</string>
+    <string name="document_sheet_edit_scan">编辑扫描件</string>
+    <string name="document_sheet_rename">重命名</string>
+    <string name="document_sheet_print">打印</string>
+    <string name="document_sheet_view">查看</string>
+    <string name="document_sheet_delete">删除</string>
+    <string name="document_sheet_close">关闭文档选项</string>
+    <string name="document_sheet_details">PDF · %1$s · %2$s</string>
+</resources>

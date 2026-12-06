@@ -498,6 +498,64 @@ class DocumentActionsViewModelTest {
     }
 
     @Test
+    fun copyingToDriveUsesTheLatestPdfAndOnlyOneTargetedShare() = runTest(dispatcher) {
+        val effects = collectEffects()
+        viewModel.onDocumentAction(DocumentActionEvent.CopyToDrive(document))
+        viewModel.onDocumentAction(DocumentActionEvent.CopyToDrive(document))
+        val updated = document.copy(name = "Contrato/revisado", pdfUri = "file:///documents/revised.pdf")
+        repository.documents.value = listOf(updated)
+        runCurrent()
+
+        assertEquals(listOf(updated), repository.shared)
+        assertEquals(
+            listOf(DocumentActionEffect.SharePdf("content://shared/7.pdf", "Contrato_revisado.pdf", toGoogleDrive = true)),
+            effects,
+        )
+        assertNull(viewModel.uiState.value.busyDocumentId)
+    }
+
+    @Test
+    fun printingUsesTheLatestDocumentAndDoesNotCreateAShareCopy() = runTest(dispatcher) {
+        val effects = collectEffects()
+        viewModel.onDocumentAction(DocumentActionEvent.Print(document))
+        viewModel.onDocumentAction(DocumentActionEvent.Print(document))
+        val updated = document.copy(name = "Contrato assinado", pageCount = 4, sizeBytes = 8192)
+        repository.documents.value = listOf(updated)
+        runCurrent()
+
+        assertEquals(listOf(DocumentActionEffect.PrintPdf(updated, "Contrato assinado.pdf")), effects)
+        assertTrue(repository.shared.isEmpty())
+        assertNull(viewModel.uiState.value.busyDocumentId)
+    }
+
+    @Test
+    fun printingARemovedDocumentDoesNotLaunchAStalePdf() = runTest(dispatcher) {
+        val effects = collectEffects()
+        viewModel.onDocumentAction(DocumentActionEvent.Print(document))
+        runCurrent()
+
+        assertTrue(effects.isEmpty())
+        assertEquals(DocumentMessage.PRINT_ERROR, viewModel.uiState.value.message)
+        assertNull(viewModel.uiState.value.busyDocumentId)
+    }
+
+    @Test
+    fun driveAndPrintFailuresReportTheirOwnMessages() = runTest(dispatcher) {
+        repository.documents.value = listOf(document)
+        repository.shareFailure = IllegalStateException("Arquivo ausente")
+        viewModel.onDocumentAction(DocumentActionEvent.CopyToDrive(document))
+        runCurrent()
+        assertEquals(DocumentMessage.DRIVE_ERROR, viewModel.uiState.value.message)
+        assertNull(viewModel.uiState.value.busyDocumentId)
+
+        viewModel.onDocumentAction(DocumentActionEvent.DismissMessage)
+        viewModel.onDocumentAction(DocumentActionEvent.CopyToDriveFailed)
+        assertEquals(DocumentMessage.DRIVE_ERROR, viewModel.uiState.value.message)
+        viewModel.onDocumentAction(DocumentActionEvent.PrintFailed)
+        assertEquals(DocumentMessage.PRINT_ERROR, viewModel.uiState.value.message)
+    }
+
+    @Test
     fun cancelledPreparationAndSaveAreNotReportedAsFailures() = runTest(dispatcher) {
         repository.prepareFailure = CancellationException("Preparação cancelada")
         prepareDraft()

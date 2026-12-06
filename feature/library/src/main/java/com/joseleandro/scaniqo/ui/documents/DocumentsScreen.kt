@@ -1,8 +1,5 @@
 package com.joseleandro.scaniqo.ui.documents
 
-import com.joseleandro.scaniqo.core.resources.R as CoreResourcesR
-import com.joseleandro.scaniqo.feature.library.R
-
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -42,14 +39,16 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.joseleandro.scaniqo.domain.model.DocumentModel
+import com.joseleandro.scaniqo.feature.library.R
 import com.joseleandro.scaniqo.ui.ads.DocumentAdPlacementPolicy
 import com.joseleandro.scaniqo.ui.ads.DocumentListRow
 import com.joseleandro.scaniqo.ui.ads.DocumentsNativeAd
 import com.joseleandro.scaniqo.ui.ads.rememberDocumentsNativeAds
-import com.joseleandro.scaniqo.ui.components.toast.AppToastHost
-import com.joseleandro.scaniqo.ui.documentCommon.components.DocumentStatus
 import com.joseleandro.scaniqo.ui.components.EmptyStateIllustration
 import com.joseleandro.scaniqo.ui.components.ScaniqoEmptyState
+import com.joseleandro.scaniqo.ui.components.toast.AppToastHost
+import com.joseleandro.scaniqo.ui.documentCommon.components.DocumentStatus
 import com.joseleandro.scaniqo.ui.documentCommon.event.DocumentActionEvent
 import com.joseleandro.scaniqo.ui.documentCommon.feedback.rememberDocumentToastState
 import com.joseleandro.scaniqo.ui.documentCommon.state.DocumentActionsUiState
@@ -57,8 +56,10 @@ import com.joseleandro.scaniqo.ui.documents.components.DocumentCard
 import com.joseleandro.scaniqo.ui.documents.components.DocumentQuickTools
 import com.joseleandro.scaniqo.ui.documents.components.DocumentTagFilters
 import com.joseleandro.scaniqo.ui.documents.components.DocumentsLoading
+import com.joseleandro.scaniqo.ui.documents.event.DocumentFileAction
 import com.joseleandro.scaniqo.ui.documents.event.DocumentsEvent
 import com.joseleandro.scaniqo.ui.documents.state.DocumentsUiState
+import com.joseleandro.scaniqo.core.resources.R as CoreResourcesR
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -77,6 +78,7 @@ fun DocumentsScreen(
     modifier: Modifier = Modifier,
     adsEnabled: Boolean = false,
     showNavigationMenu: Boolean = true,
+    onFileAction: (DocumentModel, DocumentFileAction) -> Unit = { _, _ -> },
 ) {
     val toastState = rememberDocumentToastState(actionsState.message) {
         onDocumentAction(DocumentActionEvent.DismissMessage)
@@ -97,8 +99,8 @@ fun DocumentsScreen(
         isLoading = uiState.isLoading,
         hasError = uiState.loadError,
         hasBlockingAction = actionsBusy || actionsState.editor != null ||
-            actionsState.pendingDeletion != null || actionsState.pendingCreation != null ||
-            actionsState.generatedResult != null,
+                actionsState.pendingDeletion != null || actionsState.pendingCreation != null ||
+                actionsState.generatedResult != null,
     )
     val nativeAds = rememberDocumentsNativeAds(adPositions.size)
     val loadedSlots = nativeAds.keys.toSet()
@@ -133,6 +135,7 @@ fun DocumentsScreen(
                 },
             )
         },
+        containerColor = MaterialTheme.colorScheme.surface,
         snackbarHost = { AppToastHost(toastState) },
         floatingActionButton = {
             ExtendedFloatingActionButton(
@@ -167,10 +170,15 @@ fun DocumentsScreen(
         },
     ) { innerPadding ->
         Box(
-            modifier = Modifier.fillMaxSize().padding(innerPadding).consumeWindowInsets(innerPadding),
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+                .consumeWindowInsets(innerPadding),
             contentAlignment = Alignment.TopCenter,
         ) {
-            BoxWithConstraints(Modifier.widthIn(max = 1200.dp).fillMaxSize()) {
+            BoxWithConstraints(Modifier
+                .widthIn(max = 1200.dp)
+                .fillMaxSize()) {
                 val usePreviewCards = maxWidth >= 600.dp && density.fontScale <= 1.5f
                 val horizontalPadding = if (maxWidth >= 600.dp) 24.dp else 16.dp
                 LazyVerticalGrid(
@@ -229,11 +237,15 @@ fun DocumentsScreen(
                         }
                     }
                     when {
-                        uiState.isLoading -> item(key = "loading", span = { GridItemSpan(maxLineSpan) }) {
+                        uiState.isLoading -> item(
+                            key = "loading",
+                            span = { GridItemSpan(maxLineSpan) }) {
                             DocumentsLoading()
                         }
 
-                        uiState.loadError -> item(key = "error", span = { GridItemSpan(maxLineSpan) }) {
+                        uiState.loadError -> item(
+                            key = "error",
+                            span = { GridItemSpan(maxLineSpan) }) {
                             DocumentStatus(
                                 title = stringResource(CoreResourcesR.string.documents_error_title),
                                 description = stringResource(CoreResourcesR.string.documents_error_body),
@@ -242,7 +254,9 @@ fun DocumentsScreen(
                             )
                         }
 
-                        visibleDocuments.isEmpty() -> item(key = "empty", span = { GridItemSpan(maxLineSpan) }) {
+                        visibleDocuments.isEmpty() -> item(
+                            key = "empty",
+                            span = { GridItemSpan(maxLineSpan) }) {
                             val filtered = uiState.selectedTagId != null
                             ScaniqoEmptyState(
                                 title = stringResource(if (filtered) R.string.documents_filter_empty_title else R.string.documents_empty_title),
@@ -272,6 +286,7 @@ fun DocumentsScreen(
                                         actionsEnabled = !actionsBusy,
                                         onOpen = { if (!actionsBusy) onOpenDocument(document.id) },
                                         onEvent = onDocumentAction,
+                                        onFileAction = { onFileAction(document, it) },
                                         showLargePreview = usePreviewCards,
                                     )
                                 }

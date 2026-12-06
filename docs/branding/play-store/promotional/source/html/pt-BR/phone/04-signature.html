@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scaniqo · Sua assinatura, pronta para usar · phone</title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; overflow: hidden; }
+body { font-family: "Segoe UI", Arial, sans-serif; color: #06364A; }
+.canvas { position: relative; overflow: hidden; background: #FAFAF4; isolation: isolate; }
+.phone { width: 1080px; height: 1920px; }
+.tablet { width: 1920px; height: 1080px; }
+.grid { position: absolute; inset: 0; z-index: -5; opacity: .38;
+  background-image: linear-gradient(#06364A0A 1px, transparent 1px), linear-gradient(90deg, #06364A0A 1px, transparent 1px);
+  background-size: 96px 96px; mask-image: linear-gradient(150deg, transparent 15%, #000 75%); }
+.glow { position: absolute; z-index: -4; width: 1460px; height: 1460px; border-radius: 50%;
+  background: radial-gradient(ellipse at center, #A9EDDC 0, #D5F4E9 35%, #F0F8EC00 69%); }
+.phone .glow { left: -650px; top: 380px; }
+.tablet .glow { left: 300px; top: -100px; width: 1600px; height: 1300px; }
+.orbit { position: absolute; z-index: -3; border: 2px solid #06364A12; border-radius: 50%; }
+.phone .orbit { width: 1470px; height: 1470px; top: 470px; left: -195px; }
+.tablet .orbit { width: 1600px; height: 1600px; top: -265px; left: 400px; }
+.orbit::after { content: ""; position: absolute; inset: 32px; border: 1px solid #06364A0A; border-radius: 50%; }
+.accent { position: absolute; z-index: -2; background: #71E2C3; border-radius: 50%; }
+.phone .accent { width: 275px; height: 275px; top: 425px; right: -108px; }
+.tablet .accent { width: 250px; height: 250px; bottom: 70px; right: -85px; }
+.stroke { position: absolute; z-index: -1; width: 84px; height: 7px; border-radius: 10px; background: #FF866F; transform: rotate(-32deg); }
+.phone .stroke { left: 51px; top: 701px; }
+.tablet .stroke { left: 592px; bottom: 218px; }
+.brand { display: flex; align-items: center; gap: 15px; position: absolute; font-weight: 650; letter-spacing: -.9px; }
+.brand-icon { background: #06364A; display: flex; align-items: center; justify-content: center; border-radius: 15px; }
+.brand-mark { width: 43px; height: 43px; }
+.phone .brand { top: 42px; left: 84px; font-size: 32px; }
+.phone .brand-icon { width: 53px; height: 53px; }
+.tablet .brand { top: 67px; left: 84px; font-size: 31px; }
+.tablet .brand-icon { width: 52px; height: 52px; }
+.sequence { position: absolute; color: #476671; font-size: 20px; font-weight: 500; letter-spacing: 3px; }
+.sequence strong { font-weight: 750; color: #06364A; }
+.phone .sequence { right: 84px; top: 61px; }
+.tablet .sequence { right: 84px; top: 83px; }
+.copy { position: absolute; }
+h1, p { padding: 0; margin: 0; }
+h1 { font-weight: 750; letter-spacing: -3.8px; }
+h1 span { display: block; white-space: nowrap; }
+h1 span:last-child { color: #10735F; }
+.copy p { font-weight: 400; color: #405D67; }
+.phone .copy { left: 84px; top: 112px; width: 912px; }
+.phone h1 { font-size: 78px; line-height: 1.04; }
+.phone .copy p { font-size: 30px; line-height: 1.24; max-width: 875px; margin-top: 15px; letter-spacing: -.3px; }
+.tablet .copy { left: 84px; top: 275px; width: 505px; }
+.tablet h1 { font-size: 72px; line-height: 1.07; letter-spacing: -3.5px; }
+.tablet .copy p { font-size: 30px; line-height: 1.42; width: 470px; margin-top: 29px; letter-spacing: -.25px; }
+.ui-card { position: absolute; padding: 10px; background: #FFFFFF; border: 1px solid #FFFFFF;
+  box-shadow: 0 36px 80px -27px #06364A40, 0 5px 18px #06364A0D; border-radius: 35px; }
+.ui-card img { display: block; width: 100%; height: auto; }
+.screen { overflow: hidden; border-radius: 25px; }
+.phone .ui-card { width: 900px; top: 414px; left: 90px; }
+/* Crop only the Android status/navigation bars, never redraw the application. */
+.phone .screen { aspect-ratio: 1080 / 1707; }
+.phone .screen img { transform: translateY(-7.8125%); }
+.tablet .ui-card { width: 1190px; top: 212px; left: 650px; padding: 12px; border-radius: 29px; }
+.tablet .screen { border-radius: 17px; }
+.underlay { position: absolute; z-index: -1; background: #DFF4E8; border-radius: 46px; }
+.phone .underlay { top: 474px; left: 68px; width: 874px; height: 1320px; transform: rotate(-4deg); }
+.tablet .underlay { top: 192px; left: 694px; width: 1150px; height: 730px; transform: rotate(4deg); }
+.slide-02 { background: #F7FAF7; }
+.slide-02 .underlay { background: #DEEDEB; transform: rotate(3deg); }
+.slide-02 .glow { background: radial-gradient(ellipse at center, #BDEADE 0, #EAF5F000 70%); }
+.slide-02 .accent { background: #FFB29F; }
+.slide-02 .stroke { background: #71E2C3; }
+.slide-03 { background: #FFFBF3; }
+.slide-03 .underlay { background: #F5E9D7; transform: rotate(-3deg); }
+.slide-03 .glow { background: radial-gradient(ellipse at center, #F3DDC7 0, #F9F1E000 68%); }
+.slide-03 h1 span:last-child { color: #A7553F; }
+.slide-03 .accent { background: #71E2C3; }
+.slide-04 { background: #FCF8F3; }
+.slide-04 .underlay { background: #F6DED3; transform: rotate(3deg); }
+.slide-04 .glow { background: radial-gradient(ellipse at center, #F8CCBC 0, #F9EEE400 69%); }
+.slide-04 .accent { background: #FF9C83; }
+.slide-04 h1 span:last-child { color: #A7553F; }
+.slide-04 .stroke { background: #71E2C3; }
+.slide-05 { background: #F4FAF6; }
+.slide-05 .underlay { background: #C9ECDE; transform: rotate(-3deg); }
+.slide-05 .accent { background: #FFB19A; }
+.slide-05 .glow { background: radial-gradient(ellipse at center, #94DECB 0, #DDF5E800 72%); }
+.phone.slide-02 .underlay, .phone.slide-04 .underlay { left: 139px; }
+.phone.slide-03 .accent { top: 1150px; right: -160px; width: 350px; height: 350px; }
+.phone.slide-04 .accent { top: 420px; right: -80px; width: 230px; height: 230px; }
+.phone.slide-05 .accent { top: 1400px; right: -135px; }
+.tablet.slide-03 .accent { top: 120px; right: -130px; }
+.tablet.slide-04 .accent { width: 310px; height: 310px; top: 130px; right: -110px; }
+.tablet.slide-05 .underlay { transform: rotate(3deg); }
+.tablet.en-US.slide-02 .copy, .tablet.en-US.slide-03 .copy, .tablet.en-US.slide-04 .copy, .tablet.en-US.slide-05 .copy { top: 328px; }
+</style>
+</head>
+<body>
+<main class="canvas phone pt-BR slide-04" aria-label="Sua assinatura, pronta para usar">
+<div class="grid" aria-hidden="true"></div>
+<div class="glow" aria-hidden="true"></div>
+<div class="orbit" aria-hidden="true"></div>
+<div class="accent" aria-hidden="true"></div>
+<div class="stroke" aria-hidden="true"></div>
+<div class="brand"><div class="brand-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="24 24 60 60" class="brand-mark" aria-hidden="true" aria-labelledby="title">
+  <title id="title">Scaniqo — smiling document</title>
+  <path d="M31,40V36Q31,31 36,31H40M77,68V72Q77,77 72,77H68" fill="none" stroke="#71E2C3" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="rotate(-8 54 54)">
+    <path d="M42,30H59L73,44V68Q73,76 65,76H42Q34,76 34,68V38Q34,30 42,30Z" fill="#FFF9EC"/>
+    <path d="M59,30L73,44H65Q59,44 59,38Z" fill="#FF866F"/>
+    <path d="M43 41H50" fill="none" stroke="#7DABA8" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M44.5 49.5V53" fill="none" stroke="#06364A" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M57 52Q60 48.5 63 52" fill="none" stroke="#06364A" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M45.5 61Q53.5 68.5 62 60" fill="none" stroke="#06364A" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+</svg>
+</div><span>Scaniqo</span></div>
+<div class="sequence"><strong>04</strong> / 05</div>
+<div class="copy"><h1><span>Sua assinatura,</span><span>pronta para usar</span></h1><p>Crie, salve e posicione assinaturas nos seus documentos.</p></div>
+<div class="underlay" aria-hidden="true"></div>
+<div class="ui-card"><div class="screen"><img src="../../../screens/phone/pt-BR/04-signature.png" alt="Sua assinatura, pronta para usar"></div></div>
+</main>
+</body>
+</html>

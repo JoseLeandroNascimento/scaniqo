@@ -137,20 +137,35 @@ internal fun DriveBackupScreen(
                 title = { Text(stringResource(R.string.backup_screen_title)) },
                 actions = {
                     IconButton(onClick = { showAbout = true }) {
-                        Icon(painterResource(CoreResourcesR.drawable.ic_toast_info), stringResource(R.string.backup_about))
+                        Icon(
+                            painterResource(CoreResourcesR.drawable.ic_toast_info),
+                            stringResource(R.string.backup_about)
+                        )
                     }
                 },
                 navigationIcon = {
-                    IconButton(onClick = onBack, enabled = state.phase != DriveBackupPhase.DELETING) {
-                        Icon(painterResource(CoreResourcesR.drawable.arrow_back_24px), stringResource(R.string.backup_back))
+                    IconButton(
+                        onClick = onBack,
+                        enabled = state.phase != DriveBackupPhase.DELETING
+                    ) {
+                        Icon(
+                            painterResource(CoreResourcesR.drawable.arrow_back_24px),
+                            stringResource(R.string.backup_back)
+                        )
                     }
                 },
             )
         },
+        containerColor = MaterialTheme.colorScheme.surface
     ) { padding ->
-        Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
+        Box(Modifier
+            .fillMaxSize()
+            .padding(padding), contentAlignment = Alignment.TopCenter) {
             LazyColumn(
-                modifier = Modifier.widthIn(max = 600.dp).fillMaxSize().testTag("backup_screen"),
+                modifier = Modifier
+                    .widthIn(max = 600.dp)
+                    .fillMaxSize()
+                    .testTag("backup_screen"),
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
@@ -181,21 +196,29 @@ internal fun DriveBackupScreen(
                         modifier = Modifier.animateItem(),
                         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
                     ) {
-                        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Column(
+                            Modifier
+                                .fillMaxWidth()
+                                .padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
                             Text(
                                 stringResource(R.string.backup_automatic_running),
                                 Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                                 style = MaterialTheme.typography.titleSmall,
                             )
                             LinearProgressIndicator(Modifier.fillMaxWidth())
-                            Text(stringResource(R.string.backup_automatic_background), style = MaterialTheme.typography.bodySmall)
+                            Text(
+                                stringResource(R.string.backup_automatic_background),
+                                style = MaterialTheme.typography.bodySmall
+                            )
                         }
                     }
                 }
                 state.problem?.let { problem ->
                     item(key = "problem") {
                         val reconnect = problem == DriveBackupProblem.AUTHORIZATION ||
-                            problem == DriveBackupProblem.PERMISSION || problem == DriveBackupProblem.ACCOUNT_CHANGED
+                                problem == DriveBackupProblem.PERMISSION || problem == DriveBackupProblem.ACCOUNT_CHANGED
                         BackupProblemCard(
                             message = stringResource(problem.messageResource()),
                             action = stringResource(if (reconnect) R.string.backup_reconnect else R.string.backup_retry),
@@ -207,12 +230,18 @@ internal fun DriveBackupScreen(
                 }
                 state.backedUpCount?.let { count ->
                     item(key = "backup_success") {
-                        BackupSuccess(stringResource(R.string.backup_saved, count), Modifier.animateItem())
+                        BackupSuccess(
+                            stringResource(R.string.backup_saved, count),
+                            Modifier.animateItem()
+                        )
                     }
                 }
                 state.restoredCount?.let { count ->
                     item(key = "restore_success") {
-                        BackupSuccess(stringResource(R.string.backup_restored, count), Modifier.animateItem())
+                        BackupSuccess(
+                            stringResource(R.string.backup_restored, count),
+                            Modifier.animateItem()
+                        )
                     }
                 }
                 if (state.deletedBackup) item(key = "delete_success") {
@@ -234,7 +263,7 @@ internal fun DriveBackupScreen(
                             settings = state.settings,
                             enabled = settingsEnabled,
                             canToggle = !state.isBusy && !state.isSavingSettings &&
-                                (state.settings.automaticEnabled || (authorized && !state.automaticRunning)),
+                                    (state.settings.automaticEnabled || (authorized && !state.automaticRunning)),
                             onAutomaticEnabledChange = onAutomaticEnabledChange,
                             onFrequency = { chooseFrequency = true },
                             onWifiOnlyChange = onWifiOnlyChange,
@@ -244,8 +273,14 @@ internal fun DriveBackupScreen(
                     }
                     if (!state.settings.needsAuthorization && automaticProblem != null && state.problem == null) {
                         item(key = "automatic_problem") {
-                            Column(Modifier.semantics { liveRegion = LiveRegionMode.Polite }, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                Text(stringResource(R.string.backup_automatic_failed), style = MaterialTheme.typography.titleSmall)
+                            Column(
+                                Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                                verticalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
+                                Text(
+                                    stringResource(R.string.backup_automatic_failed),
+                                    style = MaterialTheme.typography.titleSmall
+                                )
                                 Text(
                                     stringResource(automaticProblem.label()),
                                     style = MaterialTheme.typography.bodySmall,
@@ -255,13 +290,21 @@ internal fun DriveBackupScreen(
                         }
                     }
                     item(key = "history_heading") {
-                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Row(
+                            Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
                             Text(
                                 stringResource(R.string.backup_list_title),
-                                Modifier.weight(1f).semantics { heading() },
+                                Modifier
+                                    .weight(1f)
+                                    .semantics { heading() },
                                 style = MaterialTheme.typography.titleMedium,
                             )
-                            TextButton(onClick = onConnect, enabled = !busy) { Text(stringResource(R.string.backup_refresh)) }
+                            TextButton(
+                                onClick = onConnect,
+                                enabled = !busy
+                            ) { Text(stringResource(R.string.backup_refresh)) }
                         }
                     }
                     if (state.history.isEmpty() && !busy && state.problem == null) {
@@ -283,9 +326,14 @@ internal fun DriveBackupScreen(
                     if (state.history.isNotEmpty()) item(key = "history_all") {
                         TextButton(
                             onClick = { showHistory = true },
-                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(min = 48.dp),
                         ) {
-                            Text(stringResource(R.string.backup_history_all), textAlign = TextAlign.Center)
+                            Text(
+                                stringResource(R.string.backup_history_all),
+                                textAlign = TextAlign.Center
+                            )
                         }
                     }
                 }
@@ -315,22 +363,35 @@ internal fun DriveBackupScreen(
         icon = { Icon(painterResource(CoreResourcesR.drawable.ic_cloud_backup), null) },
         title = { Text(stringResource(R.string.backup_about)) },
         text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Column(
+                Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
                 Text(stringResource(R.string.backup_scope_note))
                 Text(stringResource(R.string.backup_visibility))
                 Text(stringResource(R.string.backup_schedule_note))
             }
         },
         confirmButton = {
-            TextButton(onClick = { showAbout = false }) { Text(stringResource(R.string.backup_close)) }
+            TextButton(onClick = {
+                showAbout = false
+            }) { Text(stringResource(R.string.backup_close)) }
         },
     )
     if (confirmBackup && !busy && authorized) AlertDialog(
         onDismissRequest = { confirmBackup = false },
         title = { Text(stringResource(R.string.backup_confirm_title)) },
         text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(stringResource(R.string.backup_confirm_body, bidiArgument(state.accountEmail.orEmpty())))
+            Column(
+                Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Text(
+                    stringResource(
+                        R.string.backup_confirm_body,
+                        bidiArgument(state.accountEmail.orEmpty())
+                    )
+                )
                 Text(stringResource(R.string.backup_scope_note))
             }
         },
@@ -347,9 +408,15 @@ internal fun DriveBackupScreen(
         onDismissRequest = { restoreId = null },
         title = { Text(stringResource(R.string.backup_restore_title)) },
         text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(
+                Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
                 Text(restore.name, style = MaterialTheme.typography.titleSmall)
-                Text(backupDate(restore.modifiedTimeMillis), style = MaterialTheme.typography.bodyMedium)
+                Text(
+                    backupDate(restore.modifiedTimeMillis),
+                    style = MaterialTheme.typography.bodyMedium
+                )
                 Text(stringResource(R.string.backup_restore_body))
             }
         },
@@ -364,11 +431,23 @@ internal fun DriveBackupScreen(
     )
     if (deleting != null && settingsEnabled) AlertDialog(
         onDismissRequest = { deleteId = null },
-        icon = { Icon(painterResource(CoreResourcesR.drawable.delete_24px), null, tint = MaterialTheme.colorScheme.error) },
+        icon = {
+            Icon(
+                painterResource(CoreResourcesR.drawable.delete_24px),
+                null,
+                tint = MaterialTheme.colorScheme.error
+            )
+        },
         title = { Text(stringResource(R.string.backup_delete_title)) },
         text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(backupDate(deleting.createdAtMillis), style = MaterialTheme.typography.titleSmall)
+            Column(
+                Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Text(
+                    backupDate(deleting.createdAtMillis),
+                    style = MaterialTheme.typography.titleSmall
+                )
                 Text(deleting.name, style = MaterialTheme.typography.bodySmall)
                 Text(stringResource(R.string.backup_delete_body))
             }
@@ -404,23 +483,34 @@ internal fun DriveBackupScreen(
             Column(Modifier.selectableGroup()) {
                 BackupFrequency.entries.forEach { frequency ->
                     Row(
-                        Modifier.fillMaxWidth().heightIn(min = 56.dp)
+                        Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 56.dp)
                             .selectable(
                                 selected = state.settings.frequency == frequency,
                                 role = Role.RadioButton,
                                 onClick = { chooseFrequency = false; onFrequencyChange(frequency) },
-                            ).padding(vertical = 8.dp),
+                            )
+                            .padding(vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        RadioButton(selected = state.settings.frequency == frequency, onClick = null)
-                        Text(stringResource(frequency.label()), style = MaterialTheme.typography.bodyLarge)
+                        RadioButton(
+                            selected = state.settings.frequency == frequency,
+                            onClick = null
+                        )
+                        Text(
+                            stringResource(frequency.label()),
+                            style = MaterialTheme.typography.bodyLarge
+                        )
                     }
                 }
             }
         },
         confirmButton = {
-            TextButton(onClick = { chooseFrequency = false }) { Text(stringResource(R.string.backup_cancel)) }
+            TextButton(onClick = {
+                chooseFrequency = false
+            }) { Text(stringResource(R.string.backup_cancel)) }
         },
     )
 }
@@ -444,7 +534,9 @@ private fun BackupHeroCard(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
     ) {
         Column(
-            Modifier.fillMaxWidth().padding(20.dp),
+            Modifier
+                .fillMaxWidth()
+                .padding(20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
@@ -458,7 +550,11 @@ private fun BackupHeroCard(
             Text(
                 if (!connected) stringResource(R.string.backup_intro)
                 else state.localDocumentCount?.let {
-                    stringResource(R.string.backup_summary, it, bidiArgument(Formatter.formatFileSize(context, state.localSizeBytes)))
+                    stringResource(
+                        R.string.backup_summary,
+                        it,
+                        bidiArgument(Formatter.formatFileSize(context, state.localSizeBytes))
+                    )
                 } ?: stringResource(R.string.backup_local_loading),
                 style = MaterialTheme.typography.bodyMedium,
                 textAlign = TextAlign.Center,
@@ -466,7 +562,10 @@ private fun BackupHeroCard(
             Button(
                 onClick = if (authorized) onBackup else onConnect,
                 enabled = enabled && (!authorized || (state.localDocumentCount ?: 0) > 0),
-                modifier = Modifier.fillMaxWidth().padding(top = 8.dp).heightIn(min = 52.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 8.dp)
+                    .heightIn(min = 52.dp),
             ) {
                 Text(
                     stringResource(
@@ -483,9 +582,15 @@ private fun BackupHeroCard(
                 TextButton(
                     onClick = onRestore,
                     enabled = enabled && !state.isSavingSettings,
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp),
                 ) {
-                    Icon(painterResource(CoreResourcesR.drawable.ic_symbol_restore_page), null, Modifier.size(20.dp))
+                    Icon(
+                        painterResource(CoreResourcesR.drawable.ic_symbol_restore_page),
+                        null,
+                        Modifier.size(20.dp)
+                    )
                     Text(
                         stringResource(R.string.backup_restore_latest),
                         Modifier.padding(start = 8.dp),
@@ -505,7 +610,10 @@ private fun BackupHeroCard(
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     if (lastBackup != null) {
-                        Text(stringResource(R.string.backup_last), style = MaterialTheme.typography.labelSmall)
+                        Text(
+                            stringResource(R.string.backup_last),
+                            style = MaterialTheme.typography.labelSmall
+                        )
                     }
                     Text(
                         lastBackup?.let { backupDate(it) } ?: stringResource(
@@ -530,19 +638,26 @@ private fun BackupAccountCard(
 ) {
     var showMenu by remember { mutableStateOf(false) }
     Row(
-        modifier.fillMaxWidth().padding(start = 4.dp),
+        modifier
+            .fillMaxWidth()
+            .padding(start = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Surface(shape = CircleShape, color = MaterialTheme.colorScheme.secondaryContainer) {
             Icon(
                 painterResource(CoreResourcesR.drawable.ic_cloud_backup), null,
-                Modifier.padding(12.dp).size(24.dp),
+                Modifier
+                    .padding(12.dp)
+                    .size(24.dp),
                 tint = MaterialTheme.colorScheme.onSecondaryContainer,
             )
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(stringResource(R.string.backup_provider), style = MaterialTheme.typography.titleSmall)
+            Text(
+                stringResource(R.string.backup_provider),
+                style = MaterialTheme.typography.titleSmall
+            )
             Text(
                 email,
                 style = MaterialTheme.typography.bodySmall,
@@ -558,7 +673,10 @@ private fun BackupAccountCard(
         }
         Box {
             IconButton(onClick = { showMenu = true }, enabled = enabled) {
-                Icon(painterResource(CoreResourcesR.drawable.more_vert_24px), stringResource(R.string.backup_account_options))
+                Icon(
+                    painterResource(CoreResourcesR.drawable.more_vert_24px),
+                    stringResource(R.string.backup_account_options)
+                )
             }
             DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
                 DropdownMenuItem(
@@ -572,9 +690,18 @@ private fun BackupAccountCard(
 }
 
 @Composable
-private fun BackupProgressCard(state: DriveBackupUiState, onCancel: () -> Unit, modifier: Modifier = Modifier) {
+private fun BackupProgressCard(
+    state: DriveBackupUiState,
+    onCancel: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     Card(modifier = modifier) {
-        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
             AnimatedContent(
                 targetState = state.phase,
                 modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
@@ -586,8 +713,14 @@ private fun BackupProgressCard(state: DriveBackupUiState, onCancel: () -> Unit, 
                 LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth())
             } ?: LinearProgressIndicator(Modifier.fillMaxWidth())
             if (state.phase != DriveBackupPhase.DISCONNECTING && state.phase != DriveBackupPhase.DELETING) {
-                Text(stringResource(R.string.backup_keep_open), style = MaterialTheme.typography.bodySmall)
-                TextButton(onClick = onCancel, enabled = state.phase != DriveBackupPhase.CANCELLING) {
+                Text(
+                    stringResource(R.string.backup_keep_open),
+                    style = MaterialTheme.typography.bodySmall
+                )
+                TextButton(
+                    onClick = onCancel,
+                    enabled = state.phase != DriveBackupPhase.CANCELLING
+                ) {
                     Text(stringResource(R.string.backup_cancel))
                 }
             }
@@ -616,9 +749,16 @@ private fun BackupPremiumCard(
                 stringResource(CoreResourcesR.string.premium_access_automatic_body),
                 style = MaterialTheme.typography.bodyMedium,
             )
-            TextButton(onClick = onPremium, enabled = enabled && entitlement != PremiumEntitlement.UNKNOWN) {
-                Text(stringResource(if (entitlement == PremiumEntitlement.UNKNOWN)
-                    CoreResourcesR.string.premium_access_checking else CoreResourcesR.string.premium_access_explore))
+            TextButton(
+                onClick = onPremium,
+                enabled = enabled && entitlement != PremiumEntitlement.UNKNOWN
+            ) {
+                Text(
+                    stringResource(
+                        if (entitlement == PremiumEntitlement.UNKNOWN)
+                            CoreResourcesR.string.premium_access_checking else CoreResourcesR.string.premium_access_explore
+                    )
+                )
             }
         }
     }
@@ -636,7 +776,11 @@ private fun BackupAutomaticCard(
     modifier: Modifier = Modifier,
 ) {
     var expanded by rememberSaveable { mutableStateOf(false) }
-    val rotation by animateFloatAsState(if (expanded) 180f else 0f, tween(220), label = "backup preferences")
+    val rotation by animateFloatAsState(
+        if (expanded) 180f else 0f,
+        tween(220),
+        label = "backup preferences"
+    )
     val frequency = stringResource(settings.frequency.label())
     val preferencesState = stringResource(
         if (expanded) R.string.backup_preferences_expanded else R.string.backup_preferences_collapsed,
@@ -655,25 +799,39 @@ private fun BackupAutomaticCard(
         )
         AnimatedVisibility(visible = settings.automaticEnabled) {
             Column {
-                HorizontalDivider(Modifier.padding(horizontal = 16.dp), color = MaterialTheme.colorScheme.outlineVariant)
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                 Surface(
                     onClick = { expanded = !expanded },
                     modifier = Modifier.semantics { stateDescription = preferencesState },
                     color = MaterialTheme.colorScheme.surfaceContainerLow,
                 ) {
                     Row(
-                        Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(horizontal = 16.dp, vertical = 8.dp),
+                        Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 52.dp)
+                            .padding(horizontal = 16.dp, vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        Icon(painterResource(CoreResourcesR.drawable.ic_tool_adjust), null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.primary)
+                        Icon(
+                            painterResource(CoreResourcesR.drawable.ic_tool_adjust),
+                            null,
+                            Modifier.size(20.dp),
+                            tint = MaterialTheme.colorScheme.primary
+                        )
                         Text(
                             stringResource(R.string.backup_preferences),
                             Modifier.weight(1f),
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.primary,
                         )
-                        Icon(painterResource(R.drawable.ic_fill_collapse), null, Modifier.size(20.dp).rotate(rotation))
+                        Icon(
+                            painterResource(R.drawable.ic_fill_collapse),
+                            null,
+                            Modifier
+                                .size(20.dp)
+                                .rotate(rotation)
+                        )
                     }
                 }
                 AnimatedVisibility(visible = expanded) {
@@ -685,11 +843,21 @@ private fun BackupAutomaticCard(
                             color = MaterialTheme.colorScheme.surfaceContainerLow,
                         ) {
                             Column(
-                                Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 12.dp),
+                                Modifier
+                                    .fillMaxWidth()
+                                    .heightIn(min = 56.dp)
+                                    .padding(horizontal = 16.dp, vertical = 12.dp),
                                 verticalArrangement = Arrangement.spacedBy(4.dp),
                             ) {
-                                Text(stringResource(R.string.backup_frequency), style = MaterialTheme.typography.titleSmall)
-                                Text(frequency, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                                Text(
+                                    stringResource(R.string.backup_frequency),
+                                    style = MaterialTheme.typography.titleSmall
+                                )
+                                Text(
+                                    frequency,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.primary
+                                )
                             }
                         }
                         BackupSwitchRow(
@@ -721,7 +889,9 @@ private fun BackupSwitchRow(
     summary: String? = null,
 ) {
     Row(
-        modifier.fillMaxWidth().heightIn(min = 64.dp)
+        modifier
+            .fillMaxWidth()
+            .heightIn(min = 64.dp)
             .toggleable(checked, enabled = enabled, role = Role.Switch, onValueChange = onChange)
             .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -729,7 +899,11 @@ private fun BackupSwitchRow(
     ) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(title, style = MaterialTheme.typography.titleSmall)
-            if (summary != null) Text(summary, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (summary != null) Text(
+                summary,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
         Switch(checked = checked, onCheckedChange = null, enabled = enabled)
     }
@@ -747,8 +921,16 @@ private fun BackupProblemCard(
         modifier = modifier.semantics { liveRegion = LiveRegionMode.Polite },
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer),
     ) {
-        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(stringResource(R.string.backup_problem_title), style = MaterialTheme.typography.titleSmall)
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Text(
+                stringResource(R.string.backup_problem_title),
+                style = MaterialTheme.typography.titleSmall
+            )
             Text(message, style = MaterialTheme.typography.bodyMedium)
             TextButton(onClick = onAction, enabled = enabled) { Text(action) }
         }
@@ -758,7 +940,9 @@ private fun BackupProblemCard(
 @Composable
 private fun BackupSuccess(message: String, modifier: Modifier = Modifier) {
     Surface(
-        modifier = modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
+        modifier = modifier
+            .fillMaxWidth()
+            .semantics { liveRegion = LiveRegionMode.Polite },
         shape = MaterialTheme.shapes.large,
         color = MaterialTheme.colorScheme.secondaryContainer,
         contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -777,7 +961,9 @@ private fun BackupSuccess(message: String, modifier: Modifier = Modifier) {
 @Composable
 private fun BackupHistoryEmptyState(modifier: Modifier = Modifier) {
     Surface(
-        modifier = modifier.fillMaxWidth().testTag("backup_history_empty"),
+        modifier = modifier
+            .fillMaxWidth()
+            .testTag("backup_history_empty"),
         shape = MaterialTheme.shapes.extraLarge,
         color = MaterialTheme.colorScheme.surfaceContainerLow,
     ) {
@@ -801,17 +987,24 @@ private fun BackupHistoryContent(
 ) {
     Column(modifier) {
         Row(
-            Modifier.fillMaxWidth().padding(start = 24.dp, end = 8.dp),
+            Modifier
+                .fillMaxWidth()
+                .padding(start = 24.dp, end = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(
                 stringResource(R.string.backup_history_title),
-                Modifier.weight(1f).semantics { heading() },
+                Modifier
+                    .weight(1f)
+                    .semantics { heading() },
                 style = MaterialTheme.typography.titleLarge,
             )
             IconButton(onClick = onClose) {
-                Icon(painterResource(CoreResourcesR.drawable.ic_toast_close), stringResource(R.string.backup_history_close))
+                Icon(
+                    painterResource(CoreResourcesR.drawable.ic_toast_close),
+                    stringResource(R.string.backup_history_close)
+                )
             }
         }
         Text(
@@ -821,7 +1014,10 @@ private fun BackupHistoryContent(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         LazyColumn(
-            modifier = Modifier.fillMaxWidth().weight(1f).testTag("backup_history"),
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f)
+                .testTag("backup_history"),
             contentPadding = PaddingValues(horizontal = 24.dp, vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
@@ -858,18 +1054,23 @@ private fun BackupTimelineEntry(
     val colors = MaterialTheme.colorScheme
     var showMenu by remember(entry.id) { mutableStateOf(false) }
     Row(
-        modifier.fillMaxWidth().drawBehind {
-            val x = if (layoutDirection == LayoutDirection.Ltr) 16.dp.toPx() else size.width - 16.dp.toPx()
-            val markerY = 24.dp.toPx()
-            drawLine(
-                color = colors.outlineVariant,
-                start = Offset(x, if (isFirst) markerY else 0f),
-                end = Offset(x, if (isLast) markerY else size.height + 16.dp.toPx()),
-                strokeWidth = 2.dp.toPx(),
-                cap = StrokeCap.Round,
-                pathEffect = PathEffect.dashPathEffect(floatArrayOf(2.dp.toPx(), 6.dp.toPx())),
-            )
-        }.heightIn(min = 64.dp).padding(vertical = 8.dp),
+        modifier
+            .fillMaxWidth()
+            .drawBehind {
+                val x =
+                    if (layoutDirection == LayoutDirection.Ltr) 16.dp.toPx() else size.width - 16.dp.toPx()
+                val markerY = 24.dp.toPx()
+                drawLine(
+                    color = colors.outlineVariant,
+                    start = Offset(x, if (isFirst) markerY else 0f),
+                    end = Offset(x, if (isLast) markerY else size.height + 16.dp.toPx()),
+                    strokeWidth = 2.dp.toPx(),
+                    cap = StrokeCap.Round,
+                    pathEffect = PathEffect.dashPathEffect(floatArrayOf(2.dp.toPx(), 6.dp.toPx())),
+                )
+            }
+            .heightIn(min = 64.dp)
+            .padding(vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.Top,
     ) {
@@ -880,11 +1081,16 @@ private fun BackupTimelineEntry(
         ) {
             Icon(
                 painterResource(if (isCurrent) CoreResourcesR.drawable.ic_symbol_cloud_done else CoreResourcesR.drawable.ic_symbol_history),
-                null, Modifier.padding(8.dp).size(16.dp),
+                null, Modifier
+                    .padding(8.dp)
+                    .size(16.dp),
             )
         }
         Column(
-            Modifier.weight(1f).padding(vertical = 2.dp).semantics(mergeDescendants = true) {},
+            Modifier
+                .weight(1f)
+                .padding(vertical = 2.dp)
+                .semantics(mergeDescendants = true) {},
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             if (isCurrent) Text(
@@ -895,7 +1101,11 @@ private fun BackupTimelineEntry(
             Text(date, style = MaterialTheme.typography.titleSmall)
             Text(
                 entry.documentCount?.let { count ->
-                    stringResource(R.string.backup_summary, count, bidiArgument(Formatter.formatFileSize(context, entry.sizeBytes)))
+                    stringResource(
+                        R.string.backup_summary,
+                        count,
+                        bidiArgument(Formatter.formatFileSize(context, entry.sizeBytes))
+                    )
                 } ?: Formatter.formatFileSize(context, entry.sizeBytes),
                 style = MaterialTheme.typography.bodySmall,
                 color = colors.onSurfaceVariant,
@@ -911,7 +1121,13 @@ private fun BackupTimelineEntry(
             DropdownMenu(expanded = showMenu && enabled, onDismissRequest = { showMenu = false }) {
                 DropdownMenuItem(
                     text = { Text(stringResource(R.string.backup_delete), color = colors.error) },
-                    leadingIcon = { Icon(painterResource(CoreResourcesR.drawable.delete_24px), null, tint = colors.error) },
+                    leadingIcon = {
+                        Icon(
+                            painterResource(CoreResourcesR.drawable.delete_24px),
+                            null,
+                            tint = colors.error
+                        )
+                    },
                     onClick = { showMenu = false; onDelete() },
                 )
             }
@@ -967,8 +1183,20 @@ internal fun DriveBackupProblem.messageResource(): Int = when (this) {
 }
 
 @Preview(name = "Backup · conectado", widthDp = 390, heightDp = 900, locale = "pt-rBR")
-@Preview(name = "Backup · compacto", widthDp = 320, heightDp = 640, fontScale = 1.3f, locale = "pt-rBR")
-@Preview(name = "Backup · escuro", widthDp = 390, heightDp = 900, locale = "pt-rBR", uiMode = android.content.res.Configuration.UI_MODE_NIGHT_YES)
+@Preview(
+    name = "Backup · compacto",
+    widthDp = 320,
+    heightDp = 640,
+    fontScale = 1.3f,
+    locale = "pt-rBR"
+)
+@Preview(
+    name = "Backup · escuro",
+    widthDp = 390,
+    heightDp = 900,
+    locale = "pt-rBR",
+    uiMode = android.content.res.Configuration.UI_MODE_NIGHT_YES
+)
 @Composable
 private fun DriveBackupConnectedPreview() {
     ScaniqoTheme {
@@ -984,22 +1212,43 @@ private fun DriveBackupConnectedPreview() {
                     lastBackupBytes = 12_340_000,
                     lastBackupDocumentCount = 12,
                 ),
-                currentBackup = DriveBackupEntry("preview-0", "Scaniqo-2026-10-17.zip", 1792230000000L, 12_340_000),
+                currentBackup = DriveBackupEntry(
+                    "preview-0",
+                    "Scaniqo-2026-10-17.zip",
+                    1792230000000L,
+                    12_340_000
+                ),
                 history = previewBackupHistory(),
-            ), {}, {}, {}, {}, {}, {},
+            ),
+            {}, {}, {}, {}, {}, {},
         )
     }
 }
 
 @Preview(name = "Timeline · histórico", widthDp = 390, heightDp = 340, locale = "pt-rBR")
-@Preview(name = "Timeline · compacto", widthDp = 320, heightDp = 420, fontScale = 1.3f, locale = "pt-rBR")
-@Preview(name = "Timeline · escuro", widthDp = 390, heightDp = 340, locale = "pt-rBR", uiMode = android.content.res.Configuration.UI_MODE_NIGHT_YES)
+@Preview(
+    name = "Timeline · compacto",
+    widthDp = 320,
+    heightDp = 420,
+    fontScale = 1.3f,
+    locale = "pt-rBR"
+)
+@Preview(
+    name = "Timeline · escuro",
+    widthDp = 390,
+    heightDp = 340,
+    locale = "pt-rBR",
+    uiMode = android.content.res.Configuration.UI_MODE_NIGHT_YES
+)
 @Composable
 private fun BackupTimelinePreview() {
     ScaniqoTheme {
         Surface {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                Text(stringResource(R.string.backup_list_title), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    stringResource(R.string.backup_list_title),
+                    style = MaterialTheme.typography.titleMedium
+                )
                 repeat(3) { index ->
                     BackupTimelineEntry(
                         entry = BackupHistoryEntry(
@@ -1029,7 +1278,13 @@ private fun previewBackupHistory(): List<BackupHistoryEntry> = List(8) { index -
 }
 
 @Preview(name = "Histórico completo", widthDp = 390, heightDp = 800, locale = "pt-rBR")
-@Preview(name = "Histórico · fonte grande", widthDp = 320, heightDp = 640, fontScale = 1.5f, locale = "pt-rBR")
+@Preview(
+    name = "Histórico · fonte grande",
+    widthDp = 320,
+    heightDp = 640,
+    fontScale = 1.5f,
+    locale = "pt-rBR"
+)
 @Composable
 private fun BackupHistoryPreview() {
     ScaniqoTheme {
@@ -1047,8 +1302,20 @@ private fun BackupHistoryPreview() {
 }
 
 @Preview(name = "Histórico vazio · claro", widthDp = 390, heightDp = 320, locale = "pt-rBR")
-@Preview(name = "Histórico vazio · escuro", widthDp = 390, heightDp = 320, locale = "pt-rBR", uiMode = android.content.res.Configuration.UI_MODE_NIGHT_YES)
-@Preview(name = "Histórico vazio · fonte grande", widthDp = 320, heightDp = 400, fontScale = 1.5f, locale = "pt-rBR")
+@Preview(
+    name = "Histórico vazio · escuro",
+    widthDp = 390,
+    heightDp = 320,
+    locale = "pt-rBR",
+    uiMode = android.content.res.Configuration.UI_MODE_NIGHT_YES
+)
+@Preview(
+    name = "Histórico vazio · fonte grande",
+    widthDp = 320,
+    heightDp = 400,
+    fontScale = 1.5f,
+    locale = "pt-rBR"
+)
 @Composable
 private fun BackupHistoryEmptyPreview() {
     ScaniqoTheme {
@@ -1080,16 +1347,34 @@ private fun BackupHistoryEmptySheetPreview() {
 @Preview(name = "Backup · conectar", widthDp = 390, heightDp = 700, locale = "pt-rBR")
 @Composable
 private fun DriveBackupDisconnectedPreview() {
-    ScaniqoTheme { DriveBackupScreen(DriveBackupUiState(localDocumentCount = 12), {}, {}, {}, {}, {}, {}) }
+    ScaniqoTheme {
+        DriveBackupScreen(
+            DriveBackupUiState(localDocumentCount = 12),
+            {},
+            {},
+            {},
+            {},
+            {},
+            {})
+    }
 }
 
 @Preview(name = "Backup · autorização cancelada", widthDp = 390, heightDp = 850, locale = "pt-rBR")
-@Preview(name = "Autorização cancelada · fonte grande", widthDp = 320, heightDp = 900, fontScale = 1.3f, locale = "pt-rBR")
+@Preview(
+    name = "Autorização cancelada · fonte grande",
+    widthDp = 320,
+    heightDp = 900,
+    fontScale = 1.3f,
+    locale = "pt-rBR"
+)
 @Composable
 private fun DriveBackupAuthorizationCanceledPreview() {
     ScaniqoTheme {
         DriveBackupScreen(
-            DriveBackupUiState(localDocumentCount = 12, problem = DriveBackupProblem.AUTHORIZATION_CANCELED),
+            DriveBackupUiState(
+                localDocumentCount = 12,
+                problem = DriveBackupProblem.AUTHORIZATION_CANCELED
+            ),
             {}, {}, {}, {}, {}, {},
         )
     }

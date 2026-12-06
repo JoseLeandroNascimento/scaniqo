@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="document_drive_error">Не удалось открыть Google Диск. Убедитесь, что приложение установлено, и повторите попытку.</string>
+    <string name="document_print_error">Не удалось подготовить этот PDF к печати. Повторите попытку.</string>
+    <string name="document_print_password_title">Пароль для печати</string>
+    <string name="document_print_password_body">Введите пароль этого PDF, чтобы подготовить временную копию для печати.</string>
+    <string name="document_print_password_label">Пароль PDF</string>
+    <string name="document_print_password_incorrect">Неверный пароль. Повторите попытку.</string>
+    <string name="document_print_password_confirm">Продолжить</string>
+    <string name="document_print_password_cancel">Отмена</string>
+</resources>

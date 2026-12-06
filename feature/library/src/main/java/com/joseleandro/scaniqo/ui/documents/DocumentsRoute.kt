@@ -5,6 +5,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.joseleandro.scaniqo.ui.documentCommon.DocumentActionsViewModel
+import com.joseleandro.scaniqo.domain.model.DocumentModel
+import com.joseleandro.scaniqo.ui.documents.event.DocumentFileAction
 import com.joseleandro.scaniqo.ui.documents.event.DocumentsEvent
 
 /** A lista controla o filtro e compartilha apenas o responsável pelas ações de documento. */
@@ -22,6 +24,7 @@ fun DocumentsRoute(
     modifier: Modifier = Modifier,
     adsEnabled: Boolean = true,
     showNavigationMenu: Boolean = true,
+    onFileAction: (DocumentModel, DocumentFileAction) -> Unit = { _, _ -> },
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val actionsState by actionsViewModel.uiState.collectAsStateWithLifecycle()
@@ -43,5 +46,6 @@ fun DocumentsRoute(
         modifier = modifier,
         adsEnabled = adsEnabled,
         showNavigationMenu = showNavigationMenu,
+        onFileAction = onFileAction,
     )
 }

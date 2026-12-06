@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="document_drive_error">تعذر فتح Google Drive. تأكد من تثبيت التطبيق وأعد المحاولة.</string>
+    <string name="document_print_error">تعذر تجهيز ملف PDF هذا للطباعة. أعد المحاولة.</string>
+    <string name="document_print_password_title">كلمة المرور للطباعة</string>
+    <string name="document_print_password_body">أدخل كلمة مرور ملف PDF هذا لتجهيز نسخة مؤقتة للطباعة.</string>
+    <string name="document_print_password_label">كلمة مرور PDF</string>
+    <string name="document_print_password_incorrect">كلمة المرور غير صحيحة. أعد المحاولة.</string>
+    <string name="document_print_password_confirm">متابعة</string>
+    <string name="document_print_password_cancel">إلغاء</string>
+</resources>

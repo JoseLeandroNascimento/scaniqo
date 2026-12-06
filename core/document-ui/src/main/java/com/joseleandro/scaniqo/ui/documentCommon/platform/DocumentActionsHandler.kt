@@ -42,6 +42,9 @@ fun DocumentActionsHandler(
             viewModel.acknowledgeCreation(creation.documentId)
         }
     }
+    val printDocument = rememberDocumentPrinter {
+        viewModel.onDocumentAction(DocumentActionEvent.PrintFailed)
+    }
     val lifecycleOwner = LocalLifecycleOwner.current
     val shareChooserTitle by rememberUpdatedState(stringResource(R.string.document_share_chooser))
     val launchScanner = rememberDocumentScannerLauncher(
@@ -69,6 +72,7 @@ fun DocumentActionsHandler(
                             viewModel.onDocumentAction(DocumentActionEvent.ExportFailed)
                         }
                     }
+                    is DocumentActionEffect.PrintPdf -> printDocument(effect.document, effect.name)
                     is DocumentActionEffect.SharePdf -> {
                         try {
                             val uri = effect.uri.toUri()
@@ -79,13 +83,15 @@ fun DocumentActionsHandler(
                                 clipData = ClipData.newUri(context.contentResolver, effect.name, uri)
                                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                             }
-                            val chooser = Intent.createChooser(
-                                shareIntent,
-                                shareChooserTitle,
-                            )
-                            requireNotNull(context.findActivity()).startActivity(chooser)
+                            val destination = if (effect.toGoogleDrive) {
+                                shareIntent.setPackage("com.google.android.apps.docs")
+                            } else {
+                                Intent.createChooser(shareIntent, shareChooserTitle)
+                            }
+                            requireNotNull(context.findActivity()).startActivity(destination)
                         } catch (_: Exception) {
-                            viewModel.onDocumentAction(DocumentActionEvent.ShareFailed)
+                            viewModel.onDocumentAction(if (effect.toGoogleDrive)
+                                DocumentActionEvent.CopyToDriveFailed else DocumentActionEvent.ShareFailed)
                         }
                     }
                 }

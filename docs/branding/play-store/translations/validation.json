@@ -1,0 +1,1706 @@
+{
+  "localeCount": 87,
+  "defaultLanguage": "pt-BR",
+  "allLocalesPresent": true,
+  "allFieldsWithinLimits": true,
+  "strictUtf8RoundTripPassed": true,
+  "nativeScriptChecksPassed": true,
+  "maxShortUtf16": 78,
+  "maxFullUtf16": 889,
+  "txtBytes": 115318,
+  "txtSha256": "87cae66025f3d2385cc197c05b44d1cb9b2a13b1e4483dab549ec8d1f9d117ba",
+  "relatedLocalesWithSharedCopy": [
+    {
+      "locale": "en-US",
+      "sameFullTextAs": "en-CA"
+    },
+    {
+      "locale": "en-GB",
+      "sameFullTextAs": "en-AU"
+    },
+    {
+      "locale": "en-IN",
+      "sameFullTextAs": "en-AU"
+    },
+    {
+      "locale": "en-SG",
+      "sameFullTextAs": "en-AU"
+    },
+    {
+      "locale": "en-ZA",
+      "sameFullTextAs": "en-AU"
+    },
+    {
+      "locale": "ms",
+      "sameFullTextAs": "ms-MY"
+    },
+    {
+      "locale": "fa-AE",
+      "sameFullTextAs": "fa"
+    },
+    {
+      "locale": "fa-IR",
+      "sameFullTextAs": "fa"
+    }
+  ],
+  "reviewStatus": "AI-generated translations with AI linguistic review; no native-speaker review or Play Console import performed.",
+  "files": [
+    "scaniqo-store-listing-87-idiomas.txt",
+    "scaniqo-store-listing-87-locales.json"
+  ],
+  "fields": [
+    {
+      "languageCode": "pt-BR",
+      "languageName": "Português (Brasil)",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 66,
+        "codePoints": 66,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 693,
+        "codePoints": 693,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "af",
+      "languageName": "Afrikaans",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 70,
+        "codePoints": 70,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 651,
+        "codePoints": 651,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "sq",
+      "languageName": "Shqip",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 71,
+        "codePoints": 71,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 714,
+        "codePoints": 714,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "de-DE",
+      "languageName": "Deutsch (Deutschland)",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 74,
+        "codePoints": 74,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 752,
+        "codePoints": 752,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "am",
+      "languageName": "አማርኛ",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 49,
+        "codePoints": 49,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 523,
+        "codePoints": 523,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "hy-AM",
+      "languageName": "Հայերեն",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 51,
+        "codePoints": 51,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 741,
+        "codePoints": 741,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "az-AZ",
+      "languageName": "Azərbaycanca",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 58,
+        "codePoints": 58,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 754,
+        "codePoints": 754,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "eu-ES",
+      "languageName": "Euskara",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 68,
+        "codePoints": 68,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 717,
+        "codePoints": 717,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "bn-BD",
+      "languageName": "বাংলা (বাংলাদেশ)",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 58,
+        "codePoints": 58,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 700,
+        "codePoints": 700,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "be",
+      "languageName": "Беларуская",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 57,
+        "codePoints": 57,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 731,
+        "codePoints": 731,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "my-MM",
+      "languageName": "မြန်မာ",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 55,
+        "codePoints": 55,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 865,
+        "codePoints": 865,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "bg",
+      "languageName": "Български",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 74,
+        "codePoints": 74,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 740,
+        "codePoints": 740,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "kn-IN",
+      "languageName": "ಕನ್ನಡ",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 51,
+        "codePoints": 51,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 875,
+        "codePoints": 875,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "ca",
+      "languageName": "Català",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 65,
+        "codePoints": 65,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 686,
+        "codePoints": 686,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "kk",
+      "languageName": "Қазақ тілі",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 65,
+        "codePoints": 65,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 802,
+        "codePoints": 802,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "zh-HK",
+      "languageName": "中文（香港）",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 29,
+        "codePoints": 29,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 242,
+        "codePoints": 242,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "zh-CN",
+      "languageName": "中文（简体）",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 29,
+        "codePoints": 29,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 238,
+        "codePoints": 238,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "zh-TW",
+      "languageName": "中文（繁體）",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 27,
+        "codePoints": 27,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 236,
+        "codePoints": 236,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "si-LK",
+      "languageName": "සිංහල",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 47,
+        "codePoints": 47,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 653,
+        "codePoints": 653,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "ko-KR",
+      "languageName": "한국어",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 42,
+        "codePoints": 42,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 354,
+        "codePoints": 354,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "hr",
+      "languageName": "Hrvatski",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 76,
+        "codePoints": 76,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 724,
+        "codePoints": 724,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "da-DK",
+      "languageName": "Dansk",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 73,
+        "codePoints": 73,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 665,
+        "codePoints": 665,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "sk",
+      "languageName": "Slovenčina",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 70,
+        "codePoints": 70,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 698,
+        "codePoints": 698,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "sl",
+      "languageName": "Slovenščina",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 72,
+        "codePoints": 72,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 701,
+        "codePoints": 701,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "es-419",
+      "languageName": "Español (Latinoamérica)",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 62,
+        "codePoints": 62,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 667,
+        "codePoints": 667,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "es-ES",
+      "languageName": "Español (España)",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 61,
+        "codePoints": 61,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 667,
+        "codePoints": 667,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "es-US",
+      "languageName": "Español (Estados Unidos)",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 63,
+        "codePoints": 63,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 669,
+        "codePoints": 669,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "et",
+      "languageName": "Eesti",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 73,
+        "codePoints": 73,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 624,
+        "codePoints": 624,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "fil",
+      "languageName": "Filipino",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 72,
+        "codePoints": 72,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 842,
+        "codePoints": 842,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "fi-FI",
+      "languageName": "Suomi",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 74,
+        "codePoints": 74,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 709,
+        "codePoints": 709,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "fr-CA",
+      "languageName": "Français (Canada)",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 75,
+        "codePoints": 75,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 821,
+        "codePoints": 821,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "fr-FR",
+      "languageName": "Français (France)",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 73,
+        "codePoints": 73,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 816,
+        "codePoints": 816,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "gl-ES",
+      "languageName": "Galego",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 63,
+        "codePoints": 63,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 697,
+        "codePoints": 697,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "ka-GE",
+      "languageName": "ქართული",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 59,
+        "codePoints": 59,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 789,
+        "codePoints": 789,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "el-GR",
+      "languageName": "Ελληνικά",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 69,
+        "codePoints": 69,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 751,
+        "codePoints": 751,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "gu",
+      "languageName": "ગુજરાતી",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 44,
+        "codePoints": 44,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 649,
+        "codePoints": 649,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "iw-IL",
+      "languageName": "עברית",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 57,
+        "codePoints": 57,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 521,
+        "codePoints": 521,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "hi-IN",
+      "languageName": "हिन्दी",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 62,
+        "codePoints": 62,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 749,
+        "codePoints": 749,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "nl-NL",
+      "languageName": "Nederlands (Nederland)",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 68,
+        "codePoints": 68,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 703,
+        "codePoints": 703,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "hu-HU",
+      "languageName": "Magyar",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 75,
+        "codePoints": 75,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 792,
+        "codePoints": 792,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "id",
+      "languageName": "Bahasa Indonesia",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 63,
+        "codePoints": 63,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 640,
+        "codePoints": 640,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "en-AU",
+      "languageName": "English (Australia)",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 63,
+        "codePoints": 63,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 616,
+        "codePoints": 616,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "en-CA",
+      "languageName": "English (Canada)",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 63,
+        "codePoints": 63,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 616,
+        "codePoints": 616,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "en-US",
+      "languageName": "English (United States)",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 63,
+        "codePoints": 63,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 616,
+        "codePoints": 616,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "en-GB",
+      "languageName": "English (United Kingdom)",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 63,
+        "codePoints": 63,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 616,
+        "codePoints": 616,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "en-IN",
+      "languageName": "English (India)",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 63,
+        "codePoints": 63,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 616,
+        "codePoints": 616,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "en-SG",
+      "languageName": "English (Singapore)",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 63,
+        "codePoints": 63,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 616,
+        "codePoints": 616,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "en-ZA",
+      "languageName": "English (South Africa)",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 63,
+        "codePoints": 63,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 616,
+        "codePoints": 616,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "is-IS",
+      "languageName": "Íslenska",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 70,
+        "codePoints": 70,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 687,
+        "codePoints": 687,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "it-IT",
+      "languageName": "Italiano",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 65,
+        "codePoints": 65,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 681,
+        "codePoints": 681,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "ja-JP",
+      "languageName": "日本語",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 40,
+        "codePoints": 40,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 334,
+        "codePoints": 334,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "km-KH",
+      "languageName": "ខ្មែរ",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 39,
+        "codePoints": 39,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 642,
+        "codePoints": 642,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "lo-LA",
+      "languageName": "ລາວ",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 40,
+        "codePoints": 40,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 567,
+        "codePoints": 567,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "lv",
+      "languageName": "Latviešu",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 72,
+        "codePoints": 72,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 742,
+        "codePoints": 742,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "lt",
+      "languageName": "Lietuvių",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 77,
+        "codePoints": 77,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 753,
+        "codePoints": 753,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "mk-MK",
+      "languageName": "Македонски",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 69,
+        "codePoints": 69,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 796,
+        "codePoints": 796,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "ml-IN",
+      "languageName": "മലയാളം",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 54,
+        "codePoints": 54,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 817,
+        "codePoints": 817,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "ms-MY",
+      "languageName": "Bahasa Melayu (Malaysia)",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 64,
+        "codePoints": 64,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 651,
+        "codePoints": 651,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "ms",
+      "languageName": "Bahasa Melayu",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 64,
+        "codePoints": 64,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 651,
+        "codePoints": 651,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "mr-IN",
+      "languageName": "मराठी",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 47,
+        "codePoints": 47,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 707,
+        "codePoints": 707,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "mn-MN",
+      "languageName": "Монгол",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 59,
+        "codePoints": 59,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 744,
+        "codePoints": 744,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "ne-NP",
+      "languageName": "नेपाली",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 59,
+        "codePoints": 59,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 809,
+        "codePoints": 809,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "no-NO",
+      "languageName": "Norsk bokmål",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 68,
+        "codePoints": 68,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 689,
+        "codePoints": 689,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "pa",
+      "languageName": "ਪੰਜਾਬੀ",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 55,
+        "codePoints": 55,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 727,
+        "codePoints": 727,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "fa",
+      "languageName": "فارسی",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 51,
+        "codePoints": 51,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 684,
+        "codePoints": 684,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "fa-AE",
+      "languageName": "فارسی (امارات متحدهٔ عربی)",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 51,
+        "codePoints": 51,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 684,
+        "codePoints": 684,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "fa-AF",
+      "languageName": "دری (افغانستان)",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 53,
+        "codePoints": 53,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 697,
+        "codePoints": 697,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "fa-IR",
+      "languageName": "فارسی (ایران)",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 51,
+        "codePoints": 51,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 684,
+        "codePoints": 684,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "pl-PL",
+      "languageName": "Polski",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 76,
+        "codePoints": 76,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 708,
+        "codePoints": 708,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "pt-PT",
+      "languageName": "Português (Portugal)",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 68,
+        "codePoints": 68,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 726,
+        "codePoints": 726,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "ky-KG",
+      "languageName": "Кыргызча",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 65,
+        "codePoints": 65,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 812,
+        "codePoints": 812,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "rm",
+      "languageName": "Rumantsch",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 69,
+        "codePoints": 69,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 741,
+        "codePoints": 741,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "ro",
+      "languageName": "Română",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 78,
+        "codePoints": 78,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 695,
+        "codePoints": 695,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "ru-RU",
+      "languageName": "Русский",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 58,
+        "codePoints": 58,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 754,
+        "codePoints": 754,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "sw",
+      "languageName": "Kiswahili",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 70,
+        "codePoints": 70,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 638,
+        "codePoints": 638,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "sv-SE",
+      "languageName": "Svenska",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 73,
+        "codePoints": 73,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 699,
+        "codePoints": 699,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "sr",
+      "languageName": "Српски",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 64,
+        "codePoints": 64,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 727,
+        "codePoints": 727,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "th",
+      "languageName": "ไทย",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 54,
+        "codePoints": 54,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 555,
+        "codePoints": 555,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "cs-CZ",
+      "languageName": "Čeština",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 71,
+        "codePoints": 71,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 698,
+        "codePoints": 698,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "tr-TR",
+      "languageName": "Türkçe",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 69,
+        "codePoints": 69,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 725,
+        "codePoints": 725,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "ta-IN",
+      "languageName": "தமிழ்",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 61,
+        "codePoints": 61,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 889,
+        "codePoints": 889,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "te-IN",
+      "languageName": "తెలుగు",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 62,
+        "codePoints": 62,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 773,
+        "codePoints": 773,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "uk",
+      "languageName": "Українська",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 54,
+        "codePoints": 54,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 732,
+        "codePoints": 732,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "ur",
+      "languageName": "اردو",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 54,
+        "codePoints": 54,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 741,
+        "codePoints": 741,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "vi",
+      "languageName": "Tiếng Việt",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 65,
+        "codePoints": 65,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 649,
+        "codePoints": 649,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "zu",
+      "languageName": "IsiZulu",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 74,
+        "codePoints": 74,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 778,
+        "codePoints": 778,
+        "limit": 4000
+      }
+    },
+    {
+      "languageCode": "ar",
+      "languageName": "العربية",
+      "appName": {
+        "utf16": 7,
+        "codePoints": 7,
+        "limit": 30
+      },
+      "shortDescription": {
+        "utf16": 72,
+        "codePoints": 72,
+        "limit": 80
+      },
+      "fullDescription": {
+        "utf16": 565,
+        "codePoints": 565,
+        "limit": 4000
+      }
+    }
+  ]
+}

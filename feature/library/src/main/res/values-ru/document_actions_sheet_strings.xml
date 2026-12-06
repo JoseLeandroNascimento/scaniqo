@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="document_sheet_tools">Инструменты PDF</string>
+    <string name="document_sheet_save">Сохранить и отправить</string>
+    <string name="document_sheet_organize">Организация</string>
+    <string name="document_sheet_copy_to_drive">Копировать на Google Диск</string>
+    <string name="document_sheet_export_pdf">Экспорт в PDF</string>
+    <string name="document_sheet_merge">Объединить файлы</string>
+    <string name="document_sheet_password">Установить пароль</string>
+    <string name="document_sheet_compress">Сжать PDF</string>
+    <string name="document_sheet_fill_sign">Заполнить и подписать</string>
+    <string name="document_sheet_jpeg">Сохранить страницы в JPEG</string>
+    <string name="document_sheet_edit_scan">Изменить скан</string>
+    <string name="document_sheet_rename">Переименовать</string>
+    <string name="document_sheet_print">Печать</string>
+    <string name="document_sheet_view">Просмотр</string>
+    <string name="document_sheet_delete">Удалить</string>
+    <string name="document_sheet_close">Закрыть действия с документом</string>
+    <string name="document_sheet_details">PDF · %1$s · %2$s</string>
+</resources>

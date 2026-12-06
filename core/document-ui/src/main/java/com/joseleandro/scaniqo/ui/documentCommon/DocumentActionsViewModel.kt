@@ -197,6 +197,14 @@ class DocumentActionsViewModel(
                     it.copy(busyDocumentId = null, message = DocumentMessage.EXPORT_ERROR)
                 }
             }
+            is DocumentActionEvent.CopyToDrive -> shareDocument(event.document, toGoogleDrive = true)
+            DocumentActionEvent.CopyToDriveFailed -> updateState {
+                it.copy(message = DocumentMessage.DRIVE_ERROR)
+            }
+            is DocumentActionEvent.Print -> printDocument(event.document)
+            DocumentActionEvent.PrintFailed -> updateState {
+                it.copy(message = DocumentMessage.PRINT_ERROR)
+            }
             is DocumentActionEvent.Share -> shareDocument(event.document)
             DocumentActionEvent.ShareFailed -> updateState {
                 it.copy(message = DocumentMessage.SHARE_ERROR)
@@ -460,18 +468,35 @@ class DocumentActionsViewModel(
         }
     }
 
-    private fun shareDocument(document: DocumentModel) {
+    private fun shareDocument(document: DocumentModel, toGoogleDrive: Boolean = false) {
         if (!canStartAction()) return
         updateState { it.copy(busyDocumentId = document.id, message = null) }
         viewModelScope.launch {
             try {
                 val currentDocument = checkNotNull(repository.findById(document.id))
                 val uri = repository.prepareShare(currentDocument)
-                effectChannel.send(DocumentActionEffect.SharePdf(uri, pdfFileName(currentDocument.name)))
+                effectChannel.send(DocumentActionEffect.SharePdf(uri, pdfFileName(currentDocument.name), toGoogleDrive))
             } catch (cancellation: CancellationException) {
                 throw cancellation
             } catch (_: Exception) {
-                updateState { it.copy(message = DocumentMessage.SHARE_ERROR) }
+                updateState { it.copy(message = if (toGoogleDrive) DocumentMessage.DRIVE_ERROR else DocumentMessage.SHARE_ERROR) }
+            } finally {
+                updateState { it.copy(busyDocumentId = null) }
+            }
+        }
+    }
+
+    private fun printDocument(document: DocumentModel) {
+        if (!canStartAction()) return
+        updateState { it.copy(busyDocumentId = document.id, message = null) }
+        viewModelScope.launch {
+            try {
+                val currentDocument = checkNotNull(repository.findById(document.id))
+                effectChannel.send(DocumentActionEffect.PrintPdf(currentDocument, pdfFileName(currentDocument.name)))
+            } catch (cancellation: CancellationException) {
+                throw cancellation
+            } catch (_: Exception) {
+                updateState { it.copy(message = DocumentMessage.PRINT_ERROR) }
             } finally {
                 updateState { it.copy(busyDocumentId = null) }
             }

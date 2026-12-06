@@ -26,12 +26,15 @@ fun rememberDocumentToastState(
         DocumentMessage.PREPARE_ERROR -> R.string.document_prepare_error
         DocumentMessage.EXPORT_ERROR -> R.string.document_export_error
         DocumentMessage.SHARE_ERROR -> R.string.document_share_error
+        DocumentMessage.DRIVE_ERROR -> R.string.document_drive_error
+        DocumentMessage.PRINT_ERROR -> R.string.document_print_error
         else -> null
     }
     val text = resource?.let { stringResource(it) }
     val type = when (message) {
         DocumentMessage.SCAN_ERROR, DocumentMessage.PREPARE_ERROR,
-        DocumentMessage.EXPORT_ERROR, DocumentMessage.SHARE_ERROR -> AppToastType.ERROR
+        DocumentMessage.EXPORT_ERROR, DocumentMessage.SHARE_ERROR,
+        DocumentMessage.DRIVE_ERROR, DocumentMessage.PRINT_ERROR -> AppToastType.ERROR
 
         else -> AppToastType.SUCCESS
     }

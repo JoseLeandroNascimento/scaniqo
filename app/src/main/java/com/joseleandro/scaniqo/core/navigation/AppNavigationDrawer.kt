@@ -118,7 +118,7 @@ internal fun AppNavigationDrawer(
                 onClick = { onNavigate(AppRoute.Tools) },
             )
             HorizontalDivider(
-                modifier = Modifier.padding(horizontal = 28.dp, vertical = 14.dp),
+                modifier = Modifier.padding(vertical = 14.dp),
                 color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .55f),
             )
             DrawerDestination(

@@ -111,6 +111,7 @@ fun SignaturesScreen(
                 text = { Text(stringResource(CoreResourcesR.string.runtime_new_signature)) },
             )
         },
+        containerColor = MaterialTheme.colorScheme.surface
     ) { padding ->
         if (state.isLoading) {
             SignaturesLoading(Modifier.fillMaxSize().padding(padding))

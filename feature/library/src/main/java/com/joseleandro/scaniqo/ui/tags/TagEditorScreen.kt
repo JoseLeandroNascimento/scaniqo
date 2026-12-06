@@ -130,6 +130,7 @@ internal fun TagEditorScreen(
                 },
             )
         },
+        containerColor = MaterialTheme.colorScheme.surface
     ) { padding ->
         Box(
             modifier = Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).imePadding(),

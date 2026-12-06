@@ -1,0 +1,217 @@
+﻿{
+    "count":  30,
+    "format":  "PNG RGB24",
+    "maxBytes":  480292,
+    "files":  [
+                  {
+                      "path":  "pt-BR/phone/01-library.png",
+                      "width":  1080,
+                      "height":  1920,
+                      "bytes":  277723,
+                      "sha256":  "4fbc7065c5f215d98486ecd3d0c9ea525c805beeabd6ec99becccc04f42d4354"
+                  },
+                  {
+                      "path":  "pt-BR/phone/02-filters.png",
+                      "width":  1080,
+                      "height":  1920,
+                      "bytes":  323444,
+                      "sha256":  "5c726c640f7581a9724e5c0978f343dac4be1d36b475535872cb7bed645d9474"
+                  },
+                  {
+                      "path":  "pt-BR/phone/03-fill.png",
+                      "width":  1080,
+                      "height":  1920,
+                      "bytes":  211520,
+                      "sha256":  "22da76de32803b6409ab2f6a127c59edbf5387cb6c106cdb7a6000099b25c566"
+                  },
+                  {
+                      "path":  "pt-BR/phone/04-signature.png",
+                      "width":  1080,
+                      "height":  1920,
+                      "bytes":  276824,
+                      "sha256":  "84d69899a1b00f8425f65bd667935a561c20719a2f6581c46a1a313238a1a1e7"
+                  },
+                  {
+                      "path":  "pt-BR/phone/05-tools.png",
+                      "width":  1080,
+                      "height":  1920,
+                      "bytes":  309526,
+                      "sha256":  "44a919e81442ef5caf3671fd10f88cd1acaefb5af900d970580ee76ddc846d98"
+                  },
+                  {
+                      "path":  "pt-BR/tablet/01-library.png",
+                      "width":  1920,
+                      "height":  1080,
+                      "bytes":  433791,
+                      "sha256":  "cd3a3046b25d4c0ac08a05f7c21f94969a987cc1df3c320b4af6cfad80d99f7a"
+                  },
+                  {
+                      "path":  "pt-BR/tablet/02-filters.png",
+                      "width":  1920,
+                      "height":  1080,
+                      "bytes":  379264,
+                      "sha256":  "35fefccef21292ffcac60a46099c39e4fa94491f43f68162cf7fcfef840536a0"
+                  },
+                  {
+                      "path":  "pt-BR/tablet/03-fill.png",
+                      "width":  1920,
+                      "height":  1080,
+                      "bytes":  339456,
+                      "sha256":  "6814203ab29fb7f591a93e44fa92a2ef6569865905e9b2168d0cd94f2f27762d"
+                  },
+                  {
+                      "path":  "pt-BR/tablet/04-signature.png",
+                      "width":  1920,
+                      "height":  1080,
+                      "bytes":  388502,
+                      "sha256":  "eb0de416d211383cea4d81e1a02c4e8330c0845bf29e90b42f0956bba08647bd"
+                  },
+                  {
+                      "path":  "pt-BR/tablet/05-tools.png",
+                      "width":  1920,
+                      "height":  1080,
+                      "bytes":  480292,
+                      "sha256":  "542b1b368099ca72b96108419b053faca3b5ba2e78512e059405d97a1569575a"
+                  },
+                  {
+                      "path":  "pt-BR/tablet-clean/01-library.png",
+                      "width":  1920,
+                      "height":  1080,
+                      "bytes":  219253,
+                      "sha256":  "3860ccfbd3473c171bdfde32eada4109d9e43725ee7e41f01884c7b3adf18bfc"
+                  },
+                  {
+                      "path":  "pt-BR/tablet-clean/02-filters.png",
+                      "width":  1920,
+                      "height":  1080,
+                      "bytes":  106103,
+                      "sha256":  "b0e95db5e0ee892d82cc67a3d5fd8b058bc212931efeebc9cee51e8fe0c7105c"
+                  },
+                  {
+                      "path":  "pt-BR/tablet-clean/03-fill.png",
+                      "width":  1920,
+                      "height":  1080,
+                      "bytes":  77527,
+                      "sha256":  "173565d140d92cf55802b4f521de4f5cf8e89d7975794e218874c8af2d741d7b"
+                  },
+                  {
+                      "path":  "pt-BR/tablet-clean/04-signature.png",
+                      "width":  1920,
+                      "height":  1080,
+                      "bytes":  110543,
+                      "sha256":  "2bf92de7435e45b40c01f25aa7c70b0f1713f543b93a508a83019297ea85dacc"
+                  },
+                  {
+                      "path":  "pt-BR/tablet-clean/05-tools.png",
+                      "width":  1920,
+                      "height":  1080,
+                      "bytes":  180214,
+                      "sha256":  "51741734f877465e01862478bb190857a88e81720210d5df327071f61dbe29bb"
+                  },
+                  {
+                      "path":  "en-US/phone/01-library.png",
+                      "width":  1080,
+                      "height":  1920,
+                      "bytes":  284662,
+                      "sha256":  "b3670d9ece9ac9054a37156727a9d7789194ba15036eae32c4e60ce6c66fb2a3"
+                  },
+                  {
+                      "path":  "en-US/phone/02-filters.png",
+                      "width":  1080,
+                      "height":  1920,
+                      "bytes":  312081,
+                      "sha256":  "dc875b806f4167b8bfb49d56abf6de6293bd2666560dfb6735324c4398878cd5"
+                  },
+                  {
+                      "path":  "en-US/phone/03-fill.png",
+                      "width":  1080,
+                      "height":  1920,
+                      "bytes":  195128,
+                      "sha256":  "9b4943b0a7b252caa7f9541ca16e77eb332319403af3aef094b7f86886678271"
+                  },
+                  {
+                      "path":  "en-US/phone/04-signature.png",
+                      "width":  1080,
+                      "height":  1920,
+                      "bytes":  268761,
+                      "sha256":  "49f9dfe9b4182875f0ef0444813636bf1200622fa5bc5793243f59147fe608eb"
+                  },
+                  {
+                      "path":  "en-US/phone/05-tools.png",
+                      "width":  1080,
+                      "height":  1920,
+                      "bytes":  296312,
+                      "sha256":  "a4aa90817842a142210ed46ed3a10853788594ca1215944d7a0967732c0947ec"
+                  },
+                  {
+                      "path":  "en-US/tablet/01-library.png",
+                      "width":  1920,
+                      "height":  1080,
+                      "bytes":  423168,
+                      "sha256":  "88f2b9e19ba6adc0ee54afa7346198f3548f2c29bb66c93d5a3d8d05833c35f2"
+                  },
+                  {
+                      "path":  "en-US/tablet/02-filters.png",
+                      "width":  1920,
+                      "height":  1080,
+                      "bytes":  373512,
+                      "sha256":  "1927068028d25e57e59686d825342d957aad83df57587a499648f7b26dd14140"
+                  },
+                  {
+                      "path":  "en-US/tablet/03-fill.png",
+                      "width":  1920,
+                      "height":  1080,
+                      "bytes":  328933,
+                      "sha256":  "6cd386f31540ab183851e19d2573381683401ec4b2c8436bb00da541d8c498cf"
+                  },
+                  {
+                      "path":  "en-US/tablet/04-signature.png",
+                      "width":  1920,
+                      "height":  1080,
+                      "bytes":  378640,
+                      "sha256":  "44e89197088f69de6b63a2b875329612b4fd639d4673067df7512e4f0861a1dd"
+                  },
+                  {
+                      "path":  "en-US/tablet/05-tools.png",
+                      "width":  1920,
+                      "height":  1080,
+                      "bytes":  465908,
+                      "sha256":  "5f9de05f017e3e39c1ac657e8b49b06c065623806b97a30bfce0502fc450c100"
+                  },
+                  {
+                      "path":  "en-US/tablet-clean/01-library.png",
+                      "width":  1920,
+                      "height":  1080,
+                      "bytes":  204039,
+                      "sha256":  "4939e509856812cae7f4c9b173fd38298d20b2d312ba1f19cf27436db29214e0"
+                  },
+                  {
+                      "path":  "en-US/tablet-clean/02-filters.png",
+                      "width":  1920,
+                      "height":  1080,
+                      "bytes":  99666,
+                      "sha256":  "1dafe5661f380b30238a736696a758935d1c7c4015351facba29c5d688cf2f51"
+                  },
+                  {
+                      "path":  "en-US/tablet-clean/03-fill.png",
+                      "width":  1920,
+                      "height":  1080,
+                      "bytes":  69980,
+                      "sha256":  "4d4e0b9b3a2c610cbf980780d3a3a0ba81253cec2f0cadd2fc9dad56c8a32bbf"
+                  },
+                  {
+                      "path":  "en-US/tablet-clean/04-signature.png",
+                      "width":  1920,
+                      "height":  1080,
+                      "bytes":  102169,
+                      "sha256":  "3f3a4485f65267e75004ecf0610abe7a292dd67144de028f929f5bafffa22fd3"
+                  },
+                  {
+                      "path":  "en-US/tablet-clean/05-tools.png",
+                      "width":  1920,
+                      "height":  1080,
+                      "bytes":  165471,
+                      "sha256":  "7194b99571eefed7bddc2d24142fc235c8a25fb132c42d139b3206578d1dd7eb"
+                  }
+              ]
+}

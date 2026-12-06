@@ -100,7 +100,7 @@ internal fun TrashScreen(
     var showHelp by rememberSaveable { mutableStateOf(false) }
     var showMenu by remember { mutableStateOf(false) }
     val canBatch = state.documents.isNotEmpty() && !state.isBusy && !state.isLoading &&
-        !state.loadError && !state.pendingClearAll && state.pendingDeletion == null
+            !state.loadError && !state.pendingClearAll && state.pendingDeletion == null
 
     Scaffold(
         snackbarHost = snackbarHost,
@@ -127,7 +127,10 @@ internal fun TrashScreen(
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.trash_clear_all)) },
                                 leadingIcon = {
-                                    Icon(painterResource(CoreResourcesR.drawable.ic_symbol_delete_forever), contentDescription = null)
+                                    Icon(
+                                        painterResource(CoreResourcesR.drawable.ic_symbol_delete_forever),
+                                        contentDescription = null
+                                    )
                                 },
                                 enabled = canBatch,
                                 onClick = { showMenu = false; onRequestClearAll() },
@@ -135,7 +138,10 @@ internal fun TrashScreen(
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.trash_restore_all)) },
                                 leadingIcon = {
-                                    Icon(painterResource(CoreResourcesR.drawable.ic_symbol_restore_from_trash), contentDescription = null)
+                                    Icon(
+                                        painterResource(CoreResourcesR.drawable.ic_symbol_restore_from_trash),
+                                        contentDescription = null
+                                    )
                                 },
                                 enabled = canBatch,
                                 onClick = { showMenu = false; onRestoreAll() },
@@ -143,7 +149,10 @@ internal fun TrashScreen(
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.trash_information)) },
                                 leadingIcon = {
-                                    Icon(painterResource(CoreResourcesR.drawable.ic_toast_info), contentDescription = null)
+                                    Icon(
+                                        painterResource(CoreResourcesR.drawable.ic_toast_info),
+                                        contentDescription = null
+                                    )
                                 },
                                 onClick = { showMenu = false; showHelp = true },
                             )
@@ -152,22 +161,31 @@ internal fun TrashScreen(
                 },
             )
         },
+        containerColor = MaterialTheme.colorScheme.surface
     ) { padding ->
         BoxWithConstraints(
-            modifier = Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding),
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding)
+                .consumeWindowInsets(padding),
             contentAlignment = Alignment.TopCenter,
         ) {
             val contentWidth = minOf(maxWidth, 1120.dp)
             val availableHeight = maxHeight
             when {
                 state.isLoading && state.documents.isEmpty() -> TrashCenteredStatus(
-                    modifier = Modifier.width(contentWidth).fillMaxHeight(),
+                    modifier = Modifier
+                        .width(contentWidth)
+                        .fillMaxHeight(),
                     minHeight = availableHeight,
                     title = stringResource(R.string.trash_loading),
                     visual = { ScaniqoLoadingIndicator() },
                 )
+
                 state.loadError && state.documents.isEmpty() -> TrashCenteredStatus(
-                    modifier = Modifier.width(contentWidth).fillMaxHeight(),
+                    modifier = Modifier
+                        .width(contentWidth)
+                        .fillMaxHeight(),
                     minHeight = availableHeight,
                     title = stringResource(R.string.trash_load_error),
                     visual = {
@@ -178,7 +196,9 @@ internal fun TrashScreen(
                             Icon(
                                 painterResource(CoreResourcesR.drawable.ic_toast_error),
                                 contentDescription = null,
-                                modifier = Modifier.padding(24.dp).size(40.dp),
+                                modifier = Modifier
+                                    .padding(24.dp)
+                                    .size(40.dp),
                                 tint = MaterialTheme.colorScheme.onErrorContainer,
                             )
                         }
@@ -189,6 +209,7 @@ internal fun TrashScreen(
                         }
                     },
                 )
+
                 state.documents.isEmpty() -> Column(
                     modifier = Modifier
                         .width(contentWidth)
@@ -204,9 +225,16 @@ internal fun TrashScreen(
                         illustration = EmptyStateIllustration.TRASH,
                     )
                 }
+
                 else -> LazyVerticalGrid(
-                    columns = GridCells.Adaptive(340.dp * LocalDensity.current.fontScale.coerceAtLeast(1f)),
-                    modifier = Modifier.width(contentWidth).fillMaxHeight(),
+                    columns = GridCells.Adaptive(
+                        340.dp * LocalDensity.current.fontScale.coerceAtLeast(
+                            1f
+                        )
+                    ),
+                    modifier = Modifier
+                        .width(contentWidth)
+                        .fillMaxHeight(),
                     contentPadding = PaddingValues(horizontal = 20.dp, vertical = 20.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -225,16 +253,22 @@ internal fun TrashScreen(
 
                         }
                     }
-                    if (state.isLoading || state.isRestoringAll) item(key = "progress", span = { GridItemSpan(maxLineSpan) }) {
+                    if (state.isLoading || state.isRestoringAll) item(
+                        key = "progress",
+                        span = { GridItemSpan(maxLineSpan) }) {
                         LinearProgressIndicator(Modifier.fillMaxWidth())
                     }
-                    if (state.loadError) item(key = "load_error", span = { GridItemSpan(maxLineSpan) }) {
+                    if (state.loadError) item(
+                        key = "load_error",
+                        span = { GridItemSpan(maxLineSpan) }) {
                         Surface(
                             shape = MaterialTheme.shapes.medium,
                             color = MaterialTheme.colorScheme.errorContainer,
                         ) {
                             Row(
-                                modifier = Modifier.fillMaxWidth().padding(12.dp),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(12.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                             ) {
@@ -255,7 +289,7 @@ internal fun TrashScreen(
                             document = document,
                             enabled = !state.isBusy,
                             restoring = state.busyDocumentId == document.id &&
-                                state.pendingDeletion == null,
+                                    state.pendingDeletion == null,
                             onRestore = { onRestore(document.id) },
                             onDelete = { onRequestDeletion(document.id) },
                             modifier = Modifier.animateItem(
@@ -447,7 +481,10 @@ private fun TrashDocumentCard(
         modifier = modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.large,
         color = if (dark) MaterialTheme.colorScheme.surfaceContainerLow else MaterialTheme.colorScheme.surface,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = if (dark) 0.4f else 1f)),
+        border = BorderStroke(
+            1.dp,
+            MaterialTheme.colorScheme.outlineVariant.copy(alpha = if (dark) 0.4f else 1f)
+        ),
     ) {
         Column(
             modifier = Modifier.padding(16.dp),
@@ -458,9 +495,14 @@ private fun TrashDocumentCard(
                 horizontalArrangement = Arrangement.spacedBy(14.dp),
             ) {
                 Surface(
-                    modifier = Modifier.width(64.dp).aspectRatio(595f / 842f),
+                    modifier = Modifier
+                        .width(64.dp)
+                        .aspectRatio(595f / 842f),
                     shape = MaterialTheme.shapes.small,
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)),
+                    border = BorderStroke(
+                        1.dp,
+                        MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)
+                    ),
                 ) {
                     DocumentThumbnail(document = document, modifier = Modifier.fillMaxSize())
                 }
@@ -528,14 +570,19 @@ private fun TrashRestoreButton(
     TextButton(
         onClick = onClick,
         enabled = enabled,
-        modifier = modifier.heightIn(min = 48.dp).semantics {
-            contentDescription = label
-        },
+        modifier = modifier
+            .heightIn(min = 48.dp)
+            .semantics {
+                contentDescription = label
+            },
     ) {
         if (restoring) {
             CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
         } else {
-            Icon(painterResource(CoreResourcesR.drawable.ic_symbol_restore_from_trash), contentDescription = null)
+            Icon(
+                painterResource(CoreResourcesR.drawable.ic_symbol_restore_from_trash),
+                contentDescription = null
+            )
         }
         Spacer(Modifier.width(8.dp))
         Text(if (restoring) stringResource(R.string.trash_restoring) else stringResource(R.string.trash_restore))
@@ -555,7 +602,7 @@ private fun TrashDeleteButton(
         modifier = modifier.semantics { contentDescription = label },
     ) {
         val color = if (enabled) MaterialTheme.colorScheme.error
-            else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+        else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
         Icon(
             painterResource(CoreResourcesR.drawable.ic_symbol_delete_forever),
             contentDescription = null,
@@ -568,8 +615,20 @@ private fun TrashDeleteButton(
 }
 
 @Preview(name = "Lixeira", widthDp = 390, heightDp = 780, locale = "pt-rBR")
-@Preview(name = "Lixeira escura", widthDp = 390, heightDp = 780, locale = "pt-rBR", uiMode = Configuration.UI_MODE_NIGHT_YES)
-@Preview(name = "Lixeira fonte ampliada", widthDp = 320, heightDp = 640, locale = "pt-rBR", fontScale = 1.5f)
+@Preview(
+    name = "Lixeira escura",
+    widthDp = 390,
+    heightDp = 780,
+    locale = "pt-rBR",
+    uiMode = Configuration.UI_MODE_NIGHT_YES
+)
+@Preview(
+    name = "Lixeira fonte ampliada",
+    widthDp = 320,
+    heightDp = 640,
+    locale = "pt-rBR",
+    fontScale = 1.5f
+)
 @Preview(name = "Lixeira árabe", widthDp = 390, heightDp = 780, locale = "ar")
 @Preview(name = "Lixeira tablet", widthDp = 1280, heightDp = 800, locale = "pt-rBR")
 @Composable
@@ -604,8 +663,20 @@ private fun TrashPreview() {
 }
 
 @Preview(name = "Lixeira vazia", widthDp = 390, heightDp = 780, locale = "pt-rBR")
-@Preview(name = "Lixeira vazia escura", widthDp = 390, heightDp = 780, locale = "pt-rBR", uiMode = Configuration.UI_MODE_NIGHT_YES)
-@Preview(name = "Lixeira vazia com fonte ampliada", widthDp = 320, heightDp = 640, locale = "pt-rBR", fontScale = 1.5f)
+@Preview(
+    name = "Lixeira vazia escura",
+    widthDp = 390,
+    heightDp = 780,
+    locale = "pt-rBR",
+    uiMode = Configuration.UI_MODE_NIGHT_YES
+)
+@Preview(
+    name = "Lixeira vazia com fonte ampliada",
+    widthDp = 320,
+    heightDp = 640,
+    locale = "pt-rBR",
+    fontScale = 1.5f
+)
 @Preview(name = "Lixeira vazia em árabe", widthDp = 390, heightDp = 780, locale = "ar")
 @Preview(name = "Lixeira vazia tablet", widthDp = 1280, heightDp = 800, locale = "pt-rBR")
 @Composable

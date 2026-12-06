@@ -109,6 +109,8 @@ fun PdfUtilityRoute(
     onImport: () -> Unit,
     importBusy: Boolean = false,
     importedDocumentId: Long? = null,
+    initialDocumentId: Long? = null,
+    initialImageFormat: PdfImageFormat? = null,
     onImportedSelected: () -> Unit = {},
     actionsViewModel: DocumentActionsViewModel,
     viewModel: PdfUtilityViewModel = koinViewModel(key = tool.name),
@@ -134,7 +136,7 @@ fun PdfUtilityRoute(
     }
     var receiptPage by rememberSaveable(tool, operationId) { mutableStateOf("1") }
     var images by rememberSaveable(tool, operationId) { mutableStateOf(emptyList<String>()) }
-    var imageFormat by rememberSaveable(tool, operationId) { mutableStateOf(defaults.imageFormat) }
+    var imageFormat by rememberSaveable(tool, operationId) { mutableStateOf(initialImageFormat ?: defaults.imageFormat) }
     var compression by rememberSaveable(tool, operationId) { mutableStateOf(defaults.compressionLevel) }
     var pendingZipSourceId by rememberSaveable(tool, operationId) { mutableStateOf<Long?>(null) }
     var pendingZipPages by rememberSaveable(tool, operationId) { mutableStateOf("") }
@@ -194,6 +196,15 @@ fun PdfUtilityRoute(
         }
         stage = 1
         pickingDocument = false
+    }
+    var initialDocumentSelected by rememberSaveable(operationId) { mutableStateOf(false) }
+    LaunchedEffect(initialDocumentId, state.documents, initialDocumentSelected) {
+        if (!initialDocumentSelected) {
+            state.documents.firstOrNull { it.id == initialDocumentId }?.let {
+                selectDocument(it)
+                initialDocumentSelected = true
+            }
+        }
     }
     LaunchedEffect(importedDocumentId, state.documents) {
         val document = state.documents.firstOrNull { it.id == importedDocumentId }

@@ -24,6 +24,10 @@ sealed interface DocumentActionEvent {
     data class Download(val document: DocumentModel) : DocumentActionEvent
     data class ExportDestinationSelected(val uri: String?) : DocumentActionEvent
     data object ExportFailed : DocumentActionEvent
+    data class CopyToDrive(val document: DocumentModel) : DocumentActionEvent
+    data object CopyToDriveFailed : DocumentActionEvent
+    data class Print(val document: DocumentModel) : DocumentActionEvent
+    data object PrintFailed : DocumentActionEvent
     data class Share(val document: DocumentModel) : DocumentActionEvent
     data object ShareFailed : DocumentActionEvent
     data object DismissMessage : DocumentActionEvent
