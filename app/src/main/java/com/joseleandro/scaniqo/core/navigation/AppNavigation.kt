@@ -37,8 +37,6 @@ import com.joseleandro.scaniqo.ui.documents.model.PdfImportDestination
 import com.joseleandro.scaniqo.ui.ads.ToolsBannerAd
 import com.joseleandro.scaniqo.ui.ads.EditorBannerAd
 import com.joseleandro.scaniqo.ui.toolsHub.ToolsHubScreen
-import com.joseleandro.scaniqo.ui.pdfTools.PdfUtilityRoute
-import com.joseleandro.scaniqo.ui.documentCertificates.DocumentCertificatesRoute
 import com.joseleandro.scaniqo.ui.documentCommon.components.DocumentActionOverlays
 import com.joseleandro.scaniqo.ui.documentCommon.feedback.rememberDocumentToastState
 import com.joseleandro.scaniqo.ui.documentCommon.event.DocumentActionEvent
@@ -234,7 +232,7 @@ internal fun AppNavigation(
             actionsViewModel = actionsViewModel,
             defaultTagId = documentsState.selectedTagId,
             vault = vault,
-            showDialogs = libraryActionsVisible || currentRoute is AppRoute.PdfUtilityTool,
+            showDialogs = libraryActionsVisible || currentRoute.pdfUtility != null,
             onPasswordSettings = { viewModel.navigateTo(AppRoute.PasswordSettings) },
             onToolImported = { id, destination ->
                 documentsViewModel.onEvent(DocumentsEvent.DocumentCreated(id, null))
@@ -248,8 +246,8 @@ internal fun AppNavigation(
                         }
                         utilityImportedTool = utility
                         utilityImportedDocumentId = id
-                        if (viewModel.backStack.lastOrNull() != AppRoute.PdfUtilityTool(utility)) {
-                            viewModel.navigateTo(AppRoute.PdfUtilityTool(utility))
+                        if (viewModel.backStack.lastOrNull().pdfUtility != utility) {
+                            viewModel.navigateTo(utility.toAppRoute())
                         }
                     }
 
@@ -426,18 +424,11 @@ internal fun AppNavigation(
                                                 document.id
 
                                             DocumentFileAction.COMPRESS_PDF -> viewModel.navigateTo(
-                                                AppRoute.PdfUtilityTool(
-                                                    PdfUtility.COMPRESS_PDF,
-                                                    document.id
-                                                ),
+                                                AppRoute.CompressPdf(document.id),
                                             )
 
                                             DocumentFileAction.SAVE_AS_JPEG -> viewModel.navigateTo(
-                                                AppRoute.PdfUtilityTool(
-                                                    PdfUtility.PDF_TO_IMAGES,
-                                                    document.id,
-                                                    PdfImageFormat.JPEG
-                                                ),
+                                                AppRoute.PdfToImages(document.id, PdfImageFormat.JPEG),
                                             )
                                         }
                                     }
@@ -475,7 +466,7 @@ internal fun AppNavigation(
                                 onImportForSign = { importForTool(PdfImportDestination.SIGN) },
                                 onUtility = {
                                     if (canStartDocumentAction) viewModel.navigateTo(
-                                        AppRoute.PdfUtilityTool(it)
+                                        it.toAppRoute()
                                     )
                                 },
                                 onEdit = { id, tool ->
@@ -509,46 +500,19 @@ internal fun AppNavigation(
                                 },
                             )
                         }
-                        entry<AppRoute.PdfUtilityTool> { route ->
-                            PdfUtilityRoute(
-                                tool = route.tool,
-                                onBack = viewModel::goBack,
-                                onImport = {
-                                    when (route.tool) {
-                                        PdfUtility.EXTRACT_PAGES -> importForTool(
-                                            PdfImportDestination.EXTRACT_PAGES
-                                        )
-
-                                        PdfUtility.PDF_TO_IMAGES -> importForTool(
-                                            PdfImportDestination.PDF_TO_IMAGES
-                                        )
-
-                                        PdfUtility.COMPRESS_PDF -> importForTool(
-                                            PdfImportDestination.COMPRESS_PDF
-                                        )
-
-                                        else -> importPdf()
-                                    }
-                                },
-                                importBusy = importState.isActive,
-                                actionsViewModel = actionsViewModel,
-                                importedDocumentId = utilityImportedDocumentId.takeIf { utilityImportedTool == route.tool },
-                                initialDocumentId = route.documentId,
-                                initialImageFormat = route.imageFormat,
-                                onImportedSelected = {
-                                    utilityImportedDocumentId = null
-                                    utilityImportedTool = null
-                                },
-                                onOpenDocument = { id ->
-                                    viewModel.navigateTo(
-                                        AppRoute.DocumentReader(
-                                            id
-                                        )
-                                    )
-                                },
-                            )
-                        }
-                        entry<AppRoute.DocumentCertificates> { DocumentCertificatesRoute(onBack = viewModel::goBack) }
+                        pdfToolEntries(
+                            onBack = viewModel::goBack,
+                            onOpenDocument = { id -> viewModel.navigateTo(AppRoute.DocumentReader(id)) },
+                            onImportForTool = importForTool,
+                            importBusy = importState.isActive,
+                            importedDocumentId = utilityImportedDocumentId,
+                            importedTool = utilityImportedTool,
+                            onImportedSelected = {
+                                utilityImportedDocumentId = null
+                                utilityImportedTool = null
+                            },
+                            actionsViewModel = actionsViewModel,
+                        )
                         entry<AppRoute.DocumentSearch> {
                             DocumentSearchRoute(
                                 onBack = viewModel::goBack,

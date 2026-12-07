@@ -1,45 +1,26 @@
 package com.joseleandro.scaniqo.data.pdf
 
-import com.joseleandro.scaniqo.core.resources.R as CoreResourcesR
-
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Color
-import android.graphics.Paint
-import android.graphics.RectF
-import android.graphics.pdf.PdfDocument
 import android.graphics.pdf.PdfRenderer
 import android.net.Uri
 import android.os.ParcelFileDescriptor
-import androidx.appcompat.app.AppCompatDelegate
-import com.google.android.gms.tasks.Task
-import com.google.mlkit.vision.common.InputImage
-import com.google.mlkit.vision.text.TextRecognition
-import com.google.mlkit.vision.text.latin.TextRecognizerOptions
-import com.joseleandro.scaniqo.core.image.DocumentImageDecoder
-import com.joseleandro.scaniqo.core.localization.appLocale
-import com.joseleandro.scaniqo.core.localization.withLocale
 import com.joseleandro.scaniqo.domain.model.DocumentModel
 import com.joseleandro.scaniqo.domain.model.PdfCompressionLevel
 import com.joseleandro.scaniqo.domain.model.PdfCompressionResult
 import com.joseleandro.scaniqo.domain.model.PdfImageFormat
-import com.joseleandro.scaniqo.domain.model.ReceiptDraft
 import com.joseleandro.scaniqo.domain.model.ScannedDocument
 import com.joseleandro.scaniqo.domain.repository.PdfUtilityRepository
 import com.tom_roush.pdfbox.io.MemoryUsageSetting
 import com.tom_roush.pdfbox.pdmodel.PDDocument
 import com.tom_roush.pdfbox.pdmodel.encryption.InvalidPasswordException
-import com.tom_roush.pdfbox.text.PDFTextStripper
 import java.io.File
 import java.io.IOException
 import java.io.InputStream
 import java.util.UUID
-import java.util.concurrent.Executor
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
-import kotlin.coroutines.resume
-import kotlin.coroutines.resumeWithException
-import kotlin.coroutines.suspendCoroutine
 import kotlin.math.roundToInt
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -159,84 +140,6 @@ class AndroidPdfUtilityRepository(
         }
     }
 
-    override suspend fun imagesToPdf(imageUris: List<String>, idCard: Boolean): ScannedDocument =
-        createDocument { target ->
-            require(if (idCard) imageUris.size == 2 else imageUris.size in 1..20) {
-                if (idCard) "Selecione a frente e o verso." else "Selecione entre 1 e 20 imagens."
-            }
-            val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
-            val output = PdfDocument()
-            try {
-                if (idCard) {
-                    val page = output.startPage(PdfDocument.PageInfo.Builder(595, 842, 1).create())
-                    try {
-                        page.canvas.drawColor(Color.WHITE)
-                        imageUris.forEachIndexed { index, uri ->
-                            currentCoroutineContext().ensureActive()
-                            val bitmap = decodeImage(uri)
-                            try {
-                                // Cada face cabe em 85,6 × 54 mm, sem distorção ou recorte.
-                                val box = RectF(176.2f, 195f + index * 210f, 418.8f, 348.1f + index * 210f)
-                                page.canvas.drawBitmap(bitmap, null, fit(bitmap.width, bitmap.height, box), paint)
-                            } finally { bitmap.recycle() }
-                        }
-                    } finally { output.finishPage(page) }
-                } else imageUris.forEachIndexed { index, uri ->
-                    currentCoroutineContext().ensureActive()
-                    val bitmap = decodeImage(uri)
-                    try {
-                        val page = output.startPage(PdfDocument.PageInfo.Builder(595, 842, index + 1).create())
-                        try {
-                            page.canvas.drawColor(Color.WHITE)
-                            page.canvas.drawBitmap(bitmap, null, fit(bitmap.width, bitmap.height, RectF(24f, 24f, 571f, 818f)), paint)
-                        } finally { output.finishPage(page) }
-                    } finally { bitmap.recycle() }
-                }
-                target.outputStream().use(output::writeTo)
-            } finally { output.close() }
-            if (idCard) 1 else imageUris.size
-        }
-
-    override suspend fun readReceipt(document: DocumentModel, page: Int, password: String?): ReceiptDraft =
-        withContext(ioDispatcher) {
-            val embedded = withSource(document, password) { source ->
-                validatePages(listOf(page), source.numberOfPages)
-                PDFTextStripper().apply { startPage = page + 1; endPage = page + 1; sortByPosition = true }.getText(source)
-            }
-            currentCoroutineContext().ensureActive()
-            val text = if (embedded.any(Char::isLetterOrDigit)) embedded else withRenderable(document, password) { file ->
-                openRenderer(file).use { renderer ->
-                    val bitmap = render(renderer, page, 2000)
-                    val recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
-                    try {
-                        // O SDK continua usando o bitmap até concluir a Task.
-                        withContext(NonCancellable) {
-                            recognizer.process(InputImage.fromBitmap(bitmap, 0)).awaitCompletion().text
-                        }
-                    } finally { recognizer.close(); bitmap.recycle() }
-                }
-            }
-            currentCoroutineContext().ensureActive()
-            require(text.isNotBlank()) { "Nenhum texto foi reconhecido. Tente uma digitalização mais nítida." }
-            ReceiptTextParser.parse(text.take(100_000))
-        }
-
-    override suspend fun exportReceipt(receipt: ReceiptDraft, targetUri: String) = withContext(ioDispatcher) {
-        require(Uri.parse(targetUri).scheme == "content") { "Selecione um destino válido." }
-        val locale = AppCompatDelegate.getApplicationLocales()[0] ?: app.appLocale()
-        val localized = app.withLocale(locale)
-        val headers = ReceiptCsv.Headers(
-            merchant = localized.getString(CoreResourcesR.string.utility_receipt_merchant),
-            date = localized.getString(CoreResourcesR.string.utility_receipt_date),
-            total = localized.getString(CoreResourcesR.string.utility_receipt_total),
-            item = localized.getString(CoreResourcesR.string.utility_receipt_items),
-        )
-        val separator = ReceiptCsv.separatorFor(locale)
-        stageExport(targetUri, ".csv") { staged ->
-            staged.bufferedWriter(Charsets.UTF_8).use { it.write(ReceiptCsv.encode(receipt, headers, separator)) }
-        }
-    }
-
     /** O destino escolhido só recebe bytes depois que a conversão completa está pronta. */
     private suspend fun stageExport(targetUri: String, suffix: String, write: suspend (File) -> Unit) {
         val staged = File.createTempFile("utility-export-", suffix, app.cacheDir)
@@ -350,16 +253,6 @@ class AndroidPdfUtilityRepository(
             } catch (error: Throwable) { bitmap.recycle(); throw error }
         }
 
-    private fun decodeImage(uri: String): Bitmap = DocumentImageDecoder.decode(2000) { openInput(uri) }
-
-    private fun fit(width: Int, height: Int, box: RectF): RectF {
-        val scale = minOf(box.width() / width, box.height() / height)
-        val resultWidth = width * scale
-        val resultHeight = height * scale
-        return RectF(box.centerX() - resultWidth / 2, box.centerY() - resultHeight / 2,
-            box.centerX() + resultWidth / 2, box.centerY() + resultHeight / 2)
-    }
-
     private fun validatePages(pages: List<Int>, count: Int) {
         require(pages.isNotEmpty() && pages.size <= 100 && pages.distinct().size == pages.size &&
             pages.all { it in 0 until count }) { "A seleção de páginas não é válida." }
@@ -367,13 +260,6 @@ class AndroidPdfUtilityRepository(
 
     private fun openInput(uri: String): InputStream =
         resolver.openInputStream(Uri.parse(uri)) ?: throw IOException("O arquivo não está disponível.")
-
-    private suspend fun <T> Task<T>.awaitCompletion(): T = suspendCoroutine { continuation ->
-        addOnCompleteListener(Executor { it.run() }) { task ->
-            if (task.isSuccessful) continuation.resume(task.result)
-            else continuation.resumeWithException(task.exception ?: IOException("Não foi possível reconhecer o texto."))
-        }
-    }
 
     private companion object {
         const val MAX_BYTES = 50L * 1024 * 1024

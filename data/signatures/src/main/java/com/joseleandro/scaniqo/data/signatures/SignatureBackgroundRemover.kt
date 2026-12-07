@@ -1,7 +1,6 @@
 package com.joseleandro.scaniqo.data.signatures
 
 import kotlin.math.abs
-import kotlin.math.ceil
 import kotlin.math.roundToInt
 
 /**
@@ -30,8 +29,48 @@ internal object SignatureBackgroundRemover {
         if (transparentPixels > pixels.size / 20 && !containsOpaquePaper(pixels, width, height)) {
             return trim(pixels, width, height, checkCancelled)
         }
-        val noiseFloor = estimateNoiseFloor(pixels, width, height, checkCancelled)
-        val background = Background(pixels, width, height, checkCancelled)
+        val noiseFloor = SignaturePaperBackground.estimateNoiseFloor(pixels, width, height, checkCancelled)
+        val candidates = findStrokeCandidates(pixels, width, height, noiseFloor, checkCancelled)
+        val paperColors = candidates.paperColors
+        val mask = candidates.mask
+        // Paper gaps between nearby strokes can look like light ink at a shadow boundary.
+        // Choose the polarity only after rejecting broad, soft and incoherent components.
+        val thickness = ByteArray(mask.size)
+        val queue = IntArray(mask.size)
+        val darkEvidence = selectCoherentStrokes(
+            pixels, paperColors, mask, thickness, queue, width, height, noiseFloor,
+            candidate = 1, accepted = ACCEPTED, checkCancelled,
+        )
+        val lightEvidence = selectCoherentStrokes(
+            pixels, paperColors, mask, thickness, queue, width, height, noiseFloor,
+            candidate = 6, accepted = LIGHT_ACCEPTED, checkCancelled,
+        )
+        require(maxOf(darkEvidence, lightEvidence) > minOf(darkEvidence, lightEvidence) * 1.25) {
+            QUALITY_ERROR
+        }
+        val accepted = if (darkEvidence >= lightEvidence) ACCEPTED else LIGHT_ACCEPTED
+        for (index in mask.indices) {
+            if (index % width == 0) checkCancelled()
+            mask[index] = if (mask[index] == accepted) ACCEPTED else 0
+        }
+        applyStrokeMatting(pixels, width, height, candidates, noiseFloor, checkCancelled)
+        return trim(pixels, width, height, checkCancelled)
+    }
+
+    private data class StrokeCandidates(
+        val strength: ByteArray,
+        val paperColors: IntArray,
+        val mask: ByteArray,
+    )
+
+    private fun findStrokeCandidates(
+        pixels: IntArray,
+        width: Int,
+        height: Int,
+        noiseFloor: Int,
+        checkCancelled: () -> Unit,
+    ): StrokeCandidates {
+        val background = SignaturePaperBackground(pixels, width, height, checkCancelled)
         val strength = ByteArray(pixels.size)
         val paperColors = IntArray(pixels.size)
         val mask = ByteArray(pixels.size)
@@ -106,26 +145,18 @@ internal object SignatureBackgroundRemover {
                 mask[index] = if (darkInk) 1 else 6
             }
         }
-        // Paper gaps between nearby strokes can look like light ink at a shadow boundary.
-        // Choose the polarity only after rejecting broad, soft and incoherent components.
-        val thickness = ByteArray(mask.size)
-        val queue = IntArray(mask.size)
-        val darkEvidence = selectCoherentStrokes(
-            pixels, paperColors, mask, thickness, queue, width, height, noiseFloor,
-            candidate = 1, accepted = ACCEPTED, checkCancelled,
-        )
-        val lightEvidence = selectCoherentStrokes(
-            pixels, paperColors, mask, thickness, queue, width, height, noiseFloor,
-            candidate = 6, accepted = LIGHT_ACCEPTED, checkCancelled,
-        )
-        require(maxOf(darkEvidence, lightEvidence) > minOf(darkEvidence, lightEvidence) * 1.25) {
-            QUALITY_ERROR
-        }
-        val accepted = if (darkEvidence >= lightEvidence) ACCEPTED else LIGHT_ACCEPTED
-        for (index in mask.indices) {
-            if (index % width == 0) checkCancelled()
-            mask[index] = if (mask[index] == accepted) ACCEPTED else 0
-        }
+        return StrokeCandidates(strength, paperColors, mask)
+    }
+
+    private fun applyStrokeMatting(
+        pixels: IntArray,
+        width: Int,
+        height: Int,
+        candidates: StrokeCandidates,
+        noiseFloor: Int,
+        checkCancelled: () -> Unit,
+    ) {
+        val (strength, paperColors, mask) = candidates
         for (y in 0 until height) {
             checkCancelled()
             for (x in 0 until width) {
@@ -173,41 +204,6 @@ internal object SignatureBackgroundRemover {
                     unmatted(blue(color), blue(localPaper))
             }
         }
-        return trim(pixels, width, height, checkCancelled)
-    }
-
-    /** Robust high-frequency noise estimate; smooth gradients and sparse pen edges do not raise it. */
-    private fun estimateNoiseFloor(
-        pixels: IntArray, width: Int, height: Int, checkCancelled: () -> Unit,
-    ): Int {
-        val histogram = IntArray(256)
-        var count = 0
-        val step = maxOf(2, kotlin.math.sqrt(pixels.size / 30_000.0).toInt())
-        for (y in 1 until height - 1 step step) {
-            checkCancelled()
-            for (x in 1 until width - 1 step step) {
-                val index = y * width + x
-                if (pixels[index] ushr 24 < 250) continue
-                var deviation = 0
-                for (shift in intArrayOf(16, 8, 0)) {
-                    val average = (
-                        ((pixels[index - 1] ushr shift) and 255) +
-                            ((pixels[index + 1] ushr shift) and 255) +
-                            ((pixels[index - width] ushr shift) and 255) +
-                            ((pixels[index + width] ushr shift) and 255)
-                        ) / 4
-                    deviation = maxOf(deviation, abs(((pixels[index] ushr shift) and 255) - average))
-                }
-                histogram[deviation]++
-                count++
-            }
-        }
-        var accumulated = 0
-        for (noise in histogram.indices) {
-            accumulated += histogram[noise]
-            if (accumulated > count / 2) return maxOf(NOISE_FLOOR, noise * 3)
-        }
-        return NOISE_FLOOR
     }
 
     private fun selectCoherentStrokes(
@@ -465,145 +461,6 @@ internal object SignatureBackgroundRemover {
         return Result(output, outputWidth, outputHeight, left - PADDING, top - PADDING)
     }
 
-    private class Background(
-        private val pixels: IntArray,
-        private val width: Int,
-        private val height: Int,
-        checkCancelled: () -> Unit,
-    ) {
-        private val spacing = (minOf(width, height) / 5).coerceIn(24, 64)
-        private val columns = maxOf(2, ceil((width - 1).toFloat() / spacing).toInt() + 1)
-        private val rows = maxOf(2, ceil((height - 1).toFloat() / spacing).toInt() + 1)
-        private val grid = Array(columns * rows) { FloatArray(3) }
-
-        init {
-            for (gy in 0 until rows) {
-                checkCancelled()
-                val y = (gy.toFloat() * (height - 1) / (rows - 1)).roundToInt()
-                for (gx in 0 until columns) {
-                    val x = (gx.toFloat() * (width - 1) / (columns - 1)).roundToInt()
-                    grid[gy * columns + gx] = estimate(x, y)
-                }
-            }
-        }
-
-        fun at(x: Int, y: Int, output: FloatArray) {
-            val gx = x.toFloat() * (columns - 1) / maxOf(1, width - 1)
-            val gy = y.toFloat() * (rows - 1) / maxOf(1, height - 1)
-            val ix = gx.toInt().coerceIn(0, columns - 2)
-            val iy = gy.toInt().coerceIn(0, rows - 2)
-            val tx = gx - ix
-            val ty = gy - iy
-            for (channel in 0..2) {
-                val upper = grid[iy * columns + ix][channel] * (1 - tx) +
-                    grid[iy * columns + ix + 1][channel] * tx
-                val lower = grid[(iy + 1) * columns + ix][channel] * (1 - tx) +
-                    grid[(iy + 1) * columns + ix + 1][channel] * tx
-                output[channel] = upper * (1 - ty) + lower * ty
-            }
-        }
-
-        private fun estimate(centerX: Int, centerY: Int): FloatArray {
-            val radius = spacing
-            val step = maxOf(1, radius / 16)
-            val redHistogram = IntArray(256)
-            val greenHistogram = IntArray(256)
-            val blueHistogram = IntArray(256)
-            var samples = 0
-            fun visit(action: (Int, Int, Int) -> Unit) {
-                for (y in maxOf(0, centerY - radius)..minOf(height - 1, centerY + radius) step step) {
-                    for (x in maxOf(0, centerX - radius)..minOf(width - 1, centerX + radius) step step) {
-                        val color = pixels[y * width + x]
-                        if (color ushr 24 >= 250) action(x, y, color)
-                    }
-                }
-            }
-            visit { _, _, color ->
-                redHistogram[red(color)]++
-                greenHistogram[green(color)]++
-                blueHistogram[blue(color)]++
-                samples++
-            }
-            fun median(histogram: IntArray): Float {
-                var count = 0
-                for (i in histogram.indices) {
-                    count += histogram[i]
-                    if (count > samples / 2) return i.toFloat()
-                }
-                return 255f
-            }
-            val median = floatArrayOf(
-                median(redHistogram), median(greenHistogram), median(blueHistogram),
-            )
-            var plane = Array(3) { channel -> floatArrayOf(median[channel], 0f, 0f) }
-            repeat(2) { pass ->
-                val fit = ColourPlaneFit()
-                visit { x, y, color ->
-                    val dx = (x - centerX).toFloat() / radius
-                    val dy = (y - centerY).toFloat() / radius
-                    var deviation = 0f
-                    for (channel in 0..2) {
-                        val observed = (color ushr (16 - channel * 8)) and 255
-                        deviation = maxOf(deviation, abs(observed - (
-                            plane[channel][0] + dx * plane[channel][1] + dy * plane[channel][2]
-                        )))
-                    }
-                    if (deviation <= if (pass == 0) 32f else 7f) {
-                        fit.add(dx, dy, color)
-                    }
-                }
-                if (fit.count >= 6) plane = fit.solve(plane)
-            }
-            return FloatArray(3) { plane[it][0].coerceIn(0f, 255f) }
-        }
-    }
-
-    private class ColourPlaneFit {
-        var count = 0
-        private var sx = 0.0
-        private var sy = 0.0
-        private var sxx = 0.0
-        private var sxy = 0.0
-        private var syy = 0.0
-        private val sc = DoubleArray(3)
-        private val sxc = DoubleArray(3)
-        private val syc = DoubleArray(3)
-
-        fun add(x: Float, y: Float, color: Int) {
-            count++
-            sx += x
-            sy += y
-            sxx += x.toDouble() * x
-            sxy += x.toDouble() * y
-            syy += y.toDouble() * y
-            for (channel in 0..2) {
-                val observed = (color ushr (16 - channel * 8)) and 255
-                sc[channel] += observed
-                sxc[channel] += x.toDouble() * observed
-                syc[channel] += y.toDouble() * observed
-            }
-        }
-
-        fun solve(fallback: Array<FloatArray>): Array<FloatArray> {
-            val vx = sxx - sx * sx / count
-            val vy = syy - sy * sy / count
-            val cov = sxy - sx * sy / count
-            val determinant = vx * vy - cov * cov
-            if (abs(determinant) < 0.00001) return fallback
-            return Array(3) { channel ->
-                val cx = sxc[channel] - sx * sc[channel] / count
-                val cy = syc[channel] - sy * sc[channel] / count
-                val bx = (cx * vy - cy * cov) / determinant
-                val by = (cy * vx - cx * cov) / determinant
-                floatArrayOf(
-                    ((sc[channel] - bx * sx - by * sy) / count).toFloat(),
-                    bx.toFloat(),
-                    by.toFloat(),
-                )
-            }
-        }
-    }
-
     private fun red(color: Int) = (color ushr 16) and 255
     private fun green(color: Int) = (color ushr 8) and 255
     private fun blue(color: Int) = color and 255
@@ -614,6 +471,5 @@ internal object SignatureBackgroundRemover {
     private const val LIGHT_ACCEPTED: Byte = 7
     private const val QUALITY_ERROR =
         "Não foi possível separar a assinatura do papel. Recorte mais perto, melhore a iluminação ou refaça a foto com foco."
-    private const val NOISE_FLOOR = 5
     private const val PADDING = 4
 }

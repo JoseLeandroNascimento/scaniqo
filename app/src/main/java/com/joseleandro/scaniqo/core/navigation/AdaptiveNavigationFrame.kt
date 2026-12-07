@@ -155,7 +155,9 @@ private fun AppNavigationRail(
             routes.forEach { (route, labelRes, iconRes) ->
                 val label = stringResource(labelRes)
                 NavigationRailItem(
-                    selected = currentRoute == route || (route == AppRoute.Settings && settingsSelected),
+                    selected = currentRoute == route ||
+                        (route == AppRoute.Tools && currentRoute.pdfUtility != null) ||
+                        (route == AppRoute.Settings && settingsSelected),
                     onClick = { onNavigate(route) },
                     enabled = enabled,
                     icon = {

@@ -114,7 +114,7 @@ internal fun AppNavigationDrawer(
                 enabled = navigationEnabled,
                 label = stringResource(CoreResourcesR.string.tools_hub_title),
                 icon = CoreResourcesR.drawable.ic_tag_tools,
-                selected = currentRoute == AppRoute.Tools,
+                selected = currentRoute == AppRoute.Tools || currentRoute.pdfUtility != null,
                 onClick = { onNavigate(AppRoute.Tools) },
             )
             HorizontalDivider(

@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -179,6 +180,7 @@ fun DocumentsScreen(
             BoxWithConstraints(Modifier
                 .widthIn(max = 1200.dp)
                 .fillMaxSize()) {
+                val viewportWidth = maxWidth
                 val usePreviewCards = maxWidth >= 600.dp && density.fontScale <= 1.5f
                 val horizontalPadding = if (maxWidth >= 600.dp) 24.dp else 16.dp
                 LazyVerticalGrid(
@@ -206,7 +208,8 @@ fun DocumentsScreen(
                             onMerge = onMergePdfs,
                             onSign = onSignDocument,
                             onAllTools = onAllTools,
-                            contentPadding = PaddingValues(0.dp),
+                            modifier = Modifier.requiredWidth(viewportWidth),
+                            contentPadding = PaddingValues(horizontal = horizontalPadding),
                         )
                     }
                     item(key = "filters", span = { GridItemSpan(maxLineSpan) }) {
@@ -220,7 +223,8 @@ fun DocumentsScreen(
                                 tags = uiState.tags,
                                 selectedTagId = uiState.selectedTagId,
                                 onSelect = { onEvent(DocumentsEvent.SelectTag(it)) },
-                                contentPadding = PaddingValues(0.dp),
+                                modifier = Modifier.requiredWidth(viewportWidth),
+                                contentPadding = PaddingValues(horizontal = horizontalPadding),
                             )
                             if (!uiState.isLoading && !uiState.loadError) {
                                 Text(

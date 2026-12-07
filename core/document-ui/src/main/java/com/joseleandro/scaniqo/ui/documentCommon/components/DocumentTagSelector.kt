@@ -49,6 +49,7 @@ fun DocumentTagSelector(
     background: Color = MaterialTheme.colorScheme.background,
     contentPadding: PaddingValues = PaddingValues(horizontal = 16.dp),
     listState: LazyListState = rememberLazyListState(),
+    showEdgeFade: Boolean = true,
 ) {
     val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr
     val filterChipShade = MaterialTheme.shapes.large;
@@ -60,6 +61,7 @@ fun DocumentTagSelector(
             .fillMaxWidth()
             .drawWithContent {
                 drawContent()
+                if (!showEdgeFade) return@drawWithContent
                 // O espaçamento fica no conteúdo para que a rolagem alcance a borda da tela.
                 val fadeWidth = 24.dp.toPx()
                 val fadeLeft =

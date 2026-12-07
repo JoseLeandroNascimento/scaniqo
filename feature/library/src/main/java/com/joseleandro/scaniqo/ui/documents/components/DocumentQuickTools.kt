@@ -29,16 +29,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.joseleandro.scaniqo.ui.theme.ScaniqoTheme
 import com.joseleandro.scaniqo.ui.theme.documentQuickToolColors
 @Composable
 internal fun DocumentQuickTools(
@@ -53,12 +51,11 @@ internal fun DocumentQuickTools(
     val listState = rememberLazyListState()
     val colors = documentQuickToolColors(dark = MaterialTheme.colorScheme.surface.luminance() < 0.5f)
     val layoutDirection = LocalLayoutDirection.current
-    val edgeColor = MaterialTheme.colorScheme.background
     BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
-        val compact = maxWidth >= 552.dp
         val minCardWidth = 208.dp * LocalDensity.current.fontScale.coerceIn(1f, 1.5f)
         val availableWidth = (maxWidth - contentPadding.calculateLeftPadding(layoutDirection) -
             contentPadding.calculateRightPadding(layoutDirection)).coerceAtLeast(0.dp)
+        val compact = availableWidth >= 552.dp
         val cardWidth = if (availableWidth >= ((minCardWidth * 4) + 36.dp)) {
             (availableWidth - 36.dp) / 4
         } else {
@@ -67,25 +64,7 @@ internal fun DocumentQuickTools(
         LazyRow(
             state = listState,
             flingBehavior = rememberSnapFlingBehavior(listState),
-            modifier = Modifier.fillMaxWidth().drawWithContent {
-                drawContent()
-                val fadeWidth = 24.dp.toPx().coerceAtMost(size.width / 2f)
-                val isRtl = layoutDirection == LayoutDirection.Rtl
-                val fadeLeft = if (isRtl) listState.canScrollForward else listState.canScrollBackward
-                val fadeRight = if (isRtl) listState.canScrollBackward else listState.canScrollForward
-                if (fadeLeft) drawRect(
-                    Brush.horizontalGradient(listOf(edgeColor, edgeColor.copy(alpha = 0f)), endX = fadeWidth),
-                    size = Size(fadeWidth, size.height),
-                )
-                if (fadeRight) drawRect(
-                    Brush.horizontalGradient(
-                        listOf(edgeColor.copy(alpha = 0f), edgeColor),
-                        startX = size.width - fadeWidth, endX = size.width,
-                    ),
-                    topLeft = Offset(size.width - fadeWidth, 0f),
-                    size = Size(fadeWidth, size.height),
-                )
-            },
+            modifier = Modifier.fillMaxWidth(),
             contentPadding = contentPadding,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
@@ -228,6 +207,20 @@ private fun QuickToolLabel(
             stringResource(description),
             style = MaterialTheme.typography.bodySmall,
             color = if (enabled) content else content.copy(alpha = 0.5f),
+        )
+    }
+}
+
+@Preview(name = "Ferramentas rápidas", widthDp = 390, locale = "pt-rBR")
+@Composable
+private fun DocumentQuickToolsPreview() {
+    ScaniqoTheme(dynamicColor = false) {
+        DocumentQuickTools(
+            enabled = true,
+            onImport = {},
+            onMerge = {},
+            onSign = {},
+            onAllTools = {},
         )
     }
 }

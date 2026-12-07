@@ -9,10 +9,9 @@ import com.joseleandro.scaniqo.core.navigation.NavigationViewModel
 import com.joseleandro.scaniqo.data.local.ScaniqoDatabase
 import com.joseleandro.scaniqo.domain.repository.BackupFingerprint
 import com.joseleandro.scaniqo.domain.repository.DocumentSearchRepository
-import com.joseleandro.scaniqo.ui.documentCertificates.DocumentCertificatesViewModel
 import com.joseleandro.scaniqo.ui.documentMerge.DocumentQuickMergeViewModel
 import com.joseleandro.scaniqo.ui.onboarding.OnboardingViewModel
-import com.joseleandro.scaniqo.ui.pdfTools.PdfUtilityViewModel
+import com.joseleandro.scaniqo.ui.pdfTools.common.PdfUtilityViewModel
 import com.joseleandro.scaniqo.ui.settings.SettingsViewModel
 import com.joseleandro.scaniqo.ui.signatures.SignaturesViewModel
 import com.joseleandro.scaniqo.ui.documentCommon.DocumentActionsViewModel
@@ -93,7 +92,6 @@ class AppModuleTest {
         resolve<SignaturesViewModel>("signatures")
         resolve<DocumentQuickMergeViewModel>("merge")
         resolve<PdfUtilityViewModel>("pdf-tools")
-        resolve<DocumentCertificatesViewModel>("certificates")
 
         val koin = requireNotNull(graph).koin
         assertNotNull(koin.get<BackupFingerprint>())

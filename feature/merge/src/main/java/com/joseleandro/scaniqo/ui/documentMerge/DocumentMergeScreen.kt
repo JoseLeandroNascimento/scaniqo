@@ -99,19 +99,36 @@ internal fun DocumentMergeScreen(
         snackbarHost = snackbarHost,
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.merge_selection_title), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                title = {
+                    Text(
+                        stringResource(R.string.merge_selection_title),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                },
                 navigationIcon = {
                     IconButton(onClick = back, enabled = canNavigateBack) {
-                        Icon(painterResource(CoreResourcesR.drawable.arrow_back_24px), stringResource(R.string.merge_screen_back))
+                        Icon(
+                            painterResource(CoreResourcesR.drawable.arrow_back_24px),
+                            stringResource(R.string.merge_screen_back)
+                        )
                     }
                 },
             )
         },
+        containerColor = MaterialTheme.colorScheme.surface
     ) { padding ->
         Column(
-            Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding).imePadding()
-                .wrapContentWidth(Alignment.CenterHorizontally).widthIn(max = 840.dp).fillMaxWidth()
-                .padding(horizontal = 20.dp).padding(bottom = 12.dp),
+            Modifier
+                .fillMaxSize()
+                .padding(padding)
+                .consumeWindowInsets(padding)
+                .imePadding()
+                .wrapContentWidth(Alignment.CenterHorizontally)
+                .widthIn(max = 840.dp)
+                .fillMaxWidth()
+                .padding(horizontal = 20.dp)
+                .padding(bottom = 12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             if (savedDocumentId == null && isLoading) LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -125,7 +142,10 @@ internal fun DocumentMergeScreen(
                     TextButton(onClick = onRetry) { Text(stringResource(CoreResourcesR.string.documents_retry)) }
                 }
             }
-            if (savedDocumentId == null && error != null) Text(error, color = MaterialTheme.colorScheme.error)
+            if (savedDocumentId == null && error != null) Text(
+                error,
+                color = MaterialTheme.colorScheme.error
+            )
             if (savedDocumentId == null && onUnlock != null) {
                 OutlinedButton(onClick = onUnlock, modifier = Modifier.fillMaxWidth()) {
                     Text(stringResource(CoreResourcesR.string.tools_unlock))
@@ -143,6 +163,7 @@ internal fun DocumentMergeScreen(
                         onOpen = { savedDocumentId?.let(onOpenDocument) },
                         onBack = onBack,
                     )
+
                     0 -> DocumentMergeSourceStep(
                         documents = documents,
                         selection = selection,
@@ -154,6 +175,7 @@ internal fun DocumentMergeScreen(
                         onPickFiles = onPickFiles,
                         onContinue = { reviewing = true },
                     )
+
                     else -> DocumentMergeSelectionContent(
                         documents = documents,
                         selection = selection,
@@ -190,7 +212,11 @@ private fun DocumentMergeCompletedContent(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(20.dp),
             ) {
-                DocumentMergeCompletedCard(selectedCount, compact = true, modifier = Modifier.weight(1f))
+                DocumentMergeCompletedCard(
+                    selectedCount,
+                    compact = true,
+                    modifier = Modifier.weight(1f)
+                )
                 DocumentMergeCompletedActions(
                     onOpen = onOpen,
                     onBack = onBack,
@@ -199,11 +225,18 @@ private fun DocumentMergeCompletedContent(
             }
         } else {
             Column(
-                Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).heightIn(min = maxHeight),
+                Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
+                    .heightIn(min = maxHeight),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
             ) {
-                DocumentMergeCompletedCard(selectedCount, compact = false, modifier = Modifier.fillMaxWidth())
+                DocumentMergeCompletedCard(
+                    selectedCount,
+                    compact = false,
+                    modifier = Modifier.fillMaxWidth()
+                )
                 Spacer(Modifier.height(20.dp))
                 DocumentMergeCompletedActions(onOpen, onBack, Modifier.fillMaxWidth())
             }
@@ -231,7 +264,9 @@ private fun DocumentMergeCompletedCard(
                 DocumentMergeIllustration(
                     selectedCount = 2,
                     isWorking = false,
-                    modifier = Modifier.width(140.dp).height(120.dp),
+                    modifier = Modifier
+                        .width(140.dp)
+                        .height(120.dp),
                 )
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     DocumentMergeCompletedCheck(compact = true)
@@ -247,7 +282,9 @@ private fun DocumentMergeCompletedCard(
                 DocumentMergeIllustration(
                     selectedCount = 2,
                     isWorking = false,
-                    modifier = Modifier.fillMaxWidth().height(142.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(142.dp),
                 )
                 DocumentMergeCompletedCheck(compact = false)
                 DocumentMergeCompletedLabel(selectedCount)
@@ -259,7 +296,8 @@ private fun DocumentMergeCompletedCard(
 @Composable
 private fun DocumentMergeCompletedCheck(compact: Boolean) {
     Box(
-        Modifier.size(if (compact) 36.dp else 48.dp)
+        Modifier
+            .size(if (compact) 36.dp else 48.dp)
             .background(MaterialTheme.colorScheme.primary, CircleShape),
         contentAlignment = Alignment.Center,
     ) {
@@ -294,28 +332,63 @@ private fun DocumentMergeCompletedActions(
     modifier: Modifier,
 ) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Button(onClick = onOpen, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+        Button(
+            onClick = onOpen, modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 52.dp)
+        ) {
             Text(stringResource(CoreResourcesR.string.runtime_open_document))
         }
-        OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+        OutlinedButton(
+            onClick = onBack, modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 52.dp)
+        ) {
             Text(stringResource(R.string.merge_screen_back))
         }
     }
 }
 
-@Preview(name = "Mesclar PDFs", widthDp = 390, heightDp = 780, showBackground = true, locale = "pt-rBR")
-@Preview(name = "Mesclar PDFs — escuro", widthDp = 390, heightDp = 780, locale = "pt-rBR",
-    uiMode = android.content.res.Configuration.UI_MODE_NIGHT_YES)
+@Preview(
+    name = "Mesclar PDFs",
+    widthDp = 390,
+    heightDp = 780,
+    showBackground = true,
+    locale = "pt-rBR"
+)
+@Preview(
+    name = "Mesclar PDFs — escuro", widthDp = 390, heightDp = 780, locale = "pt-rBR",
+    uiMode = android.content.res.Configuration.UI_MODE_NIGHT_YES
+)
 @Composable
 private fun DocumentMergeScreenPreview() {
     DocumentMergePreviewContent()
 }
 
-@Preview(name = "Inserir PDFs — fonte ampliada", widthDp = 360, heightDp = 780, fontScale = 1.3f, showBackground = true, locale = "pt-rBR")
-@Preview(name = "Inserir PDFs — paisagem", widthDp = 720, heightDp = 360, showBackground = true, locale = "pt-rBR")
+@Preview(
+    name = "Inserir PDFs — fonte ampliada",
+    widthDp = 360,
+    heightDp = 780,
+    fontScale = 1.3f,
+    showBackground = true,
+    locale = "pt-rBR"
+)
+@Preview(
+    name = "Inserir PDFs — paisagem",
+    widthDp = 720,
+    heightDp = 360,
+    showBackground = true,
+    locale = "pt-rBR"
+)
 @Composable
 private fun DocumentMergeEditorScreenPreview() {
-    DocumentMergePreviewContent(DocumentMergeTarget(documentId = 4, pageCount = 8, selectedPageIndex = 2))
+    DocumentMergePreviewContent(
+        DocumentMergeTarget(
+            documentId = 4,
+            pageCount = 8,
+            selectedPageIndex = 2
+        )
+    )
 }
 
 @Composable
@@ -329,10 +402,18 @@ private fun DocumentMergePreviewContent(
         DocumentModel(3, "Notas", "file:///notes.pdf", 2, 0, 0),
     )
     val current = target?.let {
-        DocumentMergeItem("file:///current.pdf", "Documento em edição", it.documentId, it.pageCount, isCurrentDocument = true)
+        DocumentMergeItem(
+            "file:///current.pdf",
+            "Documento em edição",
+            it.documentId,
+            it.pageCount,
+            isCurrentDocument = true
+        )
     }
     val selection = remember {
-        DocumentMergeSelectionState(listOfNotNull(current) + documents.take(2).map(DocumentModel::toMergeItem))
+        DocumentMergeSelectionState(
+            listOfNotNull(current) + documents.take(2).map(DocumentModel::toMergeItem)
+        )
     }
     ScaniqoTheme {
         DocumentMergeScreen(
@@ -346,14 +427,32 @@ private fun DocumentMergePreviewContent(
     }
 }
 
-@Preview(name = "Mesclar — PDF salvo", widthDp = 390, heightDp = 780, showBackground = true, locale = "pt-rBR")
-@Preview(name = "Mesclar — PDF salvo em paisagem", widthDp = 720, heightDp = 360, showBackground = true, locale = "pt-rBR")
+@Preview(
+    name = "Mesclar — PDF salvo",
+    widthDp = 390,
+    heightDp = 780,
+    showBackground = true,
+    locale = "pt-rBR"
+)
+@Preview(
+    name = "Mesclar — PDF salvo em paisagem",
+    widthDp = 720,
+    heightDp = 360,
+    showBackground = true,
+    locale = "pt-rBR"
+)
 @Composable
 private fun DocumentMergeSavedScreenPreview() {
     DocumentMergePreviewContent(savedDocumentId = 9L)
 }
 
-@Preview(name = "Mesclar — seleção vazia", widthDp = 390, heightDp = 780, showBackground = true, locale = "pt-rBR")
+@Preview(
+    name = "Mesclar — seleção vazia",
+    widthDp = 390,
+    heightDp = 780,
+    showBackground = true,
+    locale = "pt-rBR"
+)
 @Composable
 private fun DocumentMergeEmptyScreenPreview() {
     val selection = remember { DocumentMergeSelectionState() }

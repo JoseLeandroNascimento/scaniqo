@@ -6,7 +6,10 @@ import androidx.navigation3.runtime.serialization.NavBackStackSerializer
 import com.joseleandro.scaniqo.core.navigation.AppRoute
 import com.joseleandro.scaniqo.core.navigation.DocumentToolOrigin
 import com.joseleandro.scaniqo.core.navigation.NavigationViewModel
+import com.joseleandro.scaniqo.core.navigation.migrateLegacyDestinations
+import com.joseleandro.scaniqo.domain.model.PdfImageFormat
 import com.joseleandro.scaniqo.domain.model.PdfUtility
+import com.joseleandro.scaniqo.core.navigation.toAppRoute
 import com.joseleandro.scaniqo.ui.documentEditor.model.DocumentTool
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
@@ -18,7 +21,7 @@ class NavigationViewModelTest {
     @Test
     fun premiumCanRestoreItsStackAndReturnToTheInvokingTool() {
         viewModel.navigateTo(AppRoute.Tools)
-        val tool = AppRoute.PdfUtilityTool(PdfUtility.COMPRESS_PDF)
+        val tool = AppRoute.CompressPdf()
         viewModel.navigateTo(tool)
         viewModel.navigateTo(AppRoute.Premium)
         viewModel.navigateTo(AppRoute.Premium)
@@ -160,8 +163,12 @@ class NavigationViewModelTest {
     fun everyUtilityRestoresItsSelectionAndReturnsToTheToolsHub() {
         viewModel.navigateTo(AppRoute.Tools)
         val serializer = NavBackStackSerializer(AppRoute.serializer())
-        val destinations = PdfUtility.entries.map { AppRoute.PdfUtilityTool(it) } +
-            listOf(AppRoute.DocumentCertificates)
+        val documentId = Long.MAX_VALUE - 4
+        val destinations = listOf(
+            AppRoute.ExtractPages(documentId),
+            AppRoute.PdfToImages(documentId, PdfImageFormat.JPEG),
+            AppRoute.CompressPdf(documentId),
+        )
         for (destination in destinations) {
             viewModel.navigateTo(destination)
             val restored = Json.decodeFromString(serializer, Json.encodeToString(
@@ -173,6 +180,104 @@ class NavigationViewModelTest {
         }
         viewModel.goBack()
         assertEquals(AppRoute.Documents, viewModel.backStack.last())
+    }
+
+    @Test
+    fun everyCatalogActionOpensItsOwnDestination() {
+        val destinations = mapOf(
+            PdfUtility.EXTRACT_PAGES to AppRoute.ExtractPages(),
+            PdfUtility.PDF_TO_IMAGES to AppRoute.PdfToImages(),
+            PdfUtility.COMPRESS_PDF to AppRoute.CompressPdf(),
+        )
+
+        destinations.forEach { (tool, destination) ->
+            viewModel.navigateTo(tool.toAppRoute())
+            viewModel.navigateTo(tool.toAppRoute())
+            assertEquals(listOf(AppRoute.Documents, destination), viewModel.backStack)
+            viewModel.goBack()
+        }
+    }
+
+    @Test
+    fun legacyUtilityDestinationsMigrateWithoutLosingTheDocumentOrFormat() {
+        viewModel.navigateTo(AppRoute.Tools)
+        val documentId = Long.MAX_VALUE - 5
+        PdfUtility.entries.forEach { tool ->
+            val legacy = Json.decodeFromString(
+                AppRoute.serializer(),
+                """{"type":"pdf_utility","tool":"${tool.name}","documentId":$documentId,"imageFormat":"JPEG"}""",
+            )
+            val destination = tool.toAppRoute(documentId, PdfImageFormat.JPEG)
+
+            viewModel.navigateTo(legacy)
+            viewModel.navigateTo(destination)
+
+            assertEquals(listOf(AppRoute.Documents, AppRoute.Tools, destination), viewModel.backStack)
+            viewModel.goBack()
+            assertEquals(AppRoute.Tools, viewModel.backStack.last())
+        }
+    }
+
+    @Test
+    fun retiredSavedDestinationsReturnToTheToolsCatalog() {
+        val fixtures = listOf(
+            """{"type":"pdf_utility","tool":"IMAGES_TO_PDF","documentId":7}""",
+            """{"type":"pdf_utility","tool":"ID_CARD"}""",
+            """{"type":"pdf_utility","tool":"RECEIPT","documentId":8}""",
+            """{"type":"images_to_pdf"}""",
+            """{"type":"id_card"}""",
+            """{"type":"receipt","documentId":8}""",
+            """{"type":"document_certificates"}""",
+        )
+
+        fixtures.forEach { fixture ->
+            val retiredRoute = Json.decodeFromString(AppRoute.serializer(), fixture)
+            viewModel.navigateTo(retiredRoute)
+            viewModel.navigateTo(retiredRoute)
+
+            assertEquals(listOf(AppRoute.Documents, AppRoute.Tools), viewModel.backStack)
+            viewModel.goBack()
+            assertEquals(listOf(AppRoute.Documents), viewModel.backStack)
+        }
+    }
+
+    @Test
+    fun migratingARestoredStackCollapsesOnlyAdjacentFallbackCatalogEntries() {
+        val serializer = NavBackStackSerializer(AppRoute.serializer())
+        val retiredRoute = Json.decodeFromString(
+            AppRoute.serializer(),
+            """{"type":"document_certificates"}""",
+        )
+        val legacyTool = Json.decodeFromString(
+            AppRoute.serializer(),
+            """{"type":"pdf_utility","tool":"PDF_TO_IMAGES","documentId":7,"imageFormat":"PNG"}""",
+        )
+        val saved = NavBackStack<AppRoute>(
+            AppRoute.Documents, AppRoute.Tools, retiredRoute, legacyTool, AppRoute.Premium,
+        )
+        val restored = Json.decodeFromString(serializer, Json.encodeToString(serializer, saved))
+            .toList().migrateLegacyDestinations()
+
+        assertEquals(
+            listOf(AppRoute.Documents, AppRoute.Tools, AppRoute.PdfToImages(7, PdfImageFormat.PNG), AppRoute.Premium),
+            restored,
+        )
+        assertEquals(
+            listOf(AppRoute.Documents, AppRoute.Tools, AppRoute.Documents),
+            listOf(AppRoute.Documents, retiredRoute, AppRoute.Documents).migrateLegacyDestinations(),
+        )
+    }
+
+    @Test
+    fun openingTheGeneratedDocumentReturnsToTheSameToolAndItsInitialSelection() {
+        val tool = AppRoute.PdfToImages(7, PdfImageFormat.JPEG)
+        viewModel.navigateTo(AppRoute.Tools)
+        viewModel.navigateTo(tool)
+        viewModel.navigateTo(AppRoute.DocumentReader(8))
+
+        viewModel.goBack()
+
+        assertEquals(listOf(AppRoute.Documents, AppRoute.Tools, tool), viewModel.backStack)
     }
 
     @Test

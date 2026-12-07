@@ -1,6 +1,6 @@
 # Arquitetura do Scaniqo
 
-O projeto tem 22 módulos Gradle, registrados em [settings.gradle.kts](../settings.gradle.kts). A divisão separa contratos de negócio, implementações Android, interface de cada funcionalidade e composição do aplicativo. O build incluído [build-logic](../build-logic) centraliza as convenções; ele não faz parte desses 22 módulos.
+O projeto tem 24 módulos Gradle, registrados em [settings.gradle.kts](../settings.gradle.kts). A divisão separa contratos de negócio, implementações Android, interface de cada funcionalidade e composição do aplicativo. O build incluído [build-logic](../build-logic) centraliza as convenções; ele não faz parte desses 24 módulos.
 
 ## Responsabilidades
 
@@ -13,10 +13,11 @@ O projeto tem 22 módulos Gradle, registrados em [settings.gradle.kts](../settin
 | `:core:designsystem` | Tema Compose, tipografia, componentes genéricos, toast, apresentação visual das tags e animação da marca. |
 | `:core:security` | Cofre de senhas, sessão de desbloqueio, proteção da janela e componentes de configuração/desbloqueio. |
 | `:core:ads` | Integração de anúncios, política de acesso às ferramentas e componentes de anúncios. |
+| `:core:billing` | Integração Play Billing, estado de acesso premium e contratos de compra. |
 | `:core:document-ui` | Componentes e ações de documentos reutilizados: miniaturas, prévias, metadados, seleção, scanner e entrega de rascunhos. |
 | `:core:testing` | Repositórios falsos e fixtures usados pelos testes de diferentes módulos. |
 | `:data:documents` | Room, entidades, DAOs, migrações, arquivos locais e repositórios de documentos e tags. |
-| `:data:pdf` | Processamento, leitura, composição e exportação PDF, busca no conteúdo, OCR, filtros, preenchimento e certificados. Contém a integração PDFBox. |
+| `:data:pdf` | Processamento, leitura, composição e exportação PDF, busca no conteúdo, OCR, filtros e preenchimento. Contém a integração PDFBox. |
 | `:data:preferences` | Persistência das preferências do aplicativo, onboarding e valores de preenchimento. |
 | `:data:signatures` | Persistência e importação de assinaturas, processamento de imagem e remoção de fundo. |
 | `:data:backup` | Arquivos de backup, integração Google Drive, histórico, agendamento e execução de backup. |
@@ -24,7 +25,8 @@ O projeto tem 22 módulos Gradle, registrados em [settings.gradle.kts](../settin
 | `:feature:editor` | Visualização e edição PDF, páginas, preenchimento, ajustes, qualidade e aplicação de assinaturas. |
 | `:feature:signatures` | Biblioteca e criação de assinaturas, desenho, texto, importação, câmera, captura automática e recorte. |
 | `:feature:merge` | Seleção, ordenação e fluxo de mesclagem de documentos. |
-| `:feature:pdf-tools` | Ferramentas utilitárias PDF e interface de certificados. |
+| `:feature:pdf-tools` | Fluxos de ferramentas PDF, incluindo compressão, extração de páginas e conversão para imagens. |
+| `:feature:premium` | Apresentação e fluxo de aquisição do acesso premium. |
 | `:feature:backup` | Estado e interface de backup, histórico e autorização do Drive. |
 | `:feature:settings` | Configurações gerais, aparência, idioma e preferências de exportação. |
 | `:feature:onboarding` | Apresentação inicial e tutorial reutilizável. |
@@ -73,6 +75,18 @@ A navegação permanece em `app/src/main/java/com/joseleandro/scaniqo/core/navig
 - `SettingsDestination` abre o tutorial a partir das configurações e preserva o comportamento de voltar.
 
 A central de ferramentas também pertence ao aplicativo por reunir destinos diferentes. Uma funcionalidade nova deve expor sua entrada e seus eventos; a composição entre funcionalidades deve ser acrescentada ao aplicativo.
+
+## Organização interna de backup, configurações e assinaturas
+
+As telas permanecem nos módulos que já possuem seus fluxos:
+
+- `:feature:backup`: `DriveBackupRoute` mantém a integração com ViewModel e efeitos; `DriveBackupScreen` coordena os estados locais, a lista e as condições de abertura dos diálogos. Conteúdos de conta, configurações automáticas, operação, histórico e diálogos ficam em arquivos próprios no pacote `ui.backup`. `BackupPresentation` reúne apenas os mapeamentos e a formatação dessa funcionalidade.
+- `:feature:settings`: `SettingsRoute` contém a integração com Koin, coleta de estado e privacidade de anúncios. `SettingsScreen` mantém Scaffold, lista e confirmação de restauração. As extensões de `LazyListScope` organizam início, personalização e PDF; preservam a ordem e a identidade por posição dos itens. `ui.settings.component` contém os componentes compartilhados somente por essas seções.
+- `:data:signatures`: `SignatureBackgroundRemover` coordena candidatos, seleção, matting e recorte. `SignaturePaperBackground` encapsula estimativa de ruído e iluminação do papel, incluindo seu ajuste de plano privado. Os buffers continuam sendo processados na mesma ordem, com os mesmos pontos de cancelamento.
+
+Essas extrações são `internal` ou `private`; não criam módulos, interfaces de repositório ou novos contratos entre funcionalidades. Os estados persistidos e os ViewModels não foram movidos.
+
+Os previews de backup e configurações ficam em `src/debug`, usam `ScaniqoTheme`, estados de exemplo e callbacks inertes. Renderizam os mesmos componentes de produção sem criar ViewModels, acessar contas ou iniciar operações externas. Seus dados demonstrativos não entram na variante release.
 
 ## Domínio independente de Android
 
@@ -154,4 +168,4 @@ Os testes dos plugins de convenção podem ser executados separadamente:
 .\gradlew.bat -p build-logic test
 ```
 
-A verificação de limites valida dependências de projeto declaradas no Gradle; ela não substitui a compilação, os testes de comportamento nem a revisão das APIs públicas.
+A verificação de limites valida a direção de cada dependência de projeto declarada no Gradle. Ela não detecta ciclos por si só: esse controle exige também revisar o grafo completo. Não substitui a compilação, os testes de comportamento nem a revisão das APIs públicas.

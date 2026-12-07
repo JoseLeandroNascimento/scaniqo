@@ -25,6 +25,11 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
+import com.joseleandro.scaniqo.ui.pdfTools.common.PdfUtilityUiState
+import com.joseleandro.scaniqo.ui.pdfTools.common.PdfUtilityPageSelectionState
+import com.joseleandro.scaniqo.ui.pdfTools.extractPages.ExtractPagesScreen
+import com.joseleandro.scaniqo.ui.pdfTools.pdfToImages.PdfToImagesScreen
+import com.joseleandro.scaniqo.ui.pdfTools.compressPdf.CompressPdfScreen
 
 class PdfUtilitySourcePreviewInteractionTest {
     @get:Rule val compose = createComposeRule()
@@ -50,14 +55,28 @@ class PdfUtilitySourcePreviewInteractionTest {
         var chooseCount = 0
         compose.setContent {
             ScaniqoTheme {
-                PdfUtilityWorkspace(
-                    tool = tool, state = PdfUtilityUiState(loading = false, busy = busy.value),
-                    document = document.value, pageSelection = PdfUtilityPageSelectionState(),
-                    password = "", format = PdfImageFormat.JPEG, compression = PdfCompressionLevel.BALANCED,
-                    externalPicker = false, onBack = {}, onChooseDocument = { chooseCount++ },
-                    onPageSelection = {}, onPassword = {}, onFormat = {}, onCompression = {},
-                    onAction = {}, onRetry = {}, onOpenDocument = {},
-                )
+                val state = PdfUtilityUiState(loading = false, busy = busy.value)
+                when (tool) {
+                    PdfUtility.COMPRESS_PDF -> CompressPdfScreen(
+                        state = state, document = document.value,
+                        password = "", compression = PdfCompressionLevel.BALANCED,
+                        externalPicker = false, onBack = {}, onChooseDocument = { chooseCount++ },
+                        onPassword = {}, onCompression = {}, onAction = {}, onRetry = {}, onOpenDocument = {},
+                    )
+                    PdfUtility.EXTRACT_PAGES -> ExtractPagesScreen(
+                        state = state, document = document.value, pageSelection = PdfUtilityPageSelectionState(),
+                        password = "", externalPicker = false,
+                        onBack = {}, onChooseDocument = { chooseCount++ }, onPageSelection = {},
+                        onPassword = {}, onAction = {}, onRetry = {},
+                    )
+                    PdfUtility.PDF_TO_IMAGES -> PdfToImagesScreen(
+                        state = state, document = document.value, pageSelection = PdfUtilityPageSelectionState(),
+                        password = "", format = PdfImageFormat.JPEG, externalPicker = false,
+                        onBack = {}, onChooseDocument = { chooseCount++ }, onPageSelection = {},
+                        onPassword = {}, onFormat = {}, onAction = {}, onRetry = {},
+                    )
+                    else -> error("Unsupported source preview tool: $tool")
+                }
             }
         }
         waitForThumbnail(red = true)

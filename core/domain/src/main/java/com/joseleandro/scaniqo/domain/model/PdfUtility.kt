@@ -3,7 +3,7 @@ package com.joseleandro.scaniqo.domain.model
 import kotlinx.serialization.Serializable
 
 @Serializable
-enum class PdfUtility { EXTRACT_PAGES, PDF_TO_IMAGES, IMAGES_TO_PDF, ID_CARD, RECEIPT, COMPRESS_PDF }
+enum class PdfUtility { EXTRACT_PAGES, PDF_TO_IMAGES, COMPRESS_PDF }
 
 enum class PdfCompressionLevel { BALANCED, STRONG }
 
@@ -15,12 +15,3 @@ data class PdfCompressionResult(
 )
 
 enum class PdfImageFormat(val extension: String) { JPEG("jpg"), PNG("png") }
-
-/** OCR propõe valores; o usuário deve revisá-los antes de exportar. */
-data class ReceiptDraft(
-    val merchant: String = "",
-    val date: String = "",
-    val total: String = "",
-    val items: String = "",
-    val sourceText: String = "",
-)

@@ -1,17 +1,14 @@
 package com.joseleandro.scaniqo.ui.trash
 
-import com.joseleandro.scaniqo.core.resources.R as CoreResourcesR
-import com.joseleandro.scaniqo.feature.library.R
-
 import android.content.res.Configuration
 import android.text.format.DateFormat
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -33,11 +30,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.CircularProgressIndicator
-import com.joseleandro.scaniqo.ui.components.ScaniqoLoadingIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -74,14 +69,16 @@ import androidx.compose.ui.unit.dp
 import com.joseleandro.scaniqo.core.localization.bidiArgument
 import com.joseleandro.scaniqo.core.utils.documentFileSize
 import com.joseleandro.scaniqo.domain.model.DocumentModel
+import com.joseleandro.scaniqo.feature.library.R
 import com.joseleandro.scaniqo.ui.components.DialogActions
 import com.joseleandro.scaniqo.ui.components.EmptyStateIllustration
 import com.joseleandro.scaniqo.ui.components.ScaniqoEmptyState
+import com.joseleandro.scaniqo.ui.components.ScaniqoLoadingIndicator
 import com.joseleandro.scaniqo.ui.documentCommon.components.DocumentThumbnail
 import com.joseleandro.scaniqo.ui.theme.ScaniqoTheme
 import java.util.Date
+import com.joseleandro.scaniqo.core.resources.R as CoreResourcesR
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun TrashScreen(
     state: TrashUiState,

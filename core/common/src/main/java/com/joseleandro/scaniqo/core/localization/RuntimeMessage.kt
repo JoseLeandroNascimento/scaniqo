@@ -83,9 +83,6 @@ internal fun runtimeMessageResource(message: String): Int = when (message) {
     "Senha incorreta. Tente novamente." -> R.string.runtime_password_incorrect
     "PDF assinado salvo." -> R.string.runtime_signed_pdf_saved
     "Imagens exportadas em um arquivo ZIP." -> CoreResourcesR.string.runtime_zip_exported
-    "Dados revisados exportados em CSV." -> R.string.runtime_csv_exported
-    "Informe uma página válida do comprovante." -> R.string.runtime_receipt_page_required
-    "Revise os dados novamente antes de exportar." -> R.string.runtime_receipt_review_required
     "O documento não está mais disponível." -> R.string.runtime_document_unavailable
     "Documento importado" -> R.string.runtime_imported_document
     "Minha assinatura" -> R.string.runtime_signature_default_name
@@ -95,18 +92,12 @@ internal fun runtimeMessageResource(message: String): Int = when (message) {
     "Abra uma cópia sem senha para usar esta ferramenta." -> R.string.runtime_pdf_unprotected_required
     "Escolha um arquivo novo para preservar o PDF original." -> R.string.runtime_new_file_required
     "Não foi possível salvar no local selecionado." -> R.string.runtime_destination_failed
-    "Selecione novamente o certificado no Android." -> R.string.runtime_certificate_select_again
-    "A cadeia do certificado não está disponível." -> R.string.runtime_certificate_chain_unavailable
-    "Selecione um certificado RSA ou EC." -> R.string.runtime_certificate_rsa_ec
-    "Não foi possível usar este certificado para assinar." -> R.string.runtime_certificate_sign_failed
-    "Este documento não permite uma nova assinatura nesta ferramenta." -> R.string.runtime_certificate_sign_disallowed
     "A senha deste PDF não permite copiar páginas para outro documento." -> R.string.runtime_pdf_copy_disallowed
     "Este PDF não permite extrair conteúdo." -> R.string.runtime_pdf_extract_disallowed
     "A senha informada não permite editar este PDF." -> R.string.runtime_pdf_edit_disallowed
     "Selecione pelo menos dois PDFs." -> R.string.runtime_two_pdfs_required
     "Digitalize entre 1 e 20 páginas por vez." -> R.string.runtime_scan_page_limit
     "As imagens excederam 200 MB. Exporte menos páginas por vez." -> R.string.runtime_images_size_limit
-    "Nenhum texto foi reconhecido. Tente uma digitalização mais nítida." -> R.string.runtime_ocr_empty
     "Desenhe ou digite uma assinatura antes de salvar." -> R.string.runtime_signature_empty
     "Selecione uma imagem de até 10 MB." -> R.string.runtime_image_size_limit
     "PDF selecionado" -> CoreResourcesR.string.runtime_selected_pdf
@@ -141,11 +132,6 @@ internal fun runtimeMessageResource(message: String): Int = when (message) {
     "O PDF deve ter entre 1 e 100 páginas." -> R.string.runtime_pdf_page_limit
     "O arquivo não está disponível." -> R.string.runtime_document_unavailable
     "Configure uma senha geral primeiro." -> R.string.runtime_password_setup_required
-    "A assinatura contém intervalos de bytes inválidos." -> R.string.certificate_invalid_ranges
-    "Este formato de assinatura não é compatível com a verificação local." -> R.string.certificate_unsupported_format
-    "A verificação local aceita assinaturas com SHA-256, SHA-384 ou SHA-512." -> R.string.certificate_supported_hashes
-    "Há bytes posteriores à revisão assinada." -> R.string.certificate_later_bytes
-    "Não foi possível confirmar a integridade desta assinatura." -> R.string.certificate_integrity_failed
     "Selecione no máximo 20 imagens." -> R.string.runtime_image_count_limit
     "Não foi possível abrir o scanner." -> CoreResourcesR.string.tools_scan_error
     "Não foi possível abrir o seletor de arquivos." -> CoreResourcesR.string.certificate_file_error

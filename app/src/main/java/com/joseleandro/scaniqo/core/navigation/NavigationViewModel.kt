@@ -18,21 +18,31 @@ class NavigationViewModel(savedStateHandle: SavedStateHandle) : ViewModel() {
         NavBackStack<AppRoute>(AppRoute.Documents)
     }
 
+    init {
+        val restored = navigationStack.toList().migrateLegacyDestinations()
+        if (restored != navigationStack) {
+            navigationStack.clear()
+            navigationStack.addAll(restored)
+        }
+    }
+
     val backStack: List<AppRoute>
         get() = navigationStack.toList()
 
     fun navigateTo(route: AppRoute) {
-        if (navigationStack.last() != route) {
-            navigationStack.add(route)
+        val destination = route.currentDestination()
+        if (navigationStack.last() != destination) {
+            navigationStack.add(destination)
         }
     }
 
     fun navigateToTopLevel(route: AppRoute) {
-        if (navigationStack.last() == route) return
+        val destination = route.currentDestination()
+        if (navigationStack.last() == destination) return
         while (navigationStack.size > 1) {
             navigationStack.removeAt(navigationStack.lastIndex)
         }
-        if (route != AppRoute.Documents) navigationStack.add(route)
+        if (destination != AppRoute.Documents) navigationStack.add(destination)
     }
 
     fun goBack() {

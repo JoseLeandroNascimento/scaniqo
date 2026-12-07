@@ -2,7 +2,6 @@ package com.joseleandro.scaniqo.ui.pdfTools
 
 import com.joseleandro.scaniqo.core.resources.R as CoreResourcesR
 import com.joseleandro.scaniqo.feature.pdftools.R
-
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -17,6 +16,10 @@ import com.joseleandro.scaniqo.domain.model.*
 import com.joseleandro.scaniqo.ui.theme.ScaniqoTheme
 import org.junit.Rule
 import org.junit.Test
+import com.joseleandro.scaniqo.ui.pdfTools.common.PdfUtilityUiState
+import com.joseleandro.scaniqo.ui.pdfTools.common.PdfUtilityPageSelectionState
+import com.joseleandro.scaniqo.ui.pdfTools.common.PdfUtilityPageSelectionSaver
+import com.joseleandro.scaniqo.ui.pdfTools.extractPages.ExtractPagesScreen
 
 class PdfUtilityPageSelectionInteractionTest {
     @get:Rule val compose = createComposeRule()
@@ -31,14 +34,13 @@ class PdfUtilityPageSelectionInteractionTest {
             }
             CompositionLocalProvider(LocalInspectionMode provides true) {
                 ScaniqoTheme {
-                    PdfUtilityWorkspace(
-                        tool = PdfUtility.EXTRACT_PAGES, state = PdfUtilityUiState(loading = false),
+                    ExtractPagesScreen(
+                        state = PdfUtilityUiState(loading = false),
                         document = DocumentModel(1, "Preview", "preview", 6, 0, 1200),
-                        pageSelection = selection, password = "", format = PdfImageFormat.JPEG,
-                        compression = PdfCompressionLevel.BALANCED, externalPicker = false,
+                        pageSelection = selection, password = "", externalPicker = false,
                         onBack = {}, onChooseDocument = {}, onPageSelection = { selection = it },
-                        onPassword = {}, onFormat = {}, onCompression = {}, onAction = {},
-                        onRetry = {}, onOpenDocument = {},
+                        onPassword = {}, onAction = {},
+                        onRetry = {},
                     )
                 }
             }

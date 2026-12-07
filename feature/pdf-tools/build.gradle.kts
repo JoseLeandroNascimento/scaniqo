@@ -17,7 +17,6 @@ dependencies {
     implementation(libs.koin.androidx.compose)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.serialization.json)
-    implementation(libs.mlkit.document.scanner)
     implementation(project(":core:ads"))
     implementation(project(":core:common"))
     implementation(project(":core:designsystem"))

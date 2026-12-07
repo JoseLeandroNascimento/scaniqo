@@ -25,5 +25,6 @@ fun DocumentTagFilters(
         onSelect = onSelect,
         modifier = modifier,
         contentPadding = contentPadding,
+        showEdgeFade = false,
     )
 }
